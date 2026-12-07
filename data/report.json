@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:37:51.728Z",
+  "updatedAt": "2026-12-07T12:49:13.428Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -355,7 +355,7 @@
         "rects",
         "structure"
       ],
-      "reason": "pixels + rects + structure · 已知残差：`children` 返回了全部子节点（含文本），规范只返回元素：首格缺失、后续整体上移",
+      "reason": "pixels + rects + structure · 已知残差：`children` 返回了全部子节点（含文本与伪元素盒），规范只返回元素：首格缺失、后续整体上移。根因是内部遍历数组兼作 DOM 列表，要拆成 `_children` 才能同时修好这一条与伪元素在 `children`/`childNodes`/`querySelectorAll` 里的暴露",
       "known": true,
       "paint": 0.0587,
       "images": {
@@ -922,10 +922,10 @@
       "id": "pseudo-content",
       "built": true,
       "pass": true,
-      "pixels": 0,
-      "glyph": 0.0004,
+      "pixels": 0.0003,
+      "glyph": 0.0009,
       "rects": 0,
-      "compared": 2,
+      "compared": 4,
       "maxDelta": 0,
       "text": 0,
       "onlyReference": 0,
@@ -933,7 +933,7 @@
       "worst": [],
       "reasons": [],
       "reason": "ok",
-      "paint": 0,
+      "paint": 0.0003,
       "images": {
         "reference": "data/pseudo-content/reference.png",
         "adapted": "data/pseudo-content/adapted.png",
@@ -941,8 +941,8 @@
         "diffNoText": "data/pseudo-content/diff-notext.png"
       },
       "source": {
-        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · pseudo-content</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"flag\"></div>\n<div class=\"badge\">标签</div>\n</body>\n</html>\n",
-        "css": "/* ::before / ::after 生成盒：空 content 撑起装饰条、伪元素里的绝对定位\n   相对宿主定位、带文字的伪元素参与行内流。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n/* 装饰条与圆点都放大：伪元素完全没画时差异只有 0.16%，低于 2% 阈值就成了\n   假通过。放大后漏画是 7% 以上的硬边差异。 */\n.flag { position: relative; width: 400px; height: 240px; margin: 12px; background: #121a2a; }\n.flag::before { content: \"\"; position: absolute; left: 0; top: 0; width: 120px; height: 240px; background: #2d6cdf; }\n.flag::after { content: \"\"; position: absolute; right: 24px; top: 72px; width: 96px; height: 96px; border-radius: 50%; background: #2fbf71; }\n.badge { margin: 12px; padding-left: 56px; position: relative; width: 320px; }\n.badge::before { content: \"\"; position: absolute; left: 0; top: 0; width: 40px; height: 40px; background: #ff9f43; }\n",
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · pseudo-content</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"flag\"></div>\n<div class=\"badge\">标签</div>\n<div class=\"mark\">星标</div>\n<div class=\"attr\" data-kind=\"A\">属性</div>\n</body>\n</html>\n",
+        "css": "/* ::before / ::after 生成盒：空 content 撑起装饰条、伪元素里的绝对定位\n   相对宿主定位、带文字的伪元素参与行内流。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n/* 装饰条与圆点都放大：伪元素完全没画时差异只有 0.16%，低于 2% 阈值就成了\n   假通过。放大后漏画是 7% 以上的硬边差异。 */\n.flag { position: relative; width: 400px; height: 240px; margin: 12px; background: #121a2a; }\n.flag::before { content: \"\"; position: absolute; left: 0; top: 0; width: 120px; height: 240px; background: #2d6cdf; }\n.flag::after { content: \"\"; position: absolute; right: 24px; top: 72px; width: 96px; height: 96px; border-radius: 50%; background: #2fbf71; }\n.badge { margin: 12px; padding-left: 56px; position: relative; width: 320px; }\n.badge::before { content: \"\"; position: absolute; left: 0; top: 0; width: 40px; height: 40px; background: #ff9f43; }\n/* 字符串内容与 attr() 内容：生成盒带文字，宽度由内容决定（不做定位）。 */\n.mark, .attr { margin: 12px; font: 20px/24px sans-serif; color: #e6edf3; }\n.mark::before { content: \"★ \"; color: #ffb03a; }\n.attr::after { content: attr(data-kind); margin-left: 8px; color: #2fbf71; }\n",
         "js": "// conformance case: pseudo-content\nglobalThis.__case = \"pseudo-content\";\n"
       }
     },
