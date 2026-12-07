@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-07T14:02:06.455Z",
+  "updatedAt": "2026-12-07T14:13:04.990Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 43,
+  "passed": 44,
   "total": 46,
   "regressions": 0,
   "stale": 0,
@@ -279,7 +279,7 @@
       "reasons": [
         "pixels"
       ],
-      "reason": "pixels · 已知残差：自定义属性在编译期按整份 CSS 全局收集，没有元素级作用域：子元素覆盖 `--accent` 之后两张卡片变成同一颜色（16.24%）",
+      "reason": "pixels · 已知残差：自定义属性在编译期按整份 CSS 全局收集，没有元素级作用域：子元素覆盖 `--accent` 之后两张卡片变成同一颜色（16.24%）。正解是把多处声明的变量留给运行时按元素解析，这一版没做完",
       "known": true,
       "paint": 0.1624,
       "images": {
@@ -437,32 +437,19 @@
     {
       "id": "float-wrap",
       "built": true,
-      "pass": false,
-      "pixels": 0.0337,
-      "glyph": 0.0337,
-      "rects": 2,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
       "compared": 4,
-      "maxDelta": 80,
+      "maxDelta": 0,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
-      "worst": [
-        {
-          "path": "/body/div[1]/div[2]",
-          "delta": 80
-        },
-        {
-          "path": "/body/div[1]/div[3]",
-          "delta": 40
-        }
-      ],
-      "reasons": [
-        "pixels",
-        "rects"
-      ],
-      "reason": "pixels + rects · 已知残差：未实现 `float` / `clear`：浮动盒仍按普通块堆叠，`clear` 也不换行",
-      "known": true,
-      "paint": 0.0337,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
       "images": {
         "reference": "data/float-wrap/reference.png",
         "adapted": "data/float-wrap/adapted.png",
@@ -731,35 +718,35 @@
       "id": "margin-collapse",
       "built": true,
       "pass": false,
-      "pixels": 0.0342,
-      "glyph": 0.0342,
-      "rects": 6,
+      "pixels": 0.0208,
+      "glyph": 0.0208,
+      "rects": 5,
       "compared": 8,
-      "maxDelta": 34,
+      "maxDelta": 18,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [
         {
           "path": "/body/div[4]",
-          "delta": 34
-        },
-        {
-          "path": "/body/div[3]",
-          "delta": 24
+          "delta": 18
         },
         {
           "path": "/body/div[2]/div[1]",
-          "delta": 22
+          "delta": 12
+        },
+        {
+          "path": "/body/div[2]",
+          "delta": 6
         }
       ],
       "reasons": [
         "pixels",
         "rects"
       ],
-      "reason": "pixels + rects · 已知残差：外边距合并只做了「相邻兄弟取较大值」：子元素上外边距没有穿出父盒，末尾子元素的下外边距仍然撑高父盒",
+      "reason": "pixels + rects · 已知残差：相邻兄弟取最大值已实现，父盒的「末尾子元素下外边距不撑高」也已生效；仍缺「首个子元素上外边距穿出父盒」这一半，矩形 5/8、maxΔ 18",
       "known": true,
-      "paint": 0.0342,
+      "paint": 0.0208,
       "images": {
         "reference": "data/margin-collapse/reference.png",
         "adapted": "data/margin-collapse/adapted.png",
