@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T10:38:09.850Z",
+  "updatedAt": "2026-12-07T11:13:43.426Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -9,7 +9,7 @@
   "passed": 25,
   "total": 25,
   "regressions": 0,
-  "stale": 1,
+  "stale": 0,
   "cases": [
     {
       "id": "absolute-inset",
@@ -156,7 +156,7 @@
       "built": true,
       "pass": true,
       "pixels": 0,
-      "glyph": 0.005,
+      "glyph": 0.0034,
       "rects": 0,
       "compared": 8,
       "maxDelta": 0.5,
@@ -305,9 +305,7 @@
       "onlyAdapted": 0,
       "worst": [],
       "reasons": [],
-      "reason": "已知残差在当前平台已通过（可考虑收紧该条目）",
-      "known": false,
-      "stale": true,
+      "reason": "ok",
       "paint": 0.0001,
       "images": {
         "reference": "data/inline-boxes/reference.png",
@@ -325,7 +323,7 @@
       "id": "inline-flex-trim",
       "built": true,
       "pass": true,
-      "pixels": 0.0002,
+      "pixels": 0.001,
       "glyph": 0.0033,
       "rects": 0,
       "compared": 8,
@@ -336,7 +334,7 @@
       "worst": [],
       "reasons": [],
       "reason": "ok",
-      "paint": 0.0002,
+      "paint": 0.001,
       "images": {
         "reference": "data/inline-flex-trim/reference.png",
         "adapted": "data/inline-flex-trim/adapted.png",
