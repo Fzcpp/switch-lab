@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T10:28:37.693Z",
+  "updatedAt": "2026-12-07T10:38:09.850Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -155,18 +155,18 @@
       "id": "dom-runtime",
       "built": true,
       "pass": true,
-      "pixels": 0.0001,
-      "glyph": 0.0051,
+      "pixels": 0,
+      "glyph": 0.005,
       "rects": 0,
       "compared": 8,
-      "maxDelta": 2,
+      "maxDelta": 0.5,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
       "reasons": [],
       "reason": "ok",
-      "paint": 0.0001,
+      "paint": 0,
       "images": {
         "reference": "data/dom-runtime/reference.png",
         "adapted": "data/dom-runtime/adapted.png",
@@ -175,7 +175,7 @@
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-runtime</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
-        "css": "/* Everything below is built by the script, so every style it needs has to come\n   from the cascade rather than from the flat bag the build wrote. This is the\n   shape of a Vite/Lit page: an empty shell plus a runtime DOM. */\nbody { margin: 0; padding: 20px; background: #0b0f14; color: #e8eef6; font: 14px/1.5 \"Microsoft YaHei\", sans-serif; }\n.card {\n  width: 240px;\n  padding: 12px 16px;\n  border: 1px solid #35407a;\n  border-radius: 10px;\n  background: rgba(14, 19, 48, 0.86);\n}\n.card .icon {\n  display: inline-block;\n  width: 18px; height: 18px;\n  margin-right: 8px;\n  border-radius: 50%;\n  background: #35e0ff;\n  text-align: center;\n  font-style: normal;\n  color: #0b0f14;\n}\n.card .label { font-size: 13px; letter-spacing: .1em; }\n.title {\n  margin: 16px 0 0;\n  font-size: 30px;\n  font-weight: 700;\n  background-image: linear-gradient(90deg, #35e0ff, #b18cff);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}\n.btn {\n  display: block;\n  margin-top: 12px;\n  padding: 8px 14px;\n  border: 0;\n  border-radius: 8px;\n  background: color-mix(in srgb, #35e0ff 18%, #0e1330);\n  color: #e8eef6;\n  font-size: 14px;\n}\n",
+        "css": "/* Everything below is built by the script, so every style it needs has to come\n   from the cascade rather than from the flat bag the build wrote. This is the\n   shape of a Vite/Lit page: an empty shell plus a runtime DOM. */\n/* 行高必须显式：`line-height: normal` 随字体的 hhea/OS2 度量变化 —— 14px 下\n   Segoe UI / Noto Sans 是 19px，DejaVu Sans / Arial 是 16px，Linux CI 与 Windows\n   会差 3px，而这一例要判的是「运行时节点走级联」，不是字体度量。\n   表单控件的 UA `line-height: normal` 由语料里的真实按钮覆盖（容差内）。 */\nbody { margin: 0; padding: 20px; background: #0b0f14; color: #e8eef6;\n  font-family: \"Microsoft YaHei\", \"PingFang SC\", sans-serif; font-size: 14px; line-height: 20px; }\n.card {\n  width: 240px;\n  padding: 12px 16px;\n  border: 1px solid #35407a;\n  border-radius: 10px;\n  background: rgba(14, 19, 48, 0.86);\n}\n.card .icon {\n  display: inline-block;\n  width: 18px; height: 18px;\n  margin-right: 8px;\n  border-radius: 50%;\n  background: #35e0ff;\n  text-align: center;\n  font-style: normal;\n  color: #0b0f14;\n}\n.card .label { font-size: 13px; letter-spacing: .1em; }\n.title {\n  margin: 16px 0 0;\n  font-size: 30px;\n  font-weight: 700;\n  background-image: linear-gradient(90deg, #35e0ff, #b18cff);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}\n.btn {\n  display: block;\n  margin-top: 12px;\n  padding: 8px 14px;\n  border: 0;\n  border-radius: 8px;\n  background: color-mix(in srgb, #35e0ff 18%, #0e1330);\n  color: #e8eef6;\n  font-size: 14px;\n  line-height: 20px;\n}\n",
         "js": "// conformance case: dom-runtime\nglobalThis.__case = 'dom-runtime';\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  // innerHTML on a runtime node\n  const card = document.createElement('div');\n  card.className = 'card';\n  card.innerHTML = '<i class=\"icon\">a</i><span class=\"label\">运行时构建</span>';\n  host.appendChild(card);\n  // insertAdjacentElement after it\n  const title = document.createElement('div');\n  title.className = 'title';\n  title.textContent = '渐变标题';\n  card.insertAdjacentElement('afterend', title);\n  // insertAdjacentHTML before the card\n  const badge = document.createElement('div');\n  badge.className = 'card';\n  badge.textContent = '前一张卡';\n  title.insertAdjacentElement('afterend', badge);\n  // a color-mix background on a button, then a replaceWith swap\n  const button = document.createElement('button');\n  button.className = 'btn';\n  button.textContent = '开始';\n  badge.after(button);\n  const swap = document.createElement('span');\n  swap.className = 'label';\n  swap.textContent = '换掉';\n  button.replaceWith(Object.assign(document.createElement('button'), { className: 'btn', textContent: '开始' }));\n  host.appendChild(swap);\n})();\n"
       }
     },
