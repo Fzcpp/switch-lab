@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:27:03.115Z",
+  "updatedAt": "2026-12-07T14:45:57.815Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -183,8 +183,8 @@
       "id": "box-shadow-inset",
       "built": true,
       "pass": true,
-      "pixels": 0.0047,
-      "glyph": 0.0047,
+      "pixels": 0,
+      "glyph": 0,
       "rects": 0,
       "compared": 2,
       "maxDelta": 0,
@@ -194,7 +194,7 @@
       "worst": [],
       "reasons": [],
       "reason": "ok",
-      "paint": 0.0047,
+      "paint": 0,
       "images": {
         "reference": "data/box-shadow-inset/reference.png",
         "adapted": "data/box-shadow-inset/adapted.png",
