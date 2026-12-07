@@ -1,0 +1,20 @@
+{
+  "$schema": "../../docs/lowpoly.schema.json",
+  "id": "switch-lab",
+  "title": "机制判定实验室",
+  "subtitle": "一页一 CSS 机制 · 并排对比原版与适配版",
+  "description": "switch 适配层的一致性判定集。每个用例只考一个 CSS / DOM 机制，同一页面分别由原版浏览器与 switch 适配层渲染，并排给出参考、适配、差异图，以及像素、矩形、文本与结构四类结论。数据由 switch 的判定集刷新，用来定位「像不像」背后的机制缺口。",
+  "tags": [
+    "工具",
+    "判定",
+    "CSS"
+  ],
+  "status": "playable",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "accent": "#35e0ff",
+  "order": 90,
+  "players": "1 人",
+  "genre": "开发工具",
+  "repo": "https://github.com/Fzcpp/switch-lab"
+}

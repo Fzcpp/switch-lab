@@ -1,0 +1,11 @@
+{
+  "name": "switch-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "switch 机制判定实验室：判定集数据的静态看板",
+  "scripts": {
+    "refresh": "node tools/refresh.mjs",
+    "build": "node tools/build.mjs"
+  }
+}

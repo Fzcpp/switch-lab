@@ -1,0 +1,717 @@
+{
+  "updatedAt": "2026-12-07T09:07:42.559Z",
+  "viewport": {
+    "width": 800,
+    "height": 600
+  },
+  "tolerance": 3,
+  "maxRatio": 0.02,
+  "passed": 25,
+  "total": 25,
+  "regressions": 0,
+  "stale": 1,
+  "cases": [
+    {
+      "id": "absolute-inset",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/absolute-inset/reference.png",
+        "adapted": "data/absolute-inset/adapted.png",
+        "diff": "data/absolute-inset/diff.png",
+        "diffNoText": "data/absolute-inset/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · absolute inset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\" id=\"stage\">\n  <div class=\"pin tl\" id=\"tl\"></div><div class=\"pin br\" id=\"br\"></div>\n  <div class=\"pin stretch\" id=\"stretch\"></div><div class=\"pin centered\" id=\"centered\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.stage{position:relative;width:300px;height:180px;margin:16px;background:#111a24}\n.pin{position:absolute;width:40px;height:40px;background:#2d6cdf}\n.tl{left:10px;top:10px}\n.br{right:10px;bottom:10px;background:#ff9f43}\n.stretch{left:60px;right:60px;top:60px;bottom:60px;width:auto;height:auto;background:#2fbf71}\n.centered{left:50%;top:50%;margin:-20px 0 0 -20px;background:#c94f4f}\n",
+        "js": "// conformance case: absolute inset\nglobalThis.__case = 'absolute-inset';\n"
+      }
+    },
+    {
+      "id": "background-layers",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 2,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/background-layers/reference.png",
+        "adapted": "data/background-layers/adapted.png",
+        "diff": "data/background-layers/diff.png",
+        "diffNoText": "data/background-layers/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-layers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stack\" id=\"stack\"></div>\n<div class=\"plain\" id=\"plain\"></div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:20px;background:#0b0f14;font:13px/20px sans-serif}\n.stack{width:180px;height:90px;margin-bottom:16px;border-radius:10px;\n  background:\n    linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 60%),\n    radial-gradient(circle at 70% 30%, rgba(255,176,58,.85), rgba(255,176,58,0) 60%),\n    linear-gradient(90deg, #2d6cdf, #2fbf71);}\n.plain{width:180px;height:90px;background:#111a24 linear-gradient(180deg, #e4572e, #2d6cdf);border-radius:6px}\n",
+        "js": "// conformance case: background-layers\nglobalThis.__case = 'background-layers';\n"
+      }
+    },
+    {
+      "id": "background-sizing",
+      "built": true,
+      "pass": true,
+      "pixels": 0.005,
+      "glyph": 0.005,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.005,
+      "images": {
+        "reference": "data/background-sizing/reference.png",
+        "adapted": "data/background-sizing/adapted.png",
+        "diff": "data/background-sizing/diff.png",
+        "diffNoText": "data/background-sizing/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-sizing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tile\" id=\"t1\"></div>\n<div class=\"tile\" id=\"t2\"></div>\n<div class=\"tile\" id=\"t3\"></div>\n<div class=\"tile\" id=\"t4\"></div>\n</body>\n</html>\n",
+        "css": "/* Each layer carries its own size, position and repeat. A gradient without\n   `background-size` fills the box; with one it becomes a tile that repeats, so\n   the painter has to clip and offset every layer separately. */\nbody { margin: 0; padding: 20px; background: #0b0f14; display: flex; flex-wrap: wrap; gap: 16px; }\n.tile { width: 180px; height: 120px; border: 1px solid #22303d; }\n#t1 {\n  background-image: radial-gradient(circle, #ffb03a 0 40%, transparent 41%);\n  background-size: 20px 20px;\n  background-repeat: repeat;\n}\n#t2 {\n  background-image: linear-gradient(#48c0e8, #48c0e8);\n  background-size: 100% 8px;\n  background-position: 0 100%;\n  background-repeat: no-repeat;\n}\n#t3 {\n  background-image:\n    linear-gradient(90deg, rgba(255, 90, 110, .9), rgba(255, 90, 110, 0)),\n    radial-gradient(circle, #7ee081 0 30%, transparent 31%);\n  background-size: 50% 100%, 18px 18px;\n  background-position: 100% 0, 10px 10px;\n  background-repeat: no-repeat, repeat;\n}\n#t4 {\n  background-image: linear-gradient(160deg, #2d6cdf, #a6e15c);\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n}\n",
+        "js": "// conformance case: background-sizing\nglobalThis.__case = 'background-sizing';\n"
+      }
+    },
+    {
+      "id": "border-sides",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0014,
+      "glyph": 0.0014,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0014,
+      "images": {
+        "reference": "data/border-sides/reference.png",
+        "adapted": "data/border-sides/adapted.png",
+        "diff": "data/border-sides/diff.png",
+        "diffNoText": "data/border-sides/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · border-sides</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"mixed\" id=\"mixed\"></div>\n<div class=\"asym\" id=\"asym\"></div>\n<div class=\"divider\" id=\"divider\"></div>\n<div class=\"box\" id=\"plain\"></div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:20px;background:#0b0f14;font:13px/20px sans-serif;color:#e6edf3}\n.box{width:120px;height:60px;margin-bottom:16px;background:#111a24}\n.mixed{width:120px;height:60px;margin-bottom:16px;background:#111a24;border-top:6px solid #e4572e;border-right:2px solid #2d6cdf;border-bottom:10px solid #2fbf71;border-left:4px solid #c9a227}\n.asym{width:120px;height:60px;margin-bottom:16px;background:#111a24;border:8px solid #e4572e;border-radius:10px 0 20px 4px}\n.divider{border-top:3px dashed #2d6cdf;margin:10px 0}\n",
+        "js": "// conformance case: border-sides\nglobalThis.__case = 'border-sides';\n"
+      }
+    },
+    {
+      "id": "box-sizing",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0016,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/box-sizing/reference.png",
+        "adapted": "data/box-sizing/adapted.png",
+        "diff": "data/box-sizing/diff.png",
+        "diffNoText": "data/box-sizing/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · box-sizing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"box\" id=\"content-box\"></div>\n  <div class=\"box bb\" id=\"border-box\"></div>\n</div>\n<div class=\"tag\">content-box 与 border-box 同声明尺寸</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:12px sans-serif}\n.row{display:flex;gap:12px;padding:16px}\n.box{width:120px;height:40px;padding:10px;border:5px solid #ff9f43;background:#1b2430;box-sizing:content-box}\n.box.bb{box-sizing:border-box}\n.tag{margin:16px 0 0 16px;color:#8b98a5}\n",
+        "js": "// conformance case: box-sizing\nglobalThis.__case = 'box-sizing';\n"
+      }
+    },
+    {
+      "id": "dom-runtime",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0001,
+      "glyph": 0.0064,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 2,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0001,
+      "images": {
+        "reference": "data/dom-runtime/reference.png",
+        "adapted": "data/dom-runtime/adapted.png",
+        "diff": "data/dom-runtime/diff.png",
+        "diffNoText": "data/dom-runtime/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-runtime</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
+        "css": "/* Everything below is built by the script, so every style it needs has to come\n   from the cascade rather than from the flat bag the build wrote. This is the\n   shape of a Vite/Lit page: an empty shell plus a runtime DOM. */\nbody { margin: 0; padding: 20px; background: #0b0f14; color: #e8eef6; font: 14px/1.5 \"Microsoft YaHei\", sans-serif; }\n.card {\n  width: 240px;\n  padding: 12px 16px;\n  border: 1px solid #35407a;\n  border-radius: 10px;\n  background: rgba(14, 19, 48, 0.86);\n}\n.card .icon {\n  display: inline-block;\n  width: 18px; height: 18px;\n  margin-right: 8px;\n  border-radius: 50%;\n  background: #35e0ff;\n  text-align: center;\n  font-style: normal;\n  color: #0b0f14;\n}\n.card .label { font-size: 13px; letter-spacing: .1em; }\n.title {\n  margin: 16px 0 0;\n  font-size: 30px;\n  font-weight: 700;\n  background-image: linear-gradient(90deg, #35e0ff, #b18cff);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}\n.btn {\n  display: block;\n  margin-top: 12px;\n  padding: 8px 14px;\n  border: 0;\n  border-radius: 8px;\n  background: color-mix(in srgb, #35e0ff 18%, #0e1330);\n  color: #e8eef6;\n  font-size: 14px;\n}\n",
+        "js": "// conformance case: dom-runtime\nglobalThis.__case = 'dom-runtime';\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  // innerHTML on a runtime node\n  const card = document.createElement('div');\n  card.className = 'card';\n  card.innerHTML = '<i class=\"icon\">a</i><span class=\"label\">运行时构建</span>';\n  host.appendChild(card);\n  // insertAdjacentElement after it\n  const title = document.createElement('div');\n  title.className = 'title';\n  title.textContent = '渐变标题';\n  card.insertAdjacentElement('afterend', title);\n  // insertAdjacentHTML before the card\n  const badge = document.createElement('div');\n  badge.className = 'card';\n  badge.textContent = '前一张卡';\n  title.insertAdjacentElement('afterend', badge);\n  // a color-mix background on a button, then a replaceWith swap\n  const button = document.createElement('button');\n  button.className = 'btn';\n  button.textContent = '开始';\n  badge.after(button);\n  const swap = document.createElement('span');\n  swap.className = 'label';\n  swap.textContent = '换掉';\n  button.replaceWith(Object.assign(document.createElement('button'), { className: 'btn', textContent: '开始' }));\n  host.appendChild(swap);\n})();\n"
+      }
+    },
+    {
+      "id": "flex-shrink",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/flex-shrink/reference.png",
+        "adapted": "data/flex-shrink/adapted.png",
+        "diff": "data/flex-shrink/diff.png",
+        "diffNoText": "data/flex-shrink/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-shrink</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\"><div class=\"a\" id=\"a\"></div><div class=\"b\" id=\"b\"></div><div class=\"c\" id=\"c\"></div></div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:12px sans-serif}\n.row{display:flex;width:300px;margin:16px}\n.row div{height:36px;background:#2d6cdf}\n.a{width:200px;flex-shrink:0;background:#ff9f43}\n.b{width:200px;flex-shrink:1}\n.c{width:200px;flex-shrink:2;background:#2fbf71}\n",
+        "js": "// conformance case: flex-shrink\nglobalThis.__case = 'flex-shrink';\n"
+      }
+    },
+    {
+      "id": "flex-wrap-rows",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0001,
+      "glyph": 0.0023,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0001,
+      "images": {
+        "reference": "data/flex-wrap-rows/reference.png",
+        "adapted": "data/flex-wrap-rows/adapted.png",
+        "diff": "data/flex-wrap-rows/diff.png",
+        "diffNoText": "data/flex-wrap-rows/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-wrap-rows</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"foot\" id=\"f1\">\n  <button class=\"btn\" id=\"b1\">音效：开</button>\n  <span class=\"dot\" id=\"d1\">·</span>\n  <button class=\"btn\" id=\"b2\" hidden>返回游戏厅</button>\n  <span class=\"note\" id=\"n1\">同人学习项目 · 美术与音效全部程序生成</span>\n</div>\n</body>\n</html>\n",
+        "css": "/* A wrapped flex row takes the cross size of the items in it. Pulling in an\n   extra strut made the second row 21px where the reference has 16px, which\n   centred the whole start screen 2.5px too high. */\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; font-size: 10px; }\n.foot {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 5px 10px;\n  font-size: 10px;\n}\n.btn { width: 48px; height: 28px; border: 0; font-size: 10px; background: #1b2632; color: #cfe3f5; }\n.dot { display: none; }\n.note { width: 100%; text-align: center; color: #7d8fa3; font-size: 10px; }\n",
+        "js": "// conformance case: flex-wrap-rows\nglobalThis.__case = 'flex-wrap-rows';\n"
+      }
+    },
+    {
+      "id": "grid-tracks",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/grid-tracks/reference.png",
+        "adapted": "data/grid-tracks/adapted.png",
+        "diff": "data/grid-tracks/diff.png",
+        "diffNoText": "data/grid-tracks/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid tracks</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <div class=\"cell fixed\" id=\"c1\"></div><div class=\"cell\" id=\"c2\"></div>\n  <div class=\"cell\" id=\"c3\"></div><div class=\"cell fixed\" id=\"c4\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:12px sans-serif}\n.grid{display:grid;grid-template-columns:60px repeat(2,minmax(0,1fr)) auto;gap:10px;width:400px;margin:16px;padding:8px;background:#111a24}\n.cell{height:28px;background:#2d6cdf}\n.cell.fixed{background:#ff9f43}\n",
+        "js": "// conformance case: grid tracks\nglobalThis.__case = 'grid-tracks';\n"
+      }
+    },
+    {
+      "id": "inline-baseline",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0046,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0.5,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/inline-baseline/reference.png",
+        "adapted": "data/inline-baseline/adapted.png",
+        "diff": "data/inline-baseline/diff.png",
+        "diffNoText": "data/inline-baseline/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline-baseline</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\" id=\"r1\"><span class=\"badge\" id=\"b1\">middle</span> 与文字垂直居中</div>\n<div class=\"row\" id=\"r2\"><span class=\"badge top\" id=\"b2\">top</span> 顶对齐</div>\n<div class=\"row\" id=\"r3\"><span class=\"badge bottom\" id=\"b3\">bottom</span> 底对齐</div>\n<div class=\"row\" id=\"r4\">小字<span class=\"big\" id=\"big\">大字</span>小字</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:14px/22px sans-serif}\n.row{margin-bottom:18px}\n.badge{display:inline-block;height:30px;line-height:30px;padding:0 12px;border-radius:8px;background:#2d6cdf;font-size:12px;vertical-align:middle}\n.top{vertical-align:top}\n.bottom{vertical-align:bottom}\n.big{font-size:30px}\n",
+        "js": "// conformance case: inline-baseline\nglobalThis.__case = 'inline-baseline';\n"
+      }
+    },
+    {
+      "id": "inline-boxes",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0001,
+      "glyph": 0.0042,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 2,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "已知残差在当前平台已通过（可考虑收紧该条目）",
+      "known": false,
+      "stale": true,
+      "paint": 0.0001,
+      "images": {
+        "reference": "data/inline-boxes/reference.png",
+        "adapted": "data/inline-boxes/adapted.png",
+        "diff": "data/inline-boxes/diff.png",
+        "diffNoText": "data/inline-boxes/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline boxes</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p id=\"p1\">按 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 释放技能，再按 <kbd>P</kbd> 暂停。</p>\n<p id=\"p2\"><span class=\"mid\">middle 对齐</span><span class=\"tall\">大字</span> 之后的文字</p>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:13px/20px sans-serif}\np{margin:16px;max-width:340px}\nkbd{padding:1px 5px;border:1px solid #4b5a6b;border-bottom-width:2px;border-radius:4px;background:#161f2a;font:11px monospace}\n.mid{vertical-align:middle}\n.tall{font-size:24px}\n",
+        "js": "// conformance case: inline boxes\nglobalThis.__case = 'inline-boxes';\n"
+      }
+    },
+    {
+      "id": "inline-flex-trim",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0002,
+      "glyph": 0.0034,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0.5,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0002,
+      "images": {
+        "reference": "data/inline-flex-trim/reference.png",
+        "adapted": "data/inline-flex-trim/adapted.png",
+        "diff": "data/inline-flex-trim/diff.png",
+        "diffNoText": "data/inline-flex-trim/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline-flex-trim</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\" id=\"r1\"><i id=\"dot1\"></i>\n  LOWPOLY ARCADE · 非官方复刻\n</div>\n<div class=\"row\" id=\"r2\">  前导空格 <b id=\"b2\">加粗</b>\n  尾随空格  </div>\n<div class=\"row\" id=\"r3\"><i id=\"dot3\"></i> <span id=\"s3\">两段</span>\n  <span id=\"s3b\">文本</span></div>\n</body>\n</html>\n",
+        "css": "/* Anonymous flex items trim the white space around their text. A collapsed\n   leading space kept its advance, and with letter-spacing it also kept one\n   spacing step, so a letter-spaced inline-flex eyebrow came out 7.7px too\n   wide. */\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; }\n.row {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  margin: 0 0 16px;\n  font-family: \"Cascadia Code\", Consolas, monospace;\n  font-size: 10px;\n  letter-spacing: .18em;\n  text-transform: uppercase;\n}\n.row i { width: 7px; height: 7px; border-radius: 50%; background: #ffb03a; }\n.row b { font-weight: 700; }\n",
+        "js": "// conformance case: inline-flex-trim\nglobalThis.__case = 'inline-flex-trim';\n"
+      }
+    },
+    {
+      "id": "line-height-normal",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.007,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0.9,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/line-height-normal/reference.png",
+        "adapted": "data/line-height-normal/adapted.png",
+        "diff": "data/line-height-normal/diff.png",
+        "diffNoText": "data/line-height-normal/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-height-normal</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"mono\" id=\"m1\">生涯 12 场 · 最高 7 分</p>\n<p class=\"mono tiny\" id=\"m2\">关卡 3 / 12</p>\n<p class=\"mono\" id=\"m3\">LOWPOLY ARCADE</p>\n<p class=\"ui\" id=\"u1\">连击 <b id=\"u1b\">×3</b> 倍率</p>\n<p class=\"big\" id=\"b1\"><span id=\"b1s\">打砖块</span></p>\n<p class=\"fixed\" id=\"f1\">固定行高 20px 的混合 Mix 文本</p>\n</body>\n</html>\n",
+        "css": "/* line-height: normal is the font's own strut, and the strut of the fonts the\n   run really uses: CJK glyphs come from a fallback font, whose ascent and\n   descent are taller than the Latin primary. A 10px Cascadia line is 14px,\n   not the 11px the Latin metrics alone give. */\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; }\np { margin: 0 0 12px; }\n.mono { font-family: \"Cascadia Code\", Consolas, monospace; font-size: 10px; }\n.tiny { font-size: 9px; }\n.ui { font-family: \"Segoe UI\", \"Microsoft YaHei\", sans-serif; font-size: 16px; }\n.big { font-family: \"Cascadia Code\", Consolas, monospace; font-size: 40px; }\n.fixed { font-size: 13px; line-height: 20px; }\n",
+        "js": "// conformance case: line-height-normal\nglobalThis.__case = 'line-height-normal';\n"
+      }
+    },
+    {
+      "id": "min-max-clamp",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0007,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/min-max-clamp/reference.png",
+        "adapted": "data/min-max-clamp/adapted.png",
+        "diff": "data/min-max-clamp/diff.png",
+        "diffNoText": "data/min-max-clamp/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · min/max/clamp</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"a\" id=\"a\"></div><div class=\"b\" id=\"b\"></div><div class=\"c\" id=\"c\"></div>\n  <div class=\"d\" id=\"d\">clamp 字号</div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.wrap{padding:16px;display:flex;flex-direction:column;gap:10px}\n.a{width:min(50%, 160px);height:24px;background:#2d6cdf}\n.b{width:clamp(80px, 30vw, 200px);height:24px;background:#ff9f43}\n.c{width:calc(100% - 120px);height:24px;background:#2fbf71}\n.d{font-size:clamp(10px, 1.6vw, 18px);background:#1b2430;padding:4px;color:#e6edf3}\n",
+        "js": "// conformance case: min/max/clamp\nglobalThis.__case = 'min-max-clamp';\n"
+      }
+    },
+    {
+      "id": "overflow-clip",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/overflow-clip/reference.png",
+        "adapted": "data/overflow-clip/adapted.png",
+        "diff": "data/overflow-clip/diff.png",
+        "diffNoText": "data/overflow-clip/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · overflow-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"clip\" id=\"clip\"><div class=\"inner\" id=\"inner-clipped\"></div></div>\n<div class=\"free\" id=\"free\"><div class=\"inner\" id=\"inner-free\"></div></div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:20px;background:#0b0f14}\n.clip{width:160px;height:80px;overflow:hidden;background:#111a24;margin-bottom:16px;border-radius:8px}\n.free{width:160px;height:80px;overflow:visible;background:#111a24}\n.inner{width:260px;height:140px;background:linear-gradient(90deg,#e4572e,#2d6cdf)}\n.label{width:260px;height:30px;background:#2fbf71}\n",
+        "js": "// conformance case: overflow-clip\nglobalThis.__case = 'overflow-clip';\n"
+      }
+    },
+    {
+      "id": "percentage-height",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0013,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/percentage-height/reference.png",
+        "adapted": "data/percentage-height/adapted.png",
+        "diff": "data/percentage-height/diff.png",
+        "diffNoText": "data/percentage-height/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · percentage height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"outer\" id=\"outer\">\n  <div class=\"half\" id=\"half\"><div class=\"full\" id=\"full\"></div></div>\n</div>\n<div class=\"auto\" id=\"auto\">auto 高度不参与百分比</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:12px sans-serif}\n.outer{width:200px;height:200px;margin:16px;background:#111a24}\n.half{height:50%;background:#2d6cdf}\n.full{height:100%;background:#ff9f43}\n.auto{height:auto;padding:10px;background:#2fbf71}\n",
+        "js": "// conformance case: percentage height\nglobalThis.__case = 'percentage-height';\n"
+      }
+    },
+    {
+      "id": "radius-shadow",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/radius-shadow/reference.png",
+        "adapted": "data/radius-shadow/adapted.png",
+        "diff": "data/radius-shadow/diff.png",
+        "diffNoText": "data/radius-shadow/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · radius & shadow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"dot\" id=\"dot\"></div><div class=\"pill\" id=\"pill\"></div>\n  <div class=\"ellipse\" id=\"ellipse\"></div><div class=\"hard\" id=\"hard\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.wrap{display:flex;gap:18px;padding:20px}\n.dot{width:24px;height:24px;border-radius:50%;background:#ffb03a;box-shadow:0 0 0 4px rgba(255,176,58,.15),0 0 18px rgba(255,176,58,.55)}\n.pill{width:120px;height:40px;border-radius:20px;background:#2d6cdf}\n.ellipse{width:120px;height:40px;border-radius:50%;background:#2fbf71}\n.hard{width:60px;height:24px;background:#c94f4f;border-radius:6px;box-shadow:0 4px 0 #6a1f1f}\n",
+        "js": "// conformance case: radius & shadow\nglobalThis.__case = 'radius-shadow';\n"
+      }
+    },
+    {
+      "id": "text-indent",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0099,
+      "rects": 0,
+      "compared": 2,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/text-indent/reference.png",
+        "adapted": "data/text-indent/adapted.png",
+        "diff": "data/text-indent/diff.png",
+        "diffNoText": "data/text-indent/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-indent</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"p\" id=\"em\">首行缩进三个字，第二行回到左边，这一段用来确认 text-indent 只作用于第一行。</p>\n<p class=\"q\" id=\"percent\">百分比缩进，按包含块宽度计算，第二行同样不缩进。</p>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:16px/28px sans-serif}\n.p{width:340px;text-indent:3em;background:#111a24}\n.q{width:340px;text-indent:12%;background:#111a24}\n",
+        "js": "// conformance case: text-indent\nglobalThis.__case = 'text-indent';\n"
+      }
+    },
+    {
+      "id": "text-mechanics",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0112,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/text-mechanics/reference.png",
+        "adapted": "data/text-mechanics/adapted.png",
+        "diff": "data/text-mechanics/diff.png",
+        "diffNoText": "data/text-mechanics/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text mechanics</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"indent\" id=\"indent\">首行缩进两字符，这一段用来看 text-indent 是否只作用于第一行，并且 em 相对元素自身字号。</div>\n<div class=\"ellipsis\" id=\"ellipsis\">这是一段很长很长的文字，用来验证 text-overflow ellipsis 在 nowrap 加 overflow hidden 下会截断并补上省略号</div>\n<div class=\"valign\" id=\"valign\"><span class=\"badge\" id=\"badge\">徽标</span> 与文字垂直居中</div>\n<div class=\"upper\" id=\"upper\">text transform sample</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:16px;background:#0b0f14;color:#e6edf3;font:14px/22px sans-serif}\n.indent{width:360px;margin-bottom:16px;text-indent:2em}\n.ellipsis{width:220px;margin-bottom:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.valign{margin-bottom:16px}\n.valign .badge{display:inline-block;height:28px;line-height:28px;padding:0 10px;border-radius:6px;background:#2d6cdf;vertical-align:middle;font-size:12px}\n.upper{text-transform:uppercase;letter-spacing:.06em}\n",
+        "js": "// conformance case: text mechanics\nglobalThis.__case = 'text-mechanics';\n"
+      }
+    },
+    {
+      "id": "text-overflow",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0051,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/text-overflow/reference.png",
+        "adapted": "data/text-overflow/adapted.png",
+        "diff": "data/text-overflow/diff.png",
+        "diffNoText": "data/text-overflow/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-overflow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"line\" id=\"ellipsis\">这一段文字足够长，用来验证省略号会不会出现</div>\n<div class=\"line\" id=\"ellipsis2\">short</div>\n<div class=\"long\" id=\"clip\">这一段用 clip，直接裁掉不加省略号</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:16px/24px sans-serif}\n.line{width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#111a24;margin-bottom:14px}\n.long{width:260px;white-space:nowrap;overflow:hidden;text-overflow:clip;background:#111a24}\n",
+        "js": "// conformance case: text-overflow\nglobalThis.__case = 'text-overflow';\n"
+      }
+    },
+    {
+      "id": "transform-bounds",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/transform-bounds/reference.png",
+        "adapted": "data/transform-bounds/adapted.png",
+        "diff": "data/transform-bounds/diff.png",
+        "diffNoText": "data/transform-bounds/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · transform-bounds</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\" id=\"s1\"><div class=\"rot\" id=\"rot\"></div></div>\n<div class=\"stage\" id=\"s2\"><div class=\"scaled\" id=\"scaled\"></div></div>\n<div class=\"stage\" id=\"s3\"><div class=\"skewed\" id=\"skewed\"></div></div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:13px/20px sans-serif;color:#e6edf3}\n.stage{position:relative;width:200px;height:120px;background:#111a24;margin-bottom:18px}\n.rot{position:absolute;left:40px;top:20px;width:100px;height:60px;background:#e4572e;transform:rotate(20deg)}\n.scaled{position:absolute;left:40px;top:20px;width:100px;height:60px;background:#2d6cdf;transform:scale(1.25)}\n.skewed{position:absolute;left:40px;top:20px;width:100px;height:60px;background:#2fbf71;transform:skewX(12deg)}\n",
+        "js": "// conformance case: transform-bounds\nglobalThis.__case = 'transform-bounds';\n"
+      }
+    },
+    {
+      "id": "transform-units",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.017,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/transform-units/reference.png",
+        "adapted": "data/transform-units/adapted.png",
+        "diff": "data/transform-units/diff.png",
+        "diffNoText": "data/transform-units/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · transform-units</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"title\" id=\"t1\"><span id=\"solid\">打砖</span><span class=\"slash\" id=\"slash\"></span><span id=\"solid2\">块</span></div>\n<div class=\"stage\"><div class=\"moved\" id=\"m1\"></div></div>\n<div class=\"stage\"><div class=\"moved2\" id=\"m2\"></div></div>\n</body>\n</html>\n",
+        "css": "/* Transform lengths resolve in em/rem/% against the element, not against 1px.\n   `translateY(.05em)` on a 96px inline-block is 4.8px; reading the number\n   alone made it 0.05px and the box landed 4.5px high. */\nhtml { font-size: 20px; }\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; }\n.title {\n  display: flex;\n  align-items: center;\n  font-size: 96px;\n  line-height: .84;\n}\n.slash {\n  display: inline-block;\n  width: 20px;\n  height: 64px;\n  margin: 0 .06em;\n  background: #ffb03a;\n  transform: skewX(-18deg) translateY(.05em);\n}\n.stage { margin: 40px 0; width: 200px; height: 80px; background: #111a24; }\n.moved {\n  width: 60px;\n  height: 30px;\n  font-size: 12px;\n  background: #48c0e8;\n  transform: translate(10%, 2em);\n}\n.moved2 {\n  width: 60px;\n  height: 30px;\n  background: #7ee081;\n  transform: translate(-1.5rem, .5em);\n}\n",
+        "js": "// conformance case: transform-units\nglobalThis.__case = 'transform-units';\n"
+      }
+    },
+    {
+      "id": "webgl-context",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 1,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/webgl-context/reference.png",
+        "adapted": "data/webgl-context/adapted.png",
+        "diff": "data/webgl-context/diff.png",
+        "diffNoText": "data/webgl-context/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · webgl-context</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"gl\" width=\"320\" height=\"200\"></canvas>\n</body>\n</html>\n",
+        "css": "/* WebGL link: the context must be a real WebGL2 context (three.js decides its\n   shader dialect with instanceof), textures may come from our canvas nodes, and\n   the drawing buffer must survive long enough to be composited. */\nbody { margin: 0; padding: 24px; background: #0b0f14; }\ncanvas { display: block; border: 1px solid #22303d; }\n",
+        "js": "// conformance case: webgl-context\nglobalThis.__case = 'webgl-context';\n(function draw() {\n  const canvas = document.getElementById('gl');\n  const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');\n  if (!gl) return;\n  // A 2D canvas standing in for a game-generated texture.\n  const source = document.createElement('canvas');\n  source.width = 4;\n  source.height = 4;\n  const sctx = source.getContext('2d');\n  sctx.fillStyle = '#ffb03a';\n  sctx.fillRect(0, 0, 4, 4);\n  sctx.fillStyle = '#48c0e8';\n  sctx.fillRect(0, 0, 2, 2);\n  const texture = gl.createTexture();\n  gl.bindTexture(gl.TEXTURE_2D, texture);\n  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);\n  const vs = gl.createShader(gl.VERTEX_SHADER);\n  gl.shaderSource(vs, 'attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }');\n  gl.compileShader(vs);\n  const fs = gl.createShader(gl.FRAGMENT_SHADER);\n  // dFdx is what broke when the renderer believed it had WebGL1.\n  gl.shaderSource(fs, '#version 300 es\\nprecision mediump float; in vec2 v; out vec4 o; void main(){ float d = dFdx(v.x) + dFdy(v.y); o = vec4(v, 0.6 + d, 1.0); }');\n  gl.compileShader(fs);\n  if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) return;\n  const program = gl.createProgram();\n  gl.attachShader(program, vs);\n  gl.attachShader(program, fs);\n  gl.linkProgram(program);\n  gl.useProgram(program);\n  const buffer = gl.createBuffer();\n  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);\n  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.8, -0.8, 0.8, -0.8, 0.0, 0.8]), gl.STATIC_DRAW);\n  const loc = gl.getAttribLocation(program, 'p');\n  gl.enableVertexAttribArray(loc);\n  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);\n  gl.clearColor(0.04, 0.06, 0.08, 1);\n  gl.clear(gl.COLOR_BUFFER_BIT);\n  gl.drawArrays(gl.TRIANGLES, 0, 3);\n})();\n"
+      }
+    },
+    {
+      "id": "whitespace-align",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.008,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/whitespace-align/reference.png",
+        "adapted": "data/whitespace-align/adapted.png",
+        "diff": "data/whitespace-align/diff.png",
+        "diffNoText": "data/whitespace-align/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · whitespace &amp; align</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"center\" id=\"center\">这一行居中，第二行也应该居中</p>\n<p class=\"right\" id=\"right\">这一行右对齐，第二行同样右对齐</p>\n<pre class=\"pre\" id=\"pre\">第一行\n  缩进两个空格\n    再缩进四个</pre>\n<div class=\"prewrap\" id=\"prewrap\">保留   连续空格\n并且保留换行</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:14px/22px sans-serif}\np{margin:0 0 14px;width:260px;background:#111a24}\n.center{text-align:center}\n.right{text-align:right}\n.pre{margin:0 0 14px;padding:8px;width:260px;background:#111a24;font:12px/18px monospace;white-space:pre}\n.prewrap{margin:0;padding:8px;width:260px;background:#111a24;font:12px/18px monospace;white-space:pre-wrap}\n",
+        "js": "// conformance case: whitespace & align\nglobalThis.__case = 'whitespace-align';\n"
+      }
+    },
+    {
+      "id": "z-index",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/z-index/reference.png",
+        "adapted": "data/z-index/adapted.png",
+        "diff": "data/z-index/diff.png",
+        "diffNoText": "data/z-index/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · z-index</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\" id=\"stage\">\n  <div class=\"box a\" id=\"a\"></div>\n  <div class=\"box b\" id=\"b\"></div>\n  <div class=\"box c\" id=\"c\"></div>\n  <div class=\"plain\" id=\"plain\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b0f14}\n.stage{position:relative;width:240px;height:160px;margin:20px;background:#0f1620}\n.box{position:absolute;width:120px;height:100px;border-radius:8px}\n.a{left:0;top:0;background:#e4572e;z-index:1}\n.b{left:60px;top:30px;background:#2d6cdf;z-index:3}\n.c{left:120px;top:60px;background:#2fbf71;z-index:2}\n.plain{position:absolute;left:30px;top:70px;width:120px;height:60px;background:#c9a227;z-index:0}\n",
+        "js": "// conformance case: z-index\nglobalThis.__case = 'z-index';\n"
+      }
+    }
+  ]
+}
