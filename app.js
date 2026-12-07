@@ -9,13 +9,14 @@
 const state = {
   data: null,
   id: null,
-  view: 'diff'
+  // 先看原版，再对照适配版；差异图放在后面（它是 pixelmatch 的浅色差异图，需要浅底）。
+  view: 'reference'
 };
 
 const VIEWS = [
-  { key: 'diff', label: '差异图' },
   { key: 'reference', label: '原版' },
   { key: 'adapted', label: '适配版' },
+  { key: 'diff', label: '差异图' },
   { key: 'diffNoText', label: '差异·去文字' }
 ];
 
@@ -86,7 +87,8 @@ function renderDetail() {
     '<span class="note">' + (item.reason && item.reason !== 'ok' ? item.reason : '矩形、文本与结构全部命中') + '</span>',
     '</div>',
     '<div class="tabs">' + tabs + '</div>',
-    '<div class="shot">' + (src ? '<img alt="' + item.id + ' ' + state.view + '" src="' + src + '">' : '') + '</div>',
+    '<div class="shot ' + (state.view.startsWith('diff') ? 'diff' : '') + '">'
+      + (src ? '<img alt="' + item.id + ' ' + state.view + '" src="' + src + '">' : '') + '</div>',
     '<div class="grid">',
     metric('paint 像素差', pct(item.paint), item.paint > 0.02 ? 'warn' : 'good'),
     metric('glyph 整帧差', pct(item.glyph)),
