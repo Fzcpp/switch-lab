@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:45:57.815Z",
+  "updatedAt": "2026-12-07T14:58:35.865Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -239,8 +239,8 @@
       "id": "canvas2d-draw",
       "built": true,
       "pass": true,
-      "pixels": 0.0005,
-      "glyph": 0.0005,
+      "pixels": 0,
+      "glyph": 0,
       "rects": 0,
       "compared": 1,
       "maxDelta": 0,
@@ -250,7 +250,7 @@
       "worst": [],
       "reasons": [],
       "reason": "ok",
-      "paint": 0.0005,
+      "paint": 0,
       "images": {
         "reference": "data/canvas2d-draw/reference.png",
         "adapted": "data/canvas2d-draw/adapted.png",
