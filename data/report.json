@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T13:22:16.178Z",
+  "updatedAt": "2026-12-07T13:30:24.296Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 36,
-  "total": 45,
+  "passed": 37,
+  "total": 46,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -888,6 +888,34 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · overflow-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"clip\" id=\"clip\"><div class=\"inner\" id=\"inner-clipped\"></div></div>\n<div class=\"free\" id=\"free\"><div class=\"inner\" id=\"inner-free\"></div></div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14}\n.clip{width:160px;height:80px;overflow:hidden;background:#111a24;margin-bottom:16px;border-radius:8px}\n.free{width:160px;height:80px;overflow:visible;background:#111a24}\n.inner{width:260px;height:140px;background:linear-gradient(90deg,#e4572e,#2d6cdf)}\n.label{width:260px;height:30px;background:#2fbf71}\n",
         "js": "// conformance case: overflow-clip\nglobalThis.__case = 'overflow-clip';\n"
+      }
+    },
+    {
+      "id": "paint-order",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/paint-order/reference.png",
+        "adapted": "data/paint-order/adapted.png",
+        "diff": "data/paint-order/diff.png",
+        "diffNoText": "data/paint-order/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · paint-order</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"scene\">\n  <div class=\"rel\"><div class=\"abs\"></div></div>\n  <div class=\"flow\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 定位盒与普通流盒的绘制先后：.rel 是 position: relative、z-index: auto，它的\n   绝对定位子盒要画在后面那个普通流盒之上（CSS 2.1 附录 E 阶段 8）。按文档顺序\n   画的话，蓝色块会盖住橘色块——重叠区 200x140 是 5.8%，一眼能判出来。 */\nbody { margin: 0; background: #0b0f14; }\n.scene { position: relative; width: 300px; height: 260px; margin: 12px; }\n.rel { position: relative; width: 40px; height: 40px; }\n.abs { position: absolute; left: 20px; top: 20px; width: 200px; height: 200px; background: #ff9f43; }\n.flow { width: 240px; height: 160px; margin-top: 40px; background: #2d6cdf; }\n",
+        "js": "// conformance case: paint-order\nglobalThis.__case = \"paint-order\";\n"
       }
     },
     {
