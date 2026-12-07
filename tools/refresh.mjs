@@ -62,6 +62,20 @@ const IMAGES = {
   diff: 'diff.png',
   diffNoText: 'diff-notext.png'
 };
+const TYPORA_IMAGES = {
+  typora: ['adapted.png', 'typora.png'],
+  typoraDiff: ['diff.png', 'typora-diff.png'],
+  typoraDiffNoText: ['diff-notext.png', 'typora-diff-notext.png']
+};
+const typoraOutDir = path.join(switchDir, 'verify-output', 'conformance-typora');
+const typoraSummaryPath = path.join(typoraOutDir, 'report.json');
+const typoraSummary = existsSync(typoraSummaryPath)
+  ? JSON.parse(readFileSync(typoraSummaryPath, 'utf8'))
+  : null;
+const typoraById = new Map(
+  (typoraSummary && Array.isArray(typoraSummary.cases) ? typoraSummary.cases : [])
+    .map((row) => [row.id, row])
+);
 const SOURCES = { html: 'index.html', css: 'style.css', js: 'case.js' };
 
 const dataDir = path.join(root, 'data');
@@ -79,13 +93,33 @@ for (const row of summary.cases || []) {
     cpSync(from, path.join(dataDir, row.id, file));
     images[key] = 'data/' + row.id + '/' + file;
   }
+  for (const [key, [fromFile, toFile]] of Object.entries(TYPORA_IMAGES)) {
+    const from = path.join(typoraOutDir, row.id, fromFile);
+    if (!existsSync(from)) continue;
+    mkdirSync(path.join(dataDir, row.id), { recursive: true });
+    cpSync(from, path.join(dataDir, row.id, toFile));
+    images[key] = 'data/' + row.id + '/' + toFile;
+  }
   const source = {};
   for (const [key, file] of Object.entries(SOURCES)) {
     const from = path.join(switchDir, 'conformance', 'cases', row.id, file);
     if (existsSync(from)) source[key] = readFileSync(from, 'utf8');
   }
+  const typoraRow = typoraById.get(row.id);
+  const typora = typoraRow ? {
+    pass: typoraRow.pass,
+    paint: typoraRow.pixels,
+    glyph: typoraRow.glyph,
+    rects: typoraRow.rects,
+    compared: typoraRow.compared,
+    maxDelta: typoraRow.maxDelta,
+    text: typoraRow.text,
+    onlyReference: typoraRow.onlyReference,
+    onlyAdapted: typoraRow.onlyAdapted,
+    reason: typoraRow.reason
+  } : null;
   // 汇总里的像素列叫 pixels（paint 口径）；页面上统一用 paint 这个名字。
-  cases.push({ ...row, paint: row.pixels, images, source });
+  cases.push({ ...row, paint: row.pixels, images, source, ...(typora ? { typora } : {}) });
 }
 
 const payload = {
@@ -97,6 +131,11 @@ const payload = {
   total: summary.total,
   regressions: summary.regressions,
   stale: summary.stale,
+  typora: typoraSummary ? {
+    passed: typoraSummary.passed,
+    total: typoraSummary.total,
+    regressions: typoraSummary.regressions
+  } : null,
   cases
 };
 writeFileSync(path.join(dataDir, 'report.json'), JSON.stringify(payload, null, 2) + '\n');

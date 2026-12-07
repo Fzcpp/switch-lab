@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:30:45.809Z",
+  "updatedAt": "2026-12-07T19:10:24.366Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -10,6 +10,11 @@
   "total": 60,
   "regressions": 0,
   "stale": 0,
+  "typora": {
+    "passed": 0,
+    "total": 60,
+    "regressions": 60
+  },
   "cases": [
     {
       "number": 1,
@@ -32,12 +37,27 @@
         "reference": "data/absolute-inset/reference.png",
         "adapted": "data/absolute-inset/adapted.png",
         "diff": "data/absolute-inset/diff.png",
-        "diffNoText": "data/absolute-inset/diff-notext.png"
+        "diffNoText": "data/absolute-inset/diff-notext.png",
+        "typora": "data/absolute-inset/typora.png",
+        "typoraDiff": "data/absolute-inset/typora-diff.png",
+        "typoraDiffNoText": "data/absolute-inset/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · absolute inset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\" id=\"stage\">\n  <div class=\"pin tl\" id=\"tl\"></div><div class=\"pin br\" id=\"br\"></div>\n  <div class=\"pin stretch\" id=\"stretch\"></div><div class=\"pin centered\" id=\"centered\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.stage{position:relative;width:300px;height:180px;margin:16px;background:#111a24}\n.pin{position:absolute;width:40px;height:40px;background:#2d6cdf}\n.tl{left:10px;top:10px}\n.br{right:10px;bottom:10px;background:#ff9f43}\n.stretch{left:60px;right:60px;top:60px;bottom:60px;width:auto;height:auto;background:#2fbf71}\n.centered{left:50%;top:50%;margin:-20px 0 0 -20px;background:#c94f4f}\n",
         "js": "// conformance case: absolute inset\nglobalThis.__case = 'absolute-inset';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0292,
+        "glyph": 0.0292,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 5,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -61,12 +81,27 @@
         "reference": "data/box-sizing/reference.png",
         "adapted": "data/box-sizing/adapted.png",
         "diff": "data/box-sizing/diff.png",
-        "diffNoText": "data/box-sizing/diff-notext.png"
+        "diffNoText": "data/box-sizing/diff-notext.png",
+        "typora": "data/box-sizing/typora.png",
+        "typoraDiff": "data/box-sizing/typora-diff.png",
+        "typoraDiffNoText": "data/box-sizing/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · box-sizing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"box\" id=\"content-box\"></div>\n  <div class=\"box bb\" id=\"border-box\"></div>\n</div>\n<div class=\"tag\">content-box 与 border-box 同声明尺寸</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:12px sans-serif}\n.row{display:flex;gap:12px;padding:16px}\n.box{width:120px;height:40px;padding:10px;border:5px solid #ff9f43;background:#1b2430;box-sizing:content-box}\n.box.bb{box-sizing:border-box}\n.tag{margin:16px 0 0 16px;color:#8b98a5}\n",
         "js": "// conformance case: box-sizing\nglobalThis.__case = 'box-sizing';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0075,
+        "glyph": 0.0085,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -90,12 +125,27 @@
         "reference": "data/flex-shrink/reference.png",
         "adapted": "data/flex-shrink/adapted.png",
         "diff": "data/flex-shrink/diff.png",
-        "diffNoText": "data/flex-shrink/diff-notext.png"
+        "diffNoText": "data/flex-shrink/diff-notext.png",
+        "typora": "data/flex-shrink/typora.png",
+        "typoraDiff": "data/flex-shrink/typora-diff.png",
+        "typoraDiffNoText": "data/flex-shrink/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-shrink</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\"><div class=\"a\" id=\"a\"></div><div class=\"b\" id=\"b\"></div><div class=\"c\" id=\"c\"></div></div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:12px sans-serif}\n.row{display:flex;width:300px;margin:16px}\n.row div{height:36px;background:#2d6cdf}\n.a{width:200px;flex-shrink:0;background:#ff9f43}\n.b{width:200px;flex-shrink:1}\n.c{width:200px;flex-shrink:2;background:#2fbf71}\n",
         "js": "// conformance case: flex-shrink\nglobalThis.__case = 'flex-shrink';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0225,
+        "glyph": 0.0225,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 3,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -119,12 +169,27 @@
         "reference": "data/grid-tracks/reference.png",
         "adapted": "data/grid-tracks/adapted.png",
         "diff": "data/grid-tracks/diff.png",
-        "diffNoText": "data/grid-tracks/diff-notext.png"
+        "diffNoText": "data/grid-tracks/diff-notext.png",
+        "typora": "data/grid-tracks/typora.png",
+        "typoraDiff": "data/grid-tracks/typora-diff.png",
+        "typoraDiffNoText": "data/grid-tracks/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid tracks</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <div class=\"cell fixed\" id=\"c1\"></div><div class=\"cell\" id=\"c2\"></div>\n  <div class=\"cell\" id=\"c3\"></div><div class=\"cell fixed\" id=\"c4\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:12px sans-serif}\n.grid{display:grid;grid-template-columns:60px repeat(2,minmax(0,1fr)) auto;gap:10px;width:400px;margin:16px;padding:8px;background:#111a24}\n.cell{height:28px;background:#2d6cdf}\n.cell.fixed{background:#ff9f43}\n",
         "js": "// conformance case: grid tracks\nglobalThis.__case = 'grid-tracks';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0216,
+        "glyph": 0.0216,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -148,12 +213,27 @@
         "reference": "data/inline-boxes/reference.png",
         "adapted": "data/inline-boxes/adapted.png",
         "diff": "data/inline-boxes/diff.png",
-        "diffNoText": "data/inline-boxes/diff-notext.png"
+        "diffNoText": "data/inline-boxes/diff-notext.png",
+        "typora": "data/inline-boxes/typora.png",
+        "typoraDiff": "data/inline-boxes/typora-diff.png",
+        "typoraDiffNoText": "data/inline-boxes/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline boxes</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p id=\"p1\">按 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 释放技能，再按 <kbd>P</kbd> 暂停。</p>\n<p id=\"p2\"><span class=\"mid\">middle 对齐</span><span class=\"tall\">大字</span> 之后的文字</p>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:13px/20px sans-serif}\np{margin:16px;max-width:340px}\nkbd{padding:1px 5px;border:1px solid #4b5a6b;border-bottom-width:2px;border-radius:4px;background:#161f2a;font:11px monospace}\n.mid{vertical-align:middle}\n.tall{font-size:24px}\n",
         "js": "// conformance case: inline boxes\nglobalThis.__case = 'inline-boxes';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0001,
+        "glyph": 0.0031,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 8,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -177,12 +257,27 @@
         "reference": "data/min-max-clamp/reference.png",
         "adapted": "data/min-max-clamp/adapted.png",
         "diff": "data/min-max-clamp/diff.png",
-        "diffNoText": "data/min-max-clamp/diff-notext.png"
+        "diffNoText": "data/min-max-clamp/diff-notext.png",
+        "typora": "data/min-max-clamp/typora.png",
+        "typoraDiff": "data/min-max-clamp/typora-diff.png",
+        "typoraDiffNoText": "data/min-max-clamp/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · min/max/clamp</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"a\" id=\"a\"></div><div class=\"b\" id=\"b\"></div><div class=\"c\" id=\"c\"></div>\n  <div class=\"d\" id=\"d\">clamp 字号</div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.wrap{padding:16px;display:flex;flex-direction:column;gap:10px}\n.a{width:min(50%, 160px);height:24px;background:#2d6cdf}\n.b{width:clamp(80px, 30vw, 200px);height:24px;background:#ff9f43}\n.c{width:calc(100% - 120px);height:24px;background:#2fbf71}\n.d{font-size:clamp(10px, 1.6vw, 18px);background:#1b2430;padding:4px;color:#e6edf3}\n",
         "js": "// conformance case: min/max/clamp\nglobalThis.__case = 'min-max-clamp';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0504,
+        "glyph": 0.0508,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 5,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -206,12 +301,27 @@
         "reference": "data/percentage-height/reference.png",
         "adapted": "data/percentage-height/adapted.png",
         "diff": "data/percentage-height/diff.png",
-        "diffNoText": "data/percentage-height/diff-notext.png"
+        "diffNoText": "data/percentage-height/diff-notext.png",
+        "typora": "data/percentage-height/typora.png",
+        "typoraDiff": "data/percentage-height/typora-diff.png",
+        "typoraDiffNoText": "data/percentage-height/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · percentage height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"outer\" id=\"outer\">\n  <div class=\"half\" id=\"half\"><div class=\"full\" id=\"full\"></div></div>\n</div>\n<div class=\"auto\" id=\"auto\">auto 高度不参与百分比</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;color:#e6edf3;font:12px sans-serif}\n.outer{width:200px;height:200px;margin:16px;background:#111a24}\n.half{height:50%;background:#2d6cdf}\n.full{height:100%;background:#ff9f43}\n.auto{height:auto;padding:10px;background:#2fbf71}\n",
         "js": "// conformance case: percentage height\nglobalThis.__case = 'percentage-height';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0956,
+        "glyph": 0.1011,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -235,12 +345,27 @@
         "reference": "data/radius-shadow/reference.png",
         "adapted": "data/radius-shadow/adapted.png",
         "diff": "data/radius-shadow/diff.png",
-        "diffNoText": "data/radius-shadow/diff-notext.png"
+        "diffNoText": "data/radius-shadow/diff-notext.png",
+        "typora": "data/radius-shadow/typora.png",
+        "typoraDiff": "data/radius-shadow/typora-diff.png",
+        "typoraDiffNoText": "data/radius-shadow/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · radius & shadow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"dot\" id=\"dot\"></div><div class=\"pill\" id=\"pill\"></div>\n  <div class=\"ellipse\" id=\"ellipse\"></div><div class=\"hard\" id=\"hard\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.wrap{display:flex;gap:18px;padding:20px}\n.dot{width:24px;height:24px;border-radius:50%;background:#ffb03a;box-shadow:0 0 0 4px rgba(255,176,58,.15),0 0 18px rgba(255,176,58,.55)}\n.pill{width:120px;height:40px;border-radius:20px;background:#2d6cdf}\n.ellipse{width:120px;height:40px;border-radius:50%;background:#2fbf71}\n.hard{width:60px;height:24px;background:#c94f4f;border-radius:6px;box-shadow:0 4px 0 #6a1f1f}\n",
         "js": "// conformance case: radius & shadow\nglobalThis.__case = 'radius-shadow';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0216,
+        "glyph": 0.0216,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 5,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -264,12 +389,27 @@
         "reference": "data/inline-baseline/reference.png",
         "adapted": "data/inline-baseline/adapted.png",
         "diff": "data/inline-baseline/diff.png",
-        "diffNoText": "data/inline-baseline/diff-notext.png"
+        "diffNoText": "data/inline-baseline/diff-notext.png",
+        "typora": "data/inline-baseline/typora.png",
+        "typoraDiff": "data/inline-baseline/typora-diff.png",
+        "typoraDiffNoText": "data/inline-baseline/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline-baseline</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\" id=\"r1\"><span class=\"badge\" id=\"b1\">middle</span> 与文字垂直居中</div>\n<div class=\"row\" id=\"r2\"><span class=\"badge top\" id=\"b2\">top</span> 顶对齐</div>\n<div class=\"row\" id=\"r3\"><span class=\"badge bottom\" id=\"b3\">bottom</span> 底对齐</div>\n<div class=\"row\" id=\"r4\">小字<span class=\"big\" id=\"big\">大字</span>小字</div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:14px/22px sans-serif}\n.row{margin-bottom:18px}\n.badge{display:inline-block;height:30px;line-height:30px;padding:0 12px;border-radius:8px;background:#2d6cdf;font-size:12px;vertical-align:middle}\n.top{vertical-align:top}\n.bottom{vertical-align:bottom}\n.big{font-size:30px}\n",
         "js": "// conformance case: inline-baseline\nglobalThis.__case = 'inline-baseline';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0044,
+        "glyph": 0.0121,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 8,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -293,12 +433,27 @@
         "reference": "data/text-indent/reference.png",
         "adapted": "data/text-indent/adapted.png",
         "diff": "data/text-indent/diff.png",
-        "diffNoText": "data/text-indent/diff-notext.png"
+        "diffNoText": "data/text-indent/diff-notext.png",
+        "typora": "data/text-indent/typora.png",
+        "typoraDiff": "data/text-indent/typora-diff.png",
+        "typoraDiffNoText": "data/text-indent/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-indent</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"p\" id=\"em\">首行缩进三个字，第二行回到左边，这一段用来确认 text-indent 只作用于第一行。</p>\n<p class=\"q\" id=\"percent\">百分比缩进，按包含块宽度计算，第二行同样不缩进。</p>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:16px/28px sans-serif}\n.p{width:340px;text-indent:3em;background:#111a24}\n.q{width:340px;text-indent:12%;background:#111a24}\n",
         "js": "// conformance case: text-indent\nglobalThis.__case = 'text-indent';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0,
+        "glyph": 0.0064,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 2,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -322,12 +477,27 @@
         "reference": "data/text-mechanics/reference.png",
         "adapted": "data/text-mechanics/adapted.png",
         "diff": "data/text-mechanics/diff.png",
-        "diffNoText": "data/text-mechanics/diff-notext.png"
+        "diffNoText": "data/text-mechanics/diff-notext.png",
+        "typora": "data/text-mechanics/typora.png",
+        "typoraDiff": "data/text-mechanics/typora-diff.png",
+        "typoraDiffNoText": "data/text-mechanics/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text mechanics</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"indent\" id=\"indent\">首行缩进两字符，这一段用来看 text-indent 是否只作用于第一行，并且 em 相对元素自身字号。</div>\n<div class=\"ellipsis\" id=\"ellipsis\">这是一段很长很长的文字，用来验证 text-overflow ellipsis 在 nowrap 加 overflow hidden 下会截断并补上省略号</div>\n<div class=\"valign\" id=\"valign\"><span class=\"badge\" id=\"badge\">徽标</span> 与文字垂直居中</div>\n<div class=\"upper\" id=\"upper\">text transform sample</div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:16px;background:#0b0f14;color:#e6edf3;font:14px/22px sans-serif}\n.indent{width:360px;margin-bottom:16px;text-indent:2em}\n.ellipsis{width:220px;margin-bottom:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.valign{margin-bottom:16px}\n.valign .badge{display:inline-block;height:28px;line-height:28px;padding:0 10px;border-radius:6px;background:#2d6cdf;vertical-align:middle;font-size:12px}\n.upper{text-transform:uppercase;letter-spacing:.06em}\n",
         "js": "// conformance case: text mechanics\nglobalThis.__case = 'text-mechanics';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.001,
+        "glyph": 0.0094,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 5,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -351,12 +521,27 @@
         "reference": "data/text-overflow/reference.png",
         "adapted": "data/text-overflow/adapted.png",
         "diff": "data/text-overflow/diff.png",
-        "diffNoText": "data/text-overflow/diff-notext.png"
+        "diffNoText": "data/text-overflow/diff-notext.png",
+        "typora": "data/text-overflow/typora.png",
+        "typoraDiff": "data/text-overflow/typora-diff.png",
+        "typoraDiffNoText": "data/text-overflow/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-overflow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"line\" id=\"ellipsis\">这一段文字足够长，用来验证省略号会不会出现</div>\n<div class=\"line\" id=\"ellipsis2\">short</div>\n<div class=\"long\" id=\"clip\">这一段用 clip，直接裁掉不加省略号</div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:16px/24px sans-serif}\n.line{width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#111a24;margin-bottom:14px}\n.long{width:260px;white-space:nowrap;overflow:hidden;text-overflow:clip;background:#111a24}\n",
         "js": "// conformance case: text-overflow\nglobalThis.__case = 'text-overflow';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0,
+        "glyph": 0.0035,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 3,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -380,12 +565,27 @@
         "reference": "data/overflow-clip/reference.png",
         "adapted": "data/overflow-clip/adapted.png",
         "diff": "data/overflow-clip/diff.png",
-        "diffNoText": "data/overflow-clip/diff-notext.png"
+        "diffNoText": "data/overflow-clip/diff-notext.png",
+        "typora": "data/overflow-clip/typora.png",
+        "typoraDiff": "data/overflow-clip/typora-diff.png",
+        "typoraDiffNoText": "data/overflow-clip/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · overflow-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"clip\" id=\"clip\"><div class=\"inner\" id=\"inner-clipped\"></div></div>\n<div class=\"free\" id=\"free\"><div class=\"inner\" id=\"inner-free\"></div></div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14}\n.clip{width:160px;height:80px;overflow:hidden;background:#111a24;margin-bottom:16px;border-radius:8px}\n.free{width:160px;height:80px;overflow:visible;background:#111a24}\n.inner{width:260px;height:140px;background:linear-gradient(90deg,#e4572e,#2d6cdf)}\n.label{width:260px;height:30px;background:#2fbf71}\n",
         "js": "// conformance case: overflow-clip\nglobalThis.__case = 'overflow-clip';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.1004,
+        "glyph": 0.1004,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -409,12 +609,27 @@
         "reference": "data/z-index/reference.png",
         "adapted": "data/z-index/adapted.png",
         "diff": "data/z-index/diff.png",
-        "diffNoText": "data/z-index/diff-notext.png"
+        "diffNoText": "data/z-index/diff-notext.png",
+        "typora": "data/z-index/typora.png",
+        "typoraDiff": "data/z-index/typora-diff.png",
+        "typoraDiffNoText": "data/z-index/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · z-index</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\" id=\"stage\">\n  <div class=\"box a\" id=\"a\"></div>\n  <div class=\"box b\" id=\"b\"></div>\n  <div class=\"box c\" id=\"c\"></div>\n  <div class=\"plain\" id=\"plain\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14}\n.stage{position:relative;width:240px;height:160px;margin:20px;background:#0f1620}\n.box{position:absolute;width:120px;height:100px;border-radius:8px}\n.a{left:0;top:0;background:#e4572e;z-index:1}\n.b{left:60px;top:30px;background:#2d6cdf;z-index:3}\n.c{left:120px;top:60px;background:#2fbf71;z-index:2}\n.plain{position:absolute;left:30px;top:70px;width:120px;height:60px;background:#c9a227;z-index:0}\n",
         "js": "// conformance case: z-index\nglobalThis.__case = 'z-index';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.059,
+        "glyph": 0.059,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 5,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -438,12 +653,27 @@
         "reference": "data/background-layers/reference.png",
         "adapted": "data/background-layers/adapted.png",
         "diff": "data/background-layers/diff.png",
-        "diffNoText": "data/background-layers/diff-notext.png"
+        "diffNoText": "data/background-layers/diff-notext.png",
+        "typora": "data/background-layers/typora.png",
+        "typoraDiff": "data/background-layers/typora-diff.png",
+        "typoraDiffNoText": "data/background-layers/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-layers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stack\" id=\"stack\"></div>\n<div class=\"plain\" id=\"plain\"></div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14;font:13px/20px sans-serif}\n.stack{width:180px;height:90px;margin-bottom:16px;border-radius:10px;\n  background:\n    linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 60%),\n    radial-gradient(circle at 70% 30%, rgba(255,176,58,.85), rgba(255,176,58,0) 60%),\n    linear-gradient(90deg, #2d6cdf, #2fbf71);}\n.plain{width:180px;height:90px;background:#111a24 linear-gradient(180deg, #e4572e, #2d6cdf);border-radius:6px}\n",
         "js": "// conformance case: background-layers\nglobalThis.__case = 'background-layers';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0656,
+        "glyph": 0.0656,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 2,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -467,12 +697,27 @@
         "reference": "data/border-sides/reference.png",
         "adapted": "data/border-sides/adapted.png",
         "diff": "data/border-sides/diff.png",
-        "diffNoText": "data/border-sides/diff-notext.png"
+        "diffNoText": "data/border-sides/diff-notext.png",
+        "typora": "data/border-sides/typora.png",
+        "typoraDiff": "data/border-sides/typora-diff.png",
+        "typoraDiffNoText": "data/border-sides/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · border-sides</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"mixed\" id=\"mixed\"></div>\n<div class=\"asym\" id=\"asym\"></div>\n<div class=\"divider\" id=\"divider\"></div>\n<div class=\"box\" id=\"plain\"></div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14;font:13px/20px sans-serif;color:#e6edf3}\n.box{width:120px;height:60px;margin-bottom:16px;background:#111a24}\n.mixed{width:120px;height:60px;margin-bottom:16px;background:#111a24;border-top:6px solid #e4572e;border-right:2px solid #2d6cdf;border-bottom:10px solid #2fbf71;border-left:4px solid #c9a227}\n.asym{width:120px;height:60px;margin-bottom:16px;background:#111a24;border:8px solid #e4572e;border-radius:10px 0 20px 4px}\n.divider{border-top:3px dashed #2d6cdf;margin:10px 0}\n",
         "js": "// conformance case: border-sides\nglobalThis.__case = 'border-sides';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.014,
+        "glyph": 0.014,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -496,12 +741,27 @@
         "reference": "data/transform-bounds/reference.png",
         "adapted": "data/transform-bounds/adapted.png",
         "diff": "data/transform-bounds/diff.png",
-        "diffNoText": "data/transform-bounds/diff-notext.png"
+        "diffNoText": "data/transform-bounds/diff-notext.png",
+        "typora": "data/transform-bounds/typora.png",
+        "typoraDiff": "data/transform-bounds/typora-diff.png",
+        "typoraDiffNoText": "data/transform-bounds/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · transform-bounds</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\" id=\"s1\"><div class=\"rot\" id=\"rot\"></div></div>\n<div class=\"stage\" id=\"s2\"><div class=\"scaled\" id=\"scaled\"></div></div>\n<div class=\"stage\" id=\"s3\"><div class=\"skewed\" id=\"skewed\"></div></div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:24px;background:#0b0f14;font:13px/20px sans-serif;color:#e6edf3}\n.stage{position:relative;width:200px;height:120px;background:#111a24;margin-bottom:18px}\n.rot{position:absolute;left:40px;top:20px;width:100px;height:60px;background:#e4572e;transform:rotate(20deg)}\n.scaled{position:absolute;left:40px;top:20px;width:100px;height:60px;background:#2d6cdf;transform:scale(1.25)}\n.skewed{position:absolute;left:40px;top:20px;width:100px;height:60px;background:#2fbf71;transform:skewX(12deg)}\n",
         "js": "// conformance case: transform-bounds\nglobalThis.__case = 'transform-bounds';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0437,
+        "glyph": 0.0437,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 6,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -525,12 +785,27 @@
         "reference": "data/flex-wrap-rows/reference.png",
         "adapted": "data/flex-wrap-rows/adapted.png",
         "diff": "data/flex-wrap-rows/diff.png",
-        "diffNoText": "data/flex-wrap-rows/diff-notext.png"
+        "diffNoText": "data/flex-wrap-rows/diff-notext.png",
+        "typora": "data/flex-wrap-rows/typora.png",
+        "typoraDiff": "data/flex-wrap-rows/typora-diff.png",
+        "typoraDiffNoText": "data/flex-wrap-rows/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-wrap-rows</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"foot\" id=\"f1\">\n  <button class=\"btn\" id=\"b1\">音效：开</button>\n  <span class=\"dot\" id=\"d1\">·</span>\n  <button class=\"btn\" id=\"b2\" hidden>返回游戏厅</button>\n  <span class=\"note\" id=\"n1\">同人学习项目 · 美术与音效全部程序生成</span>\n</div>\n</body>\n</html>\n",
         "css": "/* A wrapped flex row takes the cross size of the items in it. Pulling in an\n   extra strut made the second row 21px where the reference has 16px, which\n   centred the whole start screen 2.5px too high. */\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; font-size: 10px; }\n.foot {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 5px 10px;\n  font-size: 10px;\n}\n.btn { width: 48px; height: 28px; border: 0; font-size: 10px; background: #1b2632; color: #cfe3f5; }\n.dot { display: none; }\n.note { width: 100%; text-align: center; color: #7d8fa3; font-size: 10px; }\n",
         "js": "// conformance case: flex-wrap-rows\nglobalThis.__case = 'flex-wrap-rows';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0,
+        "glyph": 0.0015,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 3,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -554,12 +829,27 @@
         "reference": "data/inline-flex-trim/reference.png",
         "adapted": "data/inline-flex-trim/adapted.png",
         "diff": "data/inline-flex-trim/diff.png",
-        "diffNoText": "data/inline-flex-trim/diff-notext.png"
+        "diffNoText": "data/inline-flex-trim/diff-notext.png",
+        "typora": "data/inline-flex-trim/typora.png",
+        "typoraDiff": "data/inline-flex-trim/typora-diff.png",
+        "typoraDiffNoText": "data/inline-flex-trim/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline-flex-trim</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\" id=\"r1\"><i id=\"dot1\"></i>\n  LOWPOLY ARCADE · 非官方复刻\n</div>\n<div class=\"row\" id=\"r2\">  前导空格 <b id=\"b2\">加粗</b>\n  尾随空格  </div>\n<div class=\"row\" id=\"r3\"><i id=\"dot3\"></i> <span id=\"s3\">两段</span>\n  <span id=\"s3b\">文本</span></div>\n</body>\n</html>\n",
         "css": "/* Anonymous flex items trim the white space around their text. A collapsed\n   leading space kept its advance, and with letter-spacing it also kept one\n   spacing step, so a letter-spaced inline-flex eyebrow came out 7.7px too\n   wide. */\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; }\n.row {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  margin: 0 0 16px;\n  font-family: \"Cascadia Code\", Consolas, monospace;\n  font-size: 10px;\n  letter-spacing: .18em;\n  text-transform: uppercase;\n}\n.row i { width: 7px; height: 7px; border-radius: 50%; background: #ffb03a; }\n.row b { font-weight: 700; }\n",
         "js": "// conformance case: inline-flex-trim\nglobalThis.__case = 'inline-flex-trim';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0001,
+        "glyph": 0.0022,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 8,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -583,12 +873,27 @@
         "reference": "data/line-height-normal/reference.png",
         "adapted": "data/line-height-normal/adapted.png",
         "diff": "data/line-height-normal/diff.png",
-        "diffNoText": "data/line-height-normal/diff-notext.png"
+        "diffNoText": "data/line-height-normal/diff-notext.png",
+        "typora": "data/line-height-normal/typora.png",
+        "typoraDiff": "data/line-height-normal/typora-diff.png",
+        "typoraDiffNoText": "data/line-height-normal/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-height-normal</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"mono\" id=\"m1\">生涯 12 场 · 最高 7 分</p>\n<p class=\"mono tiny\" id=\"m2\">关卡 3 / 12</p>\n<p class=\"mono\" id=\"m3\">LOWPOLY ARCADE</p>\n<p class=\"ui\" id=\"u1\">连击 <b id=\"u1b\">×3</b> 倍率</p>\n<p class=\"big\" id=\"b1\"><span id=\"b1s\">打砖块</span></p>\n<p class=\"fixed\" id=\"f1\">固定行高 20px 的混合 Mix 文本</p>\n</body>\n</html>\n",
         "css": "/* line-height: normal is the font's own strut, and the strut of the fonts the\n   run really uses: CJK glyphs come from a fallback font, whose ascent and\n   descent are taller than the Latin primary. A 10px Cascadia line is 14px,\n   not the 11px the Latin metrics alone give. */\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; }\np { margin: 0 0 12px; }\n.mono { font-family: \"Cascadia Code\", Consolas, monospace; font-size: 10px; }\n.tiny { font-size: 9px; }\n.ui { font-family: \"Segoe UI\", \"Microsoft YaHei\", sans-serif; font-size: 16px; }\n.big { font-family: \"Cascadia Code\", Consolas, monospace; font-size: 40px; }\n.fixed { font-size: 13px; line-height: 20px; }\n",
         "js": "// conformance case: line-height-normal\nglobalThis.__case = 'line-height-normal';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0,
+        "glyph": 0.0051,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 8,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -612,12 +917,27 @@
         "reference": "data/transform-units/reference.png",
         "adapted": "data/transform-units/adapted.png",
         "diff": "data/transform-units/diff.png",
-        "diffNoText": "data/transform-units/diff-notext.png"
+        "diffNoText": "data/transform-units/diff-notext.png",
+        "typora": "data/transform-units/typora.png",
+        "typoraDiff": "data/transform-units/typora-diff.png",
+        "typoraDiffNoText": "data/transform-units/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · transform-units</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"title\" id=\"t1\"><span id=\"solid\">打砖</span><span class=\"slash\" id=\"slash\"></span><span id=\"solid2\">块</span></div>\n<div class=\"stage\"><div class=\"moved\" id=\"m1\"></div></div>\n<div class=\"stage\"><div class=\"moved2\" id=\"m2\"></div></div>\n</body>\n</html>\n",
         "css": "/* Transform lengths resolve in em/rem/% against the element, not against 1px.\n   `translateY(.05em)` on a 96px inline-block is 4.8px; reading the number\n   alone made it 0.05px and the box landed 4.5px high. */\nhtml { font-size: 20px; }\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; }\n.title {\n  display: flex;\n  align-items: center;\n  font-size: 96px;\n  line-height: .84;\n}\n.slash {\n  display: inline-block;\n  width: 20px;\n  height: 64px;\n  margin: 0 .06em;\n  background: #ffb03a;\n  transform: skewX(-18deg) translateY(.05em);\n}\n.stage { margin: 40px 0; width: 200px; height: 80px; background: #111a24; }\n.moved {\n  width: 60px;\n  height: 30px;\n  font-size: 12px;\n  background: #48c0e8;\n  transform: translate(10%, 2em);\n}\n.moved2 {\n  width: 60px;\n  height: 30px;\n  background: #7ee081;\n  transform: translate(-1.5rem, .5em);\n}\n",
         "js": "// conformance case: transform-units\nglobalThis.__case = 'transform-units';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0093,
+        "glyph": 0.0237,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 8,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -641,12 +961,27 @@
         "reference": "data/whitespace-align/reference.png",
         "adapted": "data/whitespace-align/adapted.png",
         "diff": "data/whitespace-align/diff.png",
-        "diffNoText": "data/whitespace-align/diff-notext.png"
+        "diffNoText": "data/whitespace-align/diff-notext.png",
+        "typora": "data/whitespace-align/typora.png",
+        "typoraDiff": "data/whitespace-align/typora-diff.png",
+        "typoraDiffNoText": "data/whitespace-align/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · whitespace &amp; align</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"center\" id=\"center\">这一行居中，第二行也应该居中</p>\n<p class=\"right\" id=\"right\">这一行右对齐，第二行同样右对齐</p>\n<pre class=\"pre\" id=\"pre\">第一行\n  缩进两个空格\n    再缩进四个</pre>\n<div class=\"prewrap\" id=\"prewrap\">保留   连续空格\n并且保留换行</div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:14px/22px sans-serif}\np{margin:0 0 14px;width:260px;background:#111a24}\n.center{text-align:center}\n.right{text-align:right}\n.pre{margin:0 0 14px;padding:8px;width:260px;background:#111a24;font:12px/18px monospace;white-space:pre}\n.prewrap{margin:0;padding:8px;width:260px;background:#111a24;font:12px/18px monospace;white-space:pre-wrap}\n",
         "js": "// conformance case: whitespace & align\nglobalThis.__case = 'whitespace-align';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0,
+        "glyph": 0.0053,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -670,12 +1005,27 @@
         "reference": "data/webgl-context/reference.png",
         "adapted": "data/webgl-context/adapted.png",
         "diff": "data/webgl-context/diff.png",
-        "diffNoText": "data/webgl-context/diff-notext.png"
+        "diffNoText": "data/webgl-context/diff-notext.png",
+        "typora": "data/webgl-context/typora.png",
+        "typoraDiff": "data/webgl-context/typora-diff.png",
+        "typoraDiffNoText": "data/webgl-context/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · webgl-context</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"gl\" width=\"320\" height=\"200\"></canvas>\n</body>\n</html>\n",
         "css": "/* WebGL link: the context must be a real WebGL2 context (three.js decides its\n   shader dialect with instanceof), textures may come from our canvas nodes, and\n   the drawing buffer must survive long enough to be composited. */\nbody { margin: 0; padding: 24px; background: #0b0f14; }\ncanvas { display: block; border: 1px solid #22303d; }\n",
         "js": "// conformance case: webgl-context\nglobalThis.__case = 'webgl-context';\n(function draw() {\n  const canvas = document.getElementById('gl');\n  const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');\n  if (!gl) return;\n  // A 2D canvas standing in for a game-generated texture.\n  const source = document.createElement('canvas');\n  source.width = 4;\n  source.height = 4;\n  const sctx = source.getContext('2d');\n  sctx.fillStyle = '#ffb03a';\n  sctx.fillRect(0, 0, 4, 4);\n  sctx.fillStyle = '#48c0e8';\n  sctx.fillRect(0, 0, 2, 2);\n  const texture = gl.createTexture();\n  gl.bindTexture(gl.TEXTURE_2D, texture);\n  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);\n  const vs = gl.createShader(gl.VERTEX_SHADER);\n  gl.shaderSource(vs, 'attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }');\n  gl.compileShader(vs);\n  const fs = gl.createShader(gl.FRAGMENT_SHADER);\n  // dFdx is what broke when the renderer believed it had WebGL1.\n  gl.shaderSource(fs, '#version 300 es\\nprecision mediump float; in vec2 v; out vec4 o; void main(){ float d = dFdx(v.x) + dFdy(v.y); o = vec4(v, 0.6 + d, 1.0); }');\n  gl.compileShader(fs);\n  if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) return;\n  const program = gl.createProgram();\n  gl.attachShader(program, vs);\n  gl.attachShader(program, fs);\n  gl.linkProgram(program);\n  gl.useProgram(program);\n  const buffer = gl.createBuffer();\n  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);\n  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.8, -0.8, 0.8, -0.8, 0.0, 0.8]), gl.STATIC_DRAW);\n  const loc = gl.getAttribLocation(program, 'p');\n  gl.enableVertexAttribArray(loc);\n  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);\n  gl.clearColor(0.04, 0.06, 0.08, 1);\n  gl.clear(gl.COLOR_BUFFER_BIT);\n  gl.drawArrays(gl.TRIANGLES, 0, 3);\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0,
+        "glyph": 0,
+        "rects": 1,
+        "compared": 1,
+        "maxDelta": 478,
+        "text": 0,
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": "rects"
       }
     },
     {
@@ -699,12 +1049,27 @@
         "reference": "data/background-sizing/reference.png",
         "adapted": "data/background-sizing/adapted.png",
         "diff": "data/background-sizing/diff.png",
-        "diffNoText": "data/background-sizing/diff-notext.png"
+        "diffNoText": "data/background-sizing/diff-notext.png",
+        "typora": "data/background-sizing/typora.png",
+        "typoraDiff": "data/background-sizing/typora-diff.png",
+        "typoraDiffNoText": "data/background-sizing/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-sizing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tile\" id=\"t1\"></div>\n<div class=\"tile\" id=\"t2\"></div>\n<div class=\"tile\" id=\"t3\"></div>\n<div class=\"tile\" id=\"t4\"></div>\n</body>\n</html>\n",
         "css": "/* Each layer carries its own size, position and repeat. A gradient without\n   `background-size` fills the box; with one it becomes a tile that repeats, so\n   the painter has to clip and offset every layer separately. */\nbody { margin: 0; padding: 20px; background: #0b0f14; display: flex; flex-wrap: wrap; gap: 16px; }\n.tile { width: 180px; height: 120px; border: 1px solid #22303d; }\n#t1 {\n  background-image: radial-gradient(circle, #ffb03a 0 40%, transparent 41%);\n  background-size: 20px 20px;\n  background-repeat: repeat;\n}\n#t2 {\n  background-image: linear-gradient(#48c0e8, #48c0e8);\n  background-size: 100% 8px;\n  background-position: 0 100%;\n  background-repeat: no-repeat;\n}\n#t3 {\n  background-image:\n    linear-gradient(90deg, rgba(255, 90, 110, .9), rgba(255, 90, 110, 0)),\n    radial-gradient(circle, #7ee081 0 30%, transparent 31%);\n  background-size: 50% 100%, 18px 18px;\n  background-position: 100% 0, 10px 10px;\n  background-repeat: no-repeat, repeat;\n}\n#t4 {\n  background-image: linear-gradient(160deg, #2d6cdf, #a6e15c);\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n}\n",
         "js": "// conformance case: background-sizing\nglobalThis.__case = 'background-sizing';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.08,
+        "glyph": 0.08,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -728,12 +1093,27 @@
         "reference": "data/dom-runtime/reference.png",
         "adapted": "data/dom-runtime/adapted.png",
         "diff": "data/dom-runtime/diff.png",
-        "diffNoText": "data/dom-runtime/diff-notext.png"
+        "diffNoText": "data/dom-runtime/diff-notext.png",
+        "typora": "data/dom-runtime/typora.png",
+        "typoraDiff": "data/dom-runtime/typora-diff.png",
+        "typoraDiffNoText": "data/dom-runtime/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-runtime</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
         "css": "/* Everything below is built by the script, so every style it needs has to come\n   from the cascade rather than from the flat bag the build wrote. This is the\n   shape of a Vite/Lit page: an empty shell plus a runtime DOM. */\n/* 行高必须显式：`line-height: normal` 随字体的 hhea/OS2 度量变化 —— 14px 下\n   Segoe UI / Noto Sans 是 19px，DejaVu Sans / Arial 是 16px，Linux CI 与 Windows\n   会差 3px，而这一例要判的是「运行时节点走级联」，不是字体度量。\n   表单控件的 UA `line-height: normal` 由语料里的真实按钮覆盖（容差内）。 */\nbody { margin: 0; padding: 20px; background: #0b0f14; color: #e8eef6;\n  font-family: \"Microsoft YaHei\", \"PingFang SC\", sans-serif; font-size: 14px; line-height: 20px; }\n.card {\n  width: 240px;\n  padding: 12px 16px;\n  border: 1px solid #35407a;\n  border-radius: 10px;\n  background: rgba(14, 19, 48, 0.86);\n}\n.card .icon {\n  display: inline-block;\n  width: 18px; height: 18px;\n  margin-right: 8px;\n  border-radius: 50%;\n  background: #35e0ff;\n  text-align: center;\n  font-style: normal;\n  color: #0b0f14;\n}\n.card .label { font-size: 13px; letter-spacing: .1em; }\n.title {\n  margin: 16px 0 0;\n  font-size: 30px;\n  font-weight: 700;\n  background-image: linear-gradient(90deg, #35e0ff, #b18cff);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}\n.btn {\n  display: block;\n  margin-top: 12px;\n  padding: 8px 14px;\n  border: 0;\n  border-radius: 8px;\n  background: color-mix(in srgb, #35e0ff 18%, #0e1330);\n  color: #e8eef6;\n  font-size: 14px;\n  line-height: 20px;\n}\n",
         "js": "// conformance case: dom-runtime\nglobalThis.__case = 'dom-runtime';\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  // innerHTML on a runtime node\n  const card = document.createElement('div');\n  card.className = 'card';\n  card.innerHTML = '<i class=\"icon\">a</i><span class=\"label\">运行时构建</span>';\n  host.appendChild(card);\n  // insertAdjacentElement after it\n  const title = document.createElement('div');\n  title.className = 'title';\n  title.textContent = '渐变标题';\n  card.insertAdjacentElement('afterend', title);\n  // insertAdjacentHTML before the card\n  const badge = document.createElement('div');\n  badge.className = 'card';\n  badge.textContent = '前一张卡';\n  title.insertAdjacentElement('afterend', badge);\n  // a color-mix background on a button, then a replaceWith swap\n  const button = document.createElement('button');\n  button.className = 'btn';\n  button.textContent = '开始';\n  badge.after(button);\n  const swap = document.createElement('span');\n  swap.className = 'label';\n  swap.textContent = '换掉';\n  button.replaceWith(Object.assign(document.createElement('button'), { className: 'btn', textContent: '开始' }));\n  host.appendChild(swap);\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0045,
+        "glyph": 0.0103,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 8,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -757,12 +1137,27 @@
         "reference": "data/aspect-ratio/reference.png",
         "adapted": "data/aspect-ratio/adapted.png",
         "diff": "data/aspect-ratio/diff.png",
-        "diffNoText": "data/aspect-ratio/diff-notext.png"
+        "diffNoText": "data/aspect-ratio/diff-notext.png",
+        "typora": "data/aspect-ratio/typora.png",
+        "typoraDiff": "data/aspect-ratio/typora-diff.png",
+        "typoraDiffNoText": "data/aspect-ratio/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · aspect-ratio</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wide\"></div>\n<div class=\"tall\"></div>\n<div class=\"framed\"></div>\n</body>\n</html>\n",
         "css": "/* 只给一侧尺寸时按比例推另一侧；content-box 与 border-box 下比例的基准\n   不同；带边框时边框不参与比例。 */\nbody { margin: 0; background: #0b0f14; }\n.wide { width: 160px; aspect-ratio: 16 / 9; margin: 12px; background: #2d6cdf; }\n.tall { height: 72px; aspect-ratio: 1; margin: 12px; background: #2fbf71; }\n.framed { width: 120px; aspect-ratio: 1; margin: 12px; box-sizing: border-box;\n  border: 6px solid #ff9f43; background: #b18cff; }\n",
         "js": "// conformance case: aspect-ratio\nglobalThis.__case = \"aspect-ratio\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0708,
+        "glyph": 0.0708,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 3,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -786,12 +1181,27 @@
         "reference": "data/background-clip/reference.png",
         "adapted": "data/background-clip/adapted.png",
         "diff": "data/background-clip/diff.png",
-        "diffNoText": "data/background-clip/diff-notext.png"
+        "diffNoText": "data/background-clip/diff-notext.png",
+        "typora": "data/background-clip/typora.png",
+        "typoraDiff": "data/background-clip/typora-diff.png",
+        "typoraDiffNoText": "data/background-clip/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"pad\"></div>\n<div class=\"content\"></div>\n<div class=\"normal\"></div>\n</body>\n</html>\n",
         "css": "/* background-clip 的三种取值：背景色与背景图都受它裁切，border-box 会画到\n   边框下面，padding-box 停在边框内侧，content-box 只留内容区。 */\nbody { margin: 0; background: #0b0f14; }\n/* 内边距要够厚：content-box 的缺口就是这一圈 padding（约 2 万像素，4.4%），\n   太薄的话差异面积会落到 2% 阈值之下，变成假通过。 */\n.pad, .content, .normal { width: 200px; height: 90px; margin: 14px; padding: 30px;\n  border: 12px solid #e6edf3; background-color: #ff9f43;\n  background-image: linear-gradient(#2d6cdf, #2d6cdf); }\n.pad { background-clip: padding-box; }\n.content { background-clip: content-box; }\n.normal { background-clip: border-box; }\n",
         "js": "// conformance case: background-clip\nglobalThis.__case = \"background-clip\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.2651,
+        "glyph": 0.2651,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 3,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -815,12 +1225,27 @@
         "reference": "data/box-shadow-inset/reference.png",
         "adapted": "data/box-shadow-inset/adapted.png",
         "diff": "data/box-shadow-inset/diff.png",
-        "diffNoText": "data/box-shadow-inset/diff-notext.png"
+        "diffNoText": "data/box-shadow-inset/diff-notext.png",
+        "typora": "data/box-shadow-inset/typora.png",
+        "typoraDiff": "data/box-shadow-inset/typora-diff.png",
+        "typoraDiffNoText": "data/box-shadow-inset/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · box-shadow-inset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"></div>\n<div class=\"ring\"></div>\n</body>\n</html>\n",
         "css": "/* 外阴影带扩散与偏移、内阴影贴着内边框画、多层阴影按声明顺序叠加。 */\nbody { margin: 0; background: #0b0f14; }\n/* 内阴影用 40px 扩散画成实心内框：模糊的内阴影面积小、对比低，漏画时只有 0.2%\n   的差异，落到阈值之下。实心内框漏画则是 8% 的硬边差异。 */\n.card { width: 300px; height: 180px; margin: 20px; background: #e8eef6; border-radius: 10px;\n  box-shadow: inset 0 0 0 40px #2d6cdf, 0 8px 14px rgba(45, 108, 223, 0.55); }\n.ring { width: 80px; height: 80px; margin: 20px; border-radius: 50%; background: #2fbf71;\n  box-shadow: 0 0 0 8px rgba(255, 159, 67, 0.65), inset 0 0 0 6px #0b0f14; }\n",
         "js": "// conformance case: box-shadow-inset\nglobalThis.__case = \"box-shadow-inset\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.1273,
+        "glyph": 0.1273,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 2,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -844,12 +1269,27 @@
         "reference": "data/canvas2d-draw/reference.png",
         "adapted": "data/canvas2d-draw/adapted.png",
         "diff": "data/canvas2d-draw/diff.png",
-        "diffNoText": "data/canvas2d-draw/diff-notext.png"
+        "diffNoText": "data/canvas2d-draw/diff-notext.png",
+        "typora": "data/canvas2d-draw/typora.png",
+        "typoraDiff": "data/canvas2d-draw/typora-diff.png",
+        "typoraDiffNoText": "data/canvas2d-draw/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas2d-draw</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"cv\" width=\"320\" height=\"220\"></canvas>\n</body>\n</html>\n",
         "css": "/* 一块 320x220 的 2D 画布，铺在页面左上角：像素按绘制缓冲原样合成，\n   不做缩放，避免采样方式差异。 */\nbody { margin: 0; background: #0b0f14; }\ncanvas { display: block; margin: 12px; border: 1px solid #22303d; }\n",
         "js": "// conformance case: canvas2d-draw\n// 2D 画布的常用绘制面：纯色矩形、线性/径向渐变、状态栈与变换、圆与圆弧、\n// globalAlpha 与遮罩式合成。判定只比像素，没有文字。\nglobalThis.__case = 'canvas2d-draw';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 320, 220);\n  ctx.fillStyle = '#2d6cdf';\n  ctx.fillRect(10, 10, 80, 50);\n  const linear = ctx.createLinearGradient(100, 10, 180, 10);\n  linear.addColorStop(0, '#ff9f43');\n  linear.addColorStop(1, '#2fbf71');\n  ctx.fillStyle = linear;\n  ctx.fillRect(100, 10, 80, 50);\n  const radial = ctx.createRadialGradient(240, 35, 4, 240, 35, 34);\n  radial.addColorStop(0, '#e8eef6');\n  radial.addColorStop(1, '#0f1520');\n  ctx.fillStyle = radial;\n  ctx.fillRect(200, 10, 80, 50);\n  ctx.save();\n  ctx.translate(60, 110);\n  ctx.rotate(Math.PI / 6);\n  ctx.fillStyle = '#b18cff';\n  ctx.fillRect(-34, -12, 68, 24);\n  ctx.restore();\n  ctx.beginPath();\n  ctx.arc(170, 110, 30, 0, Math.PI * 2);\n  ctx.fillStyle = '#ffb03a';\n  ctx.fill();\n  ctx.beginPath();\n  ctx.moveTo(230, 140);\n  ctx.lineTo(280, 80);\n  ctx.lineTo(300, 140);\n  ctx.closePath();\n  ctx.fillStyle = '#7ee081';\n  ctx.fill();\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 3;\n  ctx.beginPath();\n  ctx.moveTo(20, 180);\n  ctx.bezierCurveTo(80, 150, 160, 210, 300, 170);\n  ctx.stroke();\n  ctx.globalAlpha = 0.45;\n  ctx.fillStyle = '#ff6b6b';\n  ctx.fillRect(20, 150, 120, 40);\n  ctx.globalAlpha = 1;\n  ctx.globalCompositeOperation = 'multiply';\n  ctx.fillStyle = '#4f8cff';\n  ctx.fillRect(90, 160, 120, 40);\n  ctx.globalCompositeOperation = 'source-over';\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0423,
+        "glyph": 0.0423,
+        "rects": 1,
+        "compared": 1,
+        "maxDelta": 478,
+        "text": 0,
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": "pixels + rects"
       }
     },
     {
@@ -873,12 +1313,27 @@
         "reference": "data/css-vars/reference.png",
         "adapted": "data/css-vars/adapted.png",
         "diff": "data/css-vars/diff.png",
-        "diffNoText": "data/css-vars/diff-notext.png"
+        "diffNoText": "data/css-vars/diff-notext.png",
+        "typora": "data/css-vars/typora.png",
+        "typoraDiff": "data/css-vars/typora-diff.png",
+        "typoraDiffNoText": "data/css-vars/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · css-vars</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"></div>\n<div class=\"card override\"></div>\n<div class=\"chain\"></div>\n<div class=\"shift\"></div>\n</body>\n</html>\n",
         "css": "/* var() 的四种情形：带兜底、变量引用变量、子元素覆盖同名变量、\n   var 出现在 transform 里。 */\n:root { --pad: 12px; --accent: #2d6cdf; --chain: var(--accent); --dx: 24px; }\nbody { margin: 0; background: #0b0f14; }\n/* 卡片要够大：子元素覆盖 --accent 失效时，整张卡片的底色都不对（约 7 万像素），\n   小卡片会让这点差异落到 2% 阈值之下。 */\n.card { width: 400px; height: 160px; margin: 12px; padding: var(--pad); background: var(--accent);\n  border-radius: var(--radius, 8px); }\n.override { --accent: #2fbf71; }\n.chain { width: 60px; height: 20px; margin: 12px; background: var(--chain); }\n.shift { width: 40px; height: 20px; margin: 12px; background: #ff9f43; transform: translateX(var(--dx)); }\n",
         "js": "// conformance case: css-vars\nglobalThis.__case = \"css-vars\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.3289,
+        "glyph": 0.3289,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -902,12 +1357,27 @@
         "reference": "data/dom-semantics/reference.png",
         "adapted": "data/dom-semantics/adapted.png",
         "diff": "data/dom-semantics/diff.png",
-        "diffNoText": "data/dom-semantics/diff-notext.png"
+        "diffNoText": "data/dom-semantics/diff-notext.png",
+        "typora": "data/dom-semantics/typora.png",
+        "typoraDiff": "data/dom-semantics/typora-diff.png",
+        "typoraDiffNoText": "data/dom-semantics/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-semantics</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
         "css": "/* 每一格对应 case.js 里的一条 DOM 语义断言：语义对才画一格，\n   少一格、错一格都会在几何上体现出来。 */\nbody { margin: 0; background: #0b0f14; }\n/* 两个盒都自成 BFC：这一例只考 DOM 语义，不把外边距合并混进来。 */\n#host { overflow: hidden; }\n.col { width: 220px; margin: 12px; overflow: hidden; }\n.cell { height: 16px; margin-bottom: 6px; background: #2d6cdf; }\n.c1 { background: #2fbf71; }\n.c2 { background: #ff9f43; }\n.c3 { background: #b18cff; }\n.c4 { background: #ffb03a; }\n.c5 { background: #e6edf3; }\n.c6 { background: #7ee081; }\n.c7 { background: #ff6b6b; }\n",
         "js": "// conformance case: dom-semantics\n// 每条断言画一格：语义与 DOM 规范一致才出格，缺格或错位都算差异。\nglobalThis.__case = 'dom-semantics';\nglobalThis.__checks = [\n  'children 只数元素',\n  'childNodes 连文本节点',\n  'querySelectorAll 只收元素且按文档顺序',\n  'classList add/toggle/contains',\n  'dataset 与 data-* 属性同一份存储',\n  'closest 与 matches 走祖先链',\n  'insertBefore 移动已存在的节点',\n  'textContent 赋值清掉子元素'\n];\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  const col = document.createElement('div');\n  col.className = 'col';\n  host.appendChild(col);\n  const cell = (index) => {\n    const box = document.createElement('div');\n    box.className = 'cell c' + index;\n    col.appendChild(box);\n  };\n  // 断言抛错或缺席都只表现为少一格，不会把整页打断。\n  const test = (index, fn) => {\n    try { if (fn()) cell(index); } catch (error) { return; }\n  };\n  const parsed = (html) => { const node = document.createElement('div'); node.innerHTML = html; return node; };\n  test(0, () => parsed('<i></i>文本<b></b>').children.length === 2);\n  test(1, () => parsed('<i></i>文本<b></b>').childNodes.length === 3);\n  test(2, () => {\n    const found = parsed('<i></i>文本<b></b>').querySelectorAll('*');\n    return found.length === 2 && found[0].tagName === 'I' && found[1].tagName === 'B';\n  });\n  test(3, () => {\n    const node = document.createElement('div');\n    node.className = 'on';\n    node.classList.add('extra');\n    node.classList.toggle('on');\n    return node.classList.contains('extra') && !node.classList.contains('on');\n  });\n  test(4, () => {\n    const node = document.createElement('div');\n    node.dataset.kind = 'probe';\n    return node.getAttribute('data-kind') === 'probe';\n  });\n  test(5, () => {\n    const tree = parsed('<section><span class=\"leaf\"></span></section>');\n    const leaf = tree.querySelector('.leaf');\n    return leaf.closest('section') === tree.firstChild && leaf.matches('section .leaf');\n  });\n  test(6, () => {\n    const list = parsed('<b></b><i></i>');\n    list.insertBefore(list.lastChild, list.firstChild);\n    return list.firstElementChild.tagName === 'I' && list.children.length === 2;\n  });\n  test(7, () => {\n    const tree = parsed('<p class=\"p\">a<b></b></p>');\n    const p = tree.querySelector('.p');\n    p.textContent = 'b';\n    // 只检查 textContent 是否把子元素换成一个文本节点；children 是否只含元素\n    // 由第 1 条断言负责，这里不重复踩同一个坑。\n    return p.textContent === 'b' && p.childNodes.length === 1;\n  });\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0587,
+        "glyph": 0.0587,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 10,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -931,12 +1401,27 @@
         "reference": "data/flex-alignment/reference.png",
         "adapted": "data/flex-alignment/adapted.png",
         "diff": "data/flex-alignment/diff.png",
-        "diffNoText": "data/flex-alignment/diff-notext.png"
+        "diffNoText": "data/flex-alignment/diff-notext.png",
+        "typora": "data/flex-alignment/typora.png",
+        "typoraDiff": "data/flex-alignment/typora-diff.png",
+        "typoraDiffNoText": "data/flex-alignment/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-alignment</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row between\"><div class=\"box\"></div><div class=\"box tall\"></div><div class=\"box\"></div></div>\n<div class=\"row centered\"><div class=\"box\"></div><div class=\"box tall end\"></div><div class=\"box\"></div></div>\n<div class=\"column\"><div class=\"bar\"></div><div class=\"bar\"></div><div class=\"bar first\"></div></div>\n</body>\n</html>\n",
         "css": "/* Flex 主轴分布、交叉轴对齐、align-self 覆盖、order 重排、column 方向的\n   flex-end 与 gap。全部用固定尺寸盒子，不依赖字体度量。 */\nbody { margin: 0; background: #0b0f14; font: 12px/16px sans-serif; color: #e6edf3; }\n.row { display: flex; width: 360px; height: 56px; margin: 12px; gap: 8px; background: #121a2a; }\n.between { justify-content: space-between; }\n.centered { align-items: center; justify-content: center; }\n.end { align-self: flex-end; }\n.column { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch;\n  width: 120px; height: 56px; margin: 12px; gap: 6px; background: #121a2a; }\n.box { width: 44px; height: 20px; background: #2d6cdf; }\n.box.tall { height: 32px; background: #2fbf71; }\n.bar { height: 12px; background: #ff9f43; }\n.bar.first { order: -1; background: #ff6b6b; }\n",
         "js": "// conformance case: flex-alignment\nglobalThis.__case = \"flex-alignment\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0222,
+        "glyph": 0.0222,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 12,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -960,12 +1445,27 @@
         "reference": "data/float-wrap/reference.png",
         "adapted": "data/float-wrap/adapted.png",
         "diff": "data/float-wrap/diff.png",
-        "diffNoText": "data/float-wrap/diff-notext.png"
+        "diffNoText": "data/float-wrap/diff-notext.png",
+        "typora": "data/float-wrap/typora.png",
+        "typoraDiff": "data/float-wrap/typora-diff.png",
+        "typoraDiffNoText": "data/float-wrap/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · float-wrap</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"pic\"></div>\n  <div class=\"pic small\"></div>\n  <div class=\"tail\"></div>\n</div>\n</body>\n</html>\n",
         "css": "/* 浮动盒并排在同一行、clear 在浮动之后换行、父盒不被浮动撑高。\n   用固定尺寸盒子而不是文字，避免字体度量参与判定。 */\nbody { margin: 0; background: #0b0f14; }\n.wrap { width: 320px; height: 120px; margin: 12px; background: #121a2a; }\n.pic { float: left; width: 80px; height: 80px; background: #2d6cdf; }\n.pic.small { width: 56px; height: 40px; background: #2fbf71; }\n.tail { clear: both; height: 20px; background: #ff9f43; }\n",
         "js": "// conformance case: float-wrap\nglobalThis.__case = \"float-wrap\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0313,
+        "glyph": 0.0313,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -989,12 +1489,27 @@
         "reference": "data/gradient-kinds/reference.png",
         "adapted": "data/gradient-kinds/adapted.png",
         "diff": "data/gradient-kinds/diff.png",
-        "diffNoText": "data/gradient-kinds/diff-notext.png"
+        "diffNoText": "data/gradient-kinds/diff-notext.png",
+        "typora": "data/gradient-kinds/typora.png",
+        "typoraDiff": "data/gradient-kinds/typora-diff.png",
+        "typoraDiffNoText": "data/gradient-kinds/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · gradient-kinds</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"repeat\"></div>\n<div class=\"angled\"></div>\n<div class=\"radial\"></div>\n</body>\n</html>\n",
         "css": "/* 三种渐变：repeating-linear-gradient 的平铺条纹、带角度与多色标的\n   linear-gradient、椭圆 radial-gradient 的中心与半径。 */\nbody { margin: 0; background: #0b0f14; }\n.repeat { width: 200px; height: 60px; margin: 12px;\n  background-image: repeating-linear-gradient(90deg, #2d6cdf 0 8px, transparent 8px 16px); }\n.angled { width: 200px; height: 80px; margin: 12px;\n  background-image: linear-gradient(45deg, #ff9f43, #b18cff 40%, #2fbf71 80%); }\n.radial { width: 180px; height: 120px; margin: 12px;\n  background-image: radial-gradient(ellipse at 30% 20%, #ffb03a 0 20%, transparent 60%); }\n",
         "js": "// conformance case: gradient-kinds\nglobalThis.__case = \"gradient-kinds\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0709,
+        "glyph": 0.0709,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 3,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1018,12 +1533,27 @@
         "reference": "data/grid-placement/reference.png",
         "adapted": "data/grid-placement/adapted.png",
         "diff": "data/grid-placement/diff.png",
-        "diffNoText": "data/grid-placement/diff-notext.png"
+        "diffNoText": "data/grid-placement/diff-notext.png",
+        "typora": "data/grid-placement/typora.png",
+        "typoraDiff": "data/grid-placement/typora-diff.png",
+        "typoraDiffNoText": "data/grid-placement/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid-placement</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <div class=\"cell pin\"></div>\n  <div class=\"cell wide\"></div>\n  <div class=\"cell tall\"></div>\n  <div class=\"cell\"></div>\n  <div class=\"cell\"></div>\n</div>\n</body>\n</html>\n",
         "css": "/* 显式网格线放格：span 跨列、跨行、grid-column-start/row-start 定点，\n   以及 gap 分开行列。显式项先落位，其余按文档顺序自动填充。 */\nbody { margin: 0; background: #0b0f14; }\n.grid { display: grid; width: 344px; margin: 12px; gap: 8px;\n  grid-template-columns: 80px 80px 80px 80px; grid-template-rows: 36px 36px 36px; }\n.cell { background: #2d6cdf; }\n.wide { grid-column: 1 / span 2; background: #2fbf71; }\n.tall { grid-row: 2 / span 2; grid-column: 4; background: #ff9f43; }\n.pin { grid-column-start: 3; grid-row-start: 1; background: #b18cff; }\n",
         "js": "// conformance case: grid-placement\nglobalThis.__case = \"grid-placement\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0439,
+        "glyph": 0.0439,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 6,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1047,12 +1577,27 @@
         "reference": "data/line-clamp/reference.png",
         "adapted": "data/line-clamp/adapted.png",
         "diff": "data/line-clamp/diff.png",
-        "diffNoText": "data/line-clamp/diff-notext.png"
+        "diffNoText": "data/line-clamp/diff-notext.png",
+        "typora": "data/line-clamp/typora.png",
+        "typoraDiff": "data/line-clamp/typora-diff.png",
+        "typoraDiffNoText": "data/line-clamp/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-clamp</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"clamp\">这一段文字故意写得比较长，用来占满三行以上，检查多行截断之后只保留两行并在末尾补省略号。</div>\n</body>\n</html>\n",
         "css": "/* -webkit-line-clamp: 2 把块级文本截成两行并在行尾加省略号；行高显式写死，\n   免得字体度量把行数改掉。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n.clamp { width: 220px; margin: 14px; display: -webkit-box; -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2; overflow: hidden; }\n",
         "js": "// conformance case: line-clamp\nglobalThis.__case = \"line-clamp\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0,
+        "glyph": 0.003,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 1,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -1076,12 +1621,27 @@
         "reference": "data/list-markers/reference.png",
         "adapted": "data/list-markers/adapted.png",
         "diff": "data/list-markers/diff.png",
-        "diffNoText": "data/list-markers/diff-notext.png"
+        "diffNoText": "data/list-markers/diff-notext.png",
+        "typora": "data/list-markers/typora.png",
+        "typoraDiff": "data/list-markers/typora-diff.png",
+        "typoraDiffNoText": "data/list-markers/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · list-markers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<ul class=\"disc\">\n  <li>一</li>\n  <li>二</li>\n  <li>三</li>\n  <li>四</li>\n  <li>五</li>\n  <li>六</li>\n</ul>\n</body>\n</html>\n",
         "css": "/* 列表标记：disc 与 decimal 的标记画在内容盒左侧的 padding 区里，\n   列表项的块盒从 padding-inline-start 之后开始。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n/* 标记只有 0.35em 大小：字号太小的话「完全没画标记」的差异面积会低于 2% 阈值，\n   变成假通过。这里把字号放大、行高压紧，让标记本身有 2% 以上的面积。 */\nul, ol { margin: 12px; padding-left: 140px; font-size: 150px; line-height: 0.6; }\n.disc { list-style-type: disc; }\n.decimal { list-style-type: decimal; }\nli { padding: 2px 0; }\n",
         "js": "// conformance case: list-markers\nglobalThis.__case = \"list-markers\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0265,
+        "glyph": 0.0745,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 7,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1105,12 +1665,27 @@
         "reference": "data/margin-collapse/reference.png",
         "adapted": "data/margin-collapse/adapted.png",
         "diff": "data/margin-collapse/diff.png",
-        "diffNoText": "data/margin-collapse/diff-notext.png"
+        "diffNoText": "data/margin-collapse/diff-notext.png",
+        "typora": "data/margin-collapse/typora.png",
+        "typoraDiff": "data/margin-collapse/typora-diff.png",
+        "typoraDiffNoText": "data/margin-collapse/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · margin-collapse</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"sibling\"><div class=\"a\"></div><div class=\"b\"></div></div>\n<div class=\"parent\"><div class=\"head\"></div></div>\n<div class=\"tail\"><div class=\"last\"></div></div>\n<div class=\"after\"></div>\n</body>\n</html>\n",
         "css": "/* 三种外边距合并：相邻兄弟取较大值（16 而不是 26）、子元素上外边距穿出\n   父盒（父盒 height:auto 且无 padding/border 时高度为 0）、末尾子元素的\n   下外边距不撑高父盒。 */\nbody { margin: 0; background: #0b0f14; }\n.sibling { width: 200px; margin: 12px; }\n.sibling .a { height: 20px; margin-bottom: 16px; background: #2d6cdf; }\n.sibling .b { height: 20px; margin-top: 10px; background: #2fbf71; }\n.parent { width: 200px; margin: 12px; background: #121a2a; }\n.parent .head { height: 16px; margin-top: 18px; background: #ff9f43; }\n.tail { width: 200px; margin: 12px; }\n.tail .last { height: 20px; margin-bottom: 24px; background: #b18cff; }\n.after { width: 200px; height: 10px; margin: 12px; background: #e6edf3; }\n",
         "js": "// conformance case: margin-collapse\nglobalThis.__case = \"margin-collapse\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0358,
+        "glyph": 0.0358,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 8,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1134,12 +1709,27 @@
         "reference": "data/pseudo-content/reference.png",
         "adapted": "data/pseudo-content/adapted.png",
         "diff": "data/pseudo-content/diff.png",
-        "diffNoText": "data/pseudo-content/diff-notext.png"
+        "diffNoText": "data/pseudo-content/diff-notext.png",
+        "typora": "data/pseudo-content/typora.png",
+        "typoraDiff": "data/pseudo-content/typora-diff.png",
+        "typoraDiffNoText": "data/pseudo-content/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · pseudo-content</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"flag\"></div>\n<div class=\"badge\">标签</div>\n<div class=\"mark\">星标</div>\n<div class=\"attr\" data-kind=\"A\">属性</div>\n</body>\n</html>\n",
         "css": "/* ::before / ::after 生成盒：空 content 撑起装饰条、伪元素里的绝对定位\n   相对宿主定位、带文字的伪元素参与行内流。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n/* 装饰条与圆点都放大：伪元素完全没画时差异只有 0.16%，低于 2% 阈值就成了\n   假通过。放大后漏画是 7% 以上的硬边差异。 */\n.flag { position: relative; width: 400px; height: 240px; margin: 12px; background: #121a2a; }\n.flag::before { content: \"\"; position: absolute; left: 0; top: 0; width: 120px; height: 240px; background: #2d6cdf; }\n.flag::after { content: \"\"; position: absolute; right: 24px; top: 72px; width: 96px; height: 96px; border-radius: 50%; background: #2fbf71; }\n.badge { margin: 12px; padding-left: 56px; position: relative; width: 320px; }\n.badge::before { content: \"\"; position: absolute; left: 0; top: 0; width: 40px; height: 40px; background: #ff9f43; }\n/* 字符串内容与 attr() 内容：生成盒带文字，宽度由内容决定（不做定位）。 */\n.mark, .attr { margin: 12px; font: 20px/24px sans-serif; color: #e6edf3; }\n.mark::before { content: \"★ \"; color: #ffb03a; }\n.attr::after { content: attr(data-kind); margin-left: 8px; color: #2fbf71; }\n",
         "js": "// conformance case: pseudo-content\nglobalThis.__case = \"pseudo-content\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0778,
+        "glyph": 0.0795,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1163,12 +1753,27 @@
         "reference": "data/storage-api/reference.png",
         "adapted": "data/storage-api/adapted.png",
         "diff": "data/storage-api/diff.png",
-        "diffNoText": "data/storage-api/diff-notext.png"
+        "diffNoText": "data/storage-api/diff-notext.png",
+        "typora": "data/storage-api/typora.png",
+        "typoraDiff": "data/storage-api/typora-diff.png",
+        "typoraDiffNoText": "data/storage-api/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · storage-api</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
         "css": "/* 每一格对应 case.js 里的一条存储语义断言（Web Storage 是按字符串存取）。 */\nbody { margin: 0; background: #0b0f14; }\n/* 两个盒都自成 BFC：这一例只考存储语义，不把外边距合并混进来。 */\n#host { overflow: hidden; }\n.col { width: 220px; margin: 12px; overflow: hidden; }\n.cell { height: 16px; margin-bottom: 6px; background: #2d6cdf; }\n.c1 { background: #2fbf71; }\n.c2 { background: #ff9f43; }\n.c3 { background: #b18cff; }\n.c4 { background: #ffb03a; }\n.c5 { background: #e6edf3; }\n.c6 { background: #7ee081; }\n",
         "js": "// conformance case: storage-api\n// Web Storage 的字符串语义：缺 key 返回 null，写入按字符串存，length 与 key()\n// 跟随增删。random-dice 曾因为 getItem 返回空串把存档判成损坏。\nglobalThis.__case = 'storage-api';\nglobalThis.__checks = [\n  '缺失的 key 返回 null',\n  '写入后读回同一个字符串',\n  'JSON 存档能存取往返',\n  'removeItem 之后回到 null',\n  '数字写入被转成字符串',\n  'length 跟随增删',\n  'clear 清空全部',\n  'sessionStorage 与 localStorage 互不干扰'\n];\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  const col = document.createElement('div');\n  col.className = 'col';\n  host.appendChild(col);\n  const cell = (index) => {\n    const box = document.createElement('div');\n    box.className = 'cell c' + index;\n    col.appendChild(box);\n  };\n  const test = (index, fn) => {\n    try { if (fn()) cell(index); } catch (error) { return; }\n  };\n  const store = window.localStorage;\n  try { store.clear(); } catch (error) { return; }\n  test(0, () => store.getItem('missing') === null);\n  test(1, () => { store.setItem('k', 'v'); return store.getItem('k') === 'v'; });\n  test(2, () => {\n    store.setItem('save', JSON.stringify({ level: 3, score: 120 }));\n    return JSON.parse(store.getItem('save')).level === 3;\n  });\n  test(3, () => { store.removeItem('k'); return store.getItem('k') === null; });\n  test(4, () => { store.setItem('num', 1); return store.getItem('num') === '1'; });\n  test(5, () => {\n    store.clear();\n    store.setItem('a', '1');\n    store.setItem('b', '2');\n    return store.length === 2 && store.key(0) === 'a' && store.key(1) === 'b';\n  });\n  test(6, () => { store.clear(); return store.length === 0; });\n  test(7, () => {\n    window.sessionStorage.setItem('s', '1');\n    return window.sessionStorage.getItem('s') === '1' && store.getItem('s') === null;\n  });\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0587,
+        "glyph": 0.0587,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 10,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1192,12 +1797,27 @@
         "reference": "data/table-layout/reference.png",
         "adapted": "data/table-layout/adapted.png",
         "diff": "data/table-layout/diff.png",
-        "diffNoText": "data/table-layout/diff-notext.png"
+        "diffNoText": "data/table-layout/diff-notext.png",
+        "typora": "data/table-layout/typora.png",
+        "typoraDiff": "data/table-layout/typora-diff.png",
+        "typoraDiffNoText": "data/table-layout/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-layout</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tbl\">\n  <div class=\"tr\"><div class=\"td\"><div class=\"sw\"></div></div><div class=\"td wide\"><div class=\"sw2\"></div></div></div>\n  <div class=\"tr\"><div class=\"td\"><div class=\"sw\"></div></div><div class=\"td wide\"><div class=\"sw2\"></div></div></div>\n</div>\n</body>\n</html>\n",
         "css": "/* display:table / table-row / table-cell：列宽按内容取最大值并跨行一致，\n   同一行的单元格等高。内容用固定尺寸盒子，避免字体度量。 */\nbody { margin: 0; background: #0b0f14; }\n.tbl { display: table; width: 300px; margin: 12px; }\n.tr { display: table-row; }\n.td { display: table-cell; padding: 4px 6px; background: #2d6cdf; }\n.td.wide { background: #2fbf71; }\n.sw { width: 60px; height: 20px; background: #e6edf3; }\n.sw2 { width: 100px; height: 28px; background: #ffb03a; }\n",
         "js": "// conformance case: table-layout\nglobalThis.__case = \"table-layout\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.045,
+        "glyph": 0.045,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 11,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1221,12 +1841,27 @@
         "reference": "data/text-align-kinds/reference.png",
         "adapted": "data/text-align-kinds/adapted.png",
         "diff": "data/text-align-kinds/diff.png",
-        "diffNoText": "data/text-align-kinds/diff-notext.png"
+        "diffNoText": "data/text-align-kinds/diff-notext.png",
+        "typora": "data/text-align-kinds/typora.png",
+        "typoraDiff": "data/text-align-kinds/typora-diff.png",
+        "typoraDiffNoText": "data/text-align-kinds/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-align-kinds</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"box left\">左对齐</div>\n<div class=\"box center\">居中</div>\n<div class=\"box right\">右对齐</div>\n<div class=\"box rtl\">反向</div>\n</body>\n</html>\n",
         "css": "/* 四种行内对齐：left / center / right / 右到左文本。盒子宽度固定、文本\n   不换行，只考对齐基准点的位置。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n.box { width: 200px; height: 24px; margin: 12px; background: #121a2a; white-space: nowrap; }\n.left { text-align: left; }\n.center { text-align: center; }\n.right { text-align: right; }\n.rtl { direction: rtl; text-align: start; }\n",
         "js": "// conformance case: text-align-kinds\nglobalThis.__case = \"text-align-kinds\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0,
+        "glyph": 0.0009,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -1250,12 +1885,27 @@
         "reference": "data/visibility-display/reference.png",
         "adapted": "data/visibility-display/adapted.png",
         "diff": "data/visibility-display/diff.png",
-        "diffNoText": "data/visibility-display/diff-notext.png"
+        "diffNoText": "data/visibility-display/diff-notext.png",
+        "typora": "data/visibility-display/typora.png",
+        "typoraDiff": "data/visibility-display/typora-diff.png",
+        "typoraDiffNoText": "data/visibility-display/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · visibility-display</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stack\">\n  <div class=\"box\"></div>\n  <div class=\"box vhidden\"></div>\n  <div class=\"box none\"></div>\n  <div class=\"box clear\"></div>\n  <div class=\"box last\"></div>\n</div>\n</body>\n</html>\n",
         "css": "/* visibility:hidden 保留几何、display:none 移出布局、opacity:0 照旧占位\n   也能被后续兄弟感知到位置。 */\nbody { margin: 0; background: #0b0f14; }\n/* overflow:hidden 让 .stack 自成 BFC：末尾子元素的下外边距留在盒内，\n   这一例只考 visibility/display，不把外边距合并混进来。 */\n.stack { width: 200px; margin: 12px; overflow: hidden; }\n.box { height: 24px; margin-bottom: 8px; background: #2d6cdf; }\n.box.vhidden { visibility: hidden; background: #2fbf71; }\n.box.none { display: none; background: #ff9f43; }\n.box.clear { opacity: 0; background: #b18cff; }\n.box.last { background: #e6edf3; }\n",
         "js": "// conformance case: visibility-display\nglobalThis.__case = \"visibility-display\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.02,
+        "glyph": 0.02,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -1279,12 +1929,27 @@
         "reference": "data/table-cell-align/reference.png",
         "adapted": "data/table-cell-align/adapted.png",
         "diff": "data/table-cell-align/diff.png",
-        "diffNoText": "data/table-cell-align/diff-notext.png"
+        "diffNoText": "data/table-cell-align/diff-notext.png",
+        "typora": "data/table-cell-align/typora.png",
+        "typoraDiff": "data/table-cell-align/typora-diff.png",
+        "typoraDiffNoText": "data/table-cell-align/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-cell-align</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tbl\">\n  <div class=\"tr\"><div class=\"td\"><div class=\"tall\"></div></div><div class=\"td mid\"><div class=\"short\"></div></div><div class=\"td bot\"><div class=\"short\"></div></div></div>\n</div>\n<div class=\"anon\">\n  <div class=\"box\"></div>\n  <div class=\"box second\"></div>\n</div>\n</body>\n</html>\n",
         "css": "/* 单元格把内容对齐到行里：top / middle / bottom 各一格，行高由最高的格子决定。\n   第二张表故意不写 display: table-row / table-cell，考匿名表格盒：块子元素\n   各成一行，而不是被丢掉或横排。 */\nbody { margin: 0; background: #0b0f14; }\n.tbl { display: table; width: 360px; margin: 12px; }\n.tr { display: table-row; }\n.td { display: table-cell; width: 120px; padding: 6px; background: #121a2a; vertical-align: top; }\n.td.mid { vertical-align: middle; background: #16202c; }\n.td.bot { vertical-align: bottom; background: #1a2430; }\n.tall { width: 40px; height: 96px; background: #2d6cdf; }\n.short { width: 40px; height: 24px; background: #2fbf71; }\n.anon { display: table; width: 240px; margin: 12px; }\n.anon .box { width: 60px; height: 20px; background: #ff9f43; }\n.anon .second { background: #b18cff; }\n",
         "js": "// conformance case: table-cell-align\nglobalThis.__case = \"table-cell-align\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.017,
+        "glyph": 0.017,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 11,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -1308,12 +1973,27 @@
         "reference": "data/media-query/reference.png",
         "adapted": "data/media-query/adapted.png",
         "diff": "data/media-query/diff.png",
-        "diffNoText": "data/media-query/diff-notext.png"
+        "diffNoText": "data/media-query/diff-notext.png",
+        "typora": "data/media-query/typora.png",
+        "typoraDiff": "data/media-query/typora-diff.png",
+        "typoraDiffNoText": "data/media-query/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · media-query</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"box wide-only\"></div>\n<div class=\"box narrow-only\"></div>\n<div class=\"box both\"></div>\n</body>\n</html>\n",
         "css": "/* 视口 800x600 下三条查询：min-width 命中、max-width 不命中、带 and 的组合命中。\n   编译期按 --viewport 求值，所以「不该生效的那条」也必须真的不生效。 */\nbody { margin: 0; background: #0b0f14; }\n.box { width: 120px; height: 40px; margin: 12px; background: #2d6cdf; }\n@media (min-width: 600px) {\n  .wide-only { width: 200px; background: #2fbf71; }\n}\n@media (max-width: 500px) {\n  .narrow-only { width: 200px; background: #ff9f43; }\n}\n@media (orientation: landscape) and (min-width: 600px) {\n  .both { height: 80px; background: #b18cff; }\n}\n",
         "js": "// conformance case: media-query\nglobalThis.__case = \"media-query\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0467,
+        "glyph": 0.0467,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 3,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1337,12 +2017,27 @@
         "reference": "data/paint-order/reference.png",
         "adapted": "data/paint-order/adapted.png",
         "diff": "data/paint-order/diff.png",
-        "diffNoText": "data/paint-order/diff-notext.png"
+        "diffNoText": "data/paint-order/diff-notext.png",
+        "typora": "data/paint-order/typora.png",
+        "typoraDiff": "data/paint-order/typora-diff.png",
+        "typoraDiffNoText": "data/paint-order/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · paint-order</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"scene\">\n  <div class=\"rel\"><div class=\"abs\"></div></div>\n  <div class=\"flow\"></div>\n</div>\n</body>\n</html>\n",
         "css": "/* 定位盒与普通流盒的绘制先后：.rel 是 position: relative、z-index: auto，它的\n   绝对定位子盒要画在后面那个普通流盒之上（CSS 2.1 附录 E 阶段 8）。按文档顺序\n   画的话，蓝色块会盖住橘色块——重叠区 200x140 是 5.8%，一眼能判出来。 */\nbody { margin: 0; background: #0b0f14; }\n.scene { position: relative; width: 300px; height: 260px; margin: 12px; }\n.rel { position: relative; width: 40px; height: 40px; }\n.abs { position: absolute; left: 20px; top: 20px; width: 200px; height: 200px; background: #ff9f43; }\n.flow { width: 240px; height: 160px; margin-top: 40px; background: #2d6cdf; }\n",
         "js": "// conformance case: paint-order\nglobalThis.__case = \"paint-order\";\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.105,
+        "glyph": 0.105,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 4,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1366,12 +2061,27 @@
         "reference": "data/canvas-image/reference.png",
         "adapted": "data/canvas-image/adapted.png",
         "diff": "data/canvas-image/diff.png",
-        "diffNoText": "data/canvas-image/diff-notext.png"
+        "diffNoText": "data/canvas-image/diff-notext.png",
+        "typora": "data/canvas-image/typora.png",
+        "typoraDiff": "data/canvas-image/typora-diff.png",
+        "typoraDiffNoText": "data/canvas-image/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas-image</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"cv\" width=\"320\" height=\"240\"></canvas>\n</body>\n</html>\n",
         "css": "/* 一块 320x240 的 2D 画布：只考图像相关的绘制面（drawImage 采样、图案平铺、\n   合成模式、裁剪与状态栈、阴影、虚线）。画布按绘制缓冲原样合成，不缩放。 */\nbody { margin: 0; background: #0b0f14; }\ncanvas { display: block; margin: 12px; border: 1px solid #22303d; }\n",
         "js": "// conformance case: canvas-image\n// 位图相关的 2D 绘制面。全部确定性：源图像由像素逐点写入，没有随机、没有文字。\nglobalThis.__case = 'canvas-image';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n\n  // 4x4 源图：四色象限 + 对角透明缺口，放大后既能看采样也能看 alpha 边缘。\n  const src = document.createElement('canvas');\n  src.width = 4;\n  src.height = 4;\n  const sctx = src.getContext('2d');\n  sctx.fillStyle = '#ff9f43';\n  sctx.fillRect(0, 0, 2, 2);\n  sctx.fillStyle = '#2d6cdf';\n  sctx.fillRect(2, 0, 2, 2);\n  sctx.fillStyle = '#2fbf71';\n  sctx.fillRect(0, 2, 2, 2);\n  sctx.fillStyle = '#b18cff';\n  sctx.fillRect(2, 2, 2, 2);\n  sctx.clearRect(0, 0, 1, 1);\n\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 320, 240);\n\n  // 最近邻放大：8 倍块状，色块边界必须落在整像素上。\n  ctx.imageSmoothingEnabled = false;\n  ctx.drawImage(src, 0, 0, 4, 4, 10, 10, 80, 80);\n\n  // 双线性放大：同样的源画成柔和过渡。\n  ctx.imageSmoothingEnabled = true;\n  ctx.drawImage(src, 0, 0, 4, 4, 110, 10, 80, 80);\n\n  // 裁切 + 状态栈：圆内的图案，圆外保持底色。\n  ctx.save();\n  ctx.beginPath();\n  ctx.arc(260, 50, 38, 0, Math.PI * 2);\n  ctx.clip();\n  const pattern = ctx.createPattern(src, 'repeat');\n  if (pattern) {\n    ctx.fillStyle = pattern;\n    ctx.fillRect(210, 0, 100, 100);\n  }\n  ctx.restore();\n\n  // 合成模式：multiply / destination-out / source-atop。\n  ctx.globalCompositeOperation = 'multiply';\n  ctx.fillStyle = '#ffb03a';\n  ctx.fillRect(10, 110, 90, 50);\n  ctx.fillStyle = '#7ee081';\n  ctx.fillRect(40, 130, 90, 50);\n  ctx.globalCompositeOperation = 'destination-out';\n  ctx.beginPath();\n  ctx.arc(100, 180, 18, 0, Math.PI * 2);\n  ctx.fill();\n  ctx.globalCompositeOperation = 'source-atop';\n  ctx.fillStyle = 'rgba(255, 107, 107, 0.7)';\n  ctx.fillRect(80, 160, 70, 40);\n  ctx.globalCompositeOperation = 'source-over';\n\n  // 阴影：偏移 + 模糊。\n  ctx.save();\n  ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';\n  ctx.shadowBlur = 8;\n  ctx.shadowOffsetX = 6;\n  ctx.shadowOffsetY = 6;\n  ctx.fillStyle = '#e8eef6';\n  ctx.fillRect(200, 120, 70, 40);\n  ctx.restore();\n\n  // 虚线：dash 序列 + 偏移 + 圆头。\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 4;\n  ctx.lineCap = 'round';\n  ctx.setLineDash([12, 8]);\n  ctx.lineDashOffset = 5;\n  ctx.beginPath();\n  ctx.moveTo(10, 220);\n  ctx.lineTo(310, 220);\n  ctx.stroke();\n  ctx.setLineDash([]);\n\n  // 文字度量：条形图的宽度来自 measureText，不用字体盒。\n  const label = 'MEASURE';\n  ctx.font = '600 13px sans-serif';\n  const width = ctx.measureText(label).width;\n  ctx.fillStyle = '#22303d';\n  ctx.fillRect(10, 200, Math.round(width), 8);\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0446,
+        "glyph": 0.0446,
+        "rects": 1,
+        "compared": 1,
+        "maxDelta": 478,
+        "text": 0,
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": "pixels + rects"
       }
     },
     {
@@ -1395,12 +2105,27 @@
         "reference": "data/dom-api/reference.png",
         "adapted": "data/dom-api/adapted.png",
         "diff": "data/dom-api/diff.png",
-        "diffNoText": "data/dom-api/diff-notext.png"
+        "diffNoText": "data/dom-api/diff-notext.png",
+        "typora": "data/dom-api/typora.png",
+        "typoraDiff": "data/dom-api/typora-diff.png",
+        "typoraDiffNoText": "data/dom-api/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-api</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"target\"><span id=\"inner\">起点</span></div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; }\n/* 一格 = 80x160 = 12800 像素 = 视口的 2.7%：任何一条断言失败都会超过 2% 阈值，\n   不会因为「只有一格不对」被判定集放过。 */\n.cell { width: 80px; height: 160px; display: flex; align-items: center; justify-content: center;\n  color: #0b0f14; font: 700 20px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n",
         "js": "// conformance case: dom-api\n// DOM 接口语义：classList、dataset、属性、textContent/innerHTML、插入与克隆、\n// 选择器。每条断言画成一格：绿=通过，红=不通过，像素差就是判定。\nglobalThis.__case = 'dom-api';\n(function run() {\n  const host = document.getElementById('cells');\n  const target = document.getElementById('target');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1. classList：增删、强制 toggle、replace、长度。\n  target.classList.add('a', 'b');\n  target.classList.remove('b');\n  target.classList.toggle('c', true);\n  target.classList.toggle('a', false);\n  target.classList.replace('c', 'd');\n  check('1 classList', target.classList.length === 1 && target.classList.contains('d') && !target.classList.contains('a'));\n\n  // 2. dataset 写入映射到 data-* 属性。\n  target.dataset.zone = 'north';\n  check('2 dataset-set', target.getAttribute('data-zone') === 'north');\n\n  // 3. 属性写回 dataset（驼峰 ← 连字符）。\n  target.setAttribute('data-level', '3');\n  check('3 dataset-read', target.dataset.level === '3');\n\n  // 4. 属性枚举、hasAttribute、toggleAttribute。\n  const names = target.getAttributeNames();\n  target.toggleAttribute('hidden', true);\n  check('4 attributes', names.indexOf('data-zone') >= 0 && names.indexOf('data-level') >= 0\n    && target.hasAttribute('hidden') && !target.hasAttribute('data-missing'));\n\n  // 5. textContent 替换子节点（不是解析 HTML）。\n  const textHost = document.createElement('div');\n  textHost.innerHTML = '<b>旧</b>';\n  textHost.textContent = '<b>新</b>';\n  check('5 textContent', textHost.children.length === 0 && textHost.textContent === '<b>新</b>');\n\n  // 6. innerHTML 解析出元素与文字。\n  const htmlHost = document.createElement('div');\n  htmlHost.innerHTML = '<span class=\"p\">7</span>';\n  check('6 innerHTML', htmlHost.children.length === 1 && htmlHost.textContent === '7'\n    && htmlHost.firstElementChild.className === 'p');\n\n  // 7. insertAdjacentHTML / insertBefore / removeChild / replaceChildren 的顺序。\n  const list = document.createElement('div');\n  list.innerHTML = '<i>a</i>';\n  list.insertAdjacentHTML('beforeend', '<i>b</i>');\n  const first = document.createElement('i');\n  first.textContent = 'z';\n  list.insertBefore(first, list.firstElementChild);\n  list.removeChild(list.lastElementChild);\n  check('7 nodes', list.children.length === 2 && list.textContent === 'zab');\n\n  // 8. cloneNode(true) 深拷贝 + 选择器命中。\n  const source = document.createElement('div');\n  source.className = 'card';\n  source.dataset.kind = 'card';\n  source.innerHTML = '<em>8</em>';\n  const copy = source.cloneNode(true);\n  const copyHost = document.createElement('div');\n  copyHost.appendChild(copy);\n  check('8 clone', copyHost.querySelector('[data-kind]') === copy\n    && copy.textContent === '8' && copy.firstElementChild.tagName === 'EM');\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    host.appendChild(cell);\n  }\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.2046,
+        "glyph": 0.2119,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 10,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1424,12 +2149,27 @@
         "reference": "data/event-dispatch/reference.png",
         "adapted": "data/event-dispatch/adapted.png",
         "diff": "data/event-dispatch/diff.png",
-        "diffNoText": "data/event-dispatch/diff-notext.png"
+        "diffNoText": "data/event-dispatch/diff-notext.png",
+        "typora": "data/event-dispatch/typora.png",
+        "typoraDiff": "data/event-dispatch/typora-diff.png",
+        "typoraDiffNoText": "data/event-dispatch/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · event-dispatch</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"host\">\n    <div id=\"leaf\"></div>\n    <div id=\"other\"></div>\n  </div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; }\n/* 一格 = 80x160 = 12800 像素 = 视口的 2.7%：任何一条断言失败都会超过 2% 阈值，\n   不会因为「只有一格不对」被判定集放过。 */\n.cell { width: 80px; height: 160px; display: flex; align-items: center; justify-content: center;\n  color: #0b0f14; font: 700 20px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n#host { width: 200px; height: 60px; background: #16202b; position: relative; }\n#leaf, #other { position: absolute; top: 6px; width: 80px; height: 48px; background: #2d6cdf; }\n#leaf { left: 6px; }\n#other { left: 106px; background: #2f3b4a; }\n",
         "js": "// conformance case: event-dispatch\n// 事件语义：构造器参数、冒泡与 currentTarget、stopPropagation、preventDefault、\n// once、removeEventListener、非冒泡事件、CustomEvent.detail。\nglobalThis.__case = 'event-dispatch';\n(function run() {\n  const cells = document.getElementById('cells');\n  const stage = document.getElementById('stage');\n  const host = document.getElementById('host');\n  const leaf = document.getElementById('leaf');\n  const other = document.getElementById('other');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1. MouseEvent 构造参数与 target。\n  let seen = null;\n  const onLeaf = (event) => { seen = event; };\n  leaf.addEventListener('click', onLeaf);\n  const click = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 12, clientY: 34 });\n  leaf.dispatchEvent(click);\n  check('1 MouseEvent', !!seen && seen.target === leaf && seen.clientX === 12 && seen.clientY === 34\n    && seen.type === 'click' && seen.bubbles === true);\n  leaf.removeEventListener('click', onLeaf);\n\n  // 2. 冒泡按 leaf → host → stage 的顺序，各一次。\n  const phases = [];\n  const onHost = (event) => phases.push(event.currentTarget);\n  const onStage = (event) => phases.push(event.currentTarget);\n  host.addEventListener('click', onHost);\n  stage.addEventListener('click', onStage);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  check('2 bubbles', phases.length === 2 && phases[0] === host && phases[1] === stage);\n\n  // 3. target 始终是触发元素，currentTarget 逐层变化。\n  const targetPhases = [];\n  const onLeafTarget = (event) => targetPhases.push(event.target === leaf && event.currentTarget === leaf);\n  leaf.addEventListener('click', onLeafTarget);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  leaf.removeEventListener('click', onLeafTarget);\n  host.removeEventListener('click', onHost);\n  stage.removeEventListener('click', onStage);\n  check('3 target', targetPhases.length === 1 && targetPhases[0] === true);\n\n  // 4. stopPropagation 只打断冒泡。\n  let hostHits = 0;\n  const onStopHost = () => { hostHits++; };\n  const onStopLeaf = (event) => { event.stopPropagation(); };\n  host.addEventListener('click', onStopHost);\n  leaf.addEventListener('click', onStopLeaf);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  leaf.removeEventListener('click', onStopLeaf);\n  host.removeEventListener('click', onStopHost);\n  check('4 stopPropagation', hostHits === 0);\n\n  // 5. preventDefault：dispatchEvent 返回 false，事件对象记 defaultPrevented。\n  const onCancel = (event) => { event.preventDefault(); };\n  leaf.addEventListener('submit', onCancel);\n  const submit = new Event('submit', { bubbles: true, cancelable: true });\n  const notCancelled = leaf.dispatchEvent(submit);\n  leaf.removeEventListener('submit', onCancel);\n  check('5 preventDefault', notCancelled === false && submit.defaultPrevented === true);\n\n  // 6. once 只触发一次。\n  let onceHits = 0;\n  const onOnce = () => { onceHits++; };\n  other.addEventListener('tap', onOnce, { once: true });\n  other.dispatchEvent(new Event('tap'));\n  other.dispatchEvent(new Event('tap'));\n  check('6 once', onceHits === 1);\n\n  // 7. removeEventListener 生效。\n  let removedHits = 0;\n  const onRemoved = () => { removedHits++; };\n  other.addEventListener('press', onRemoved);\n  other.removeEventListener('press', onRemoved);\n  other.dispatchEvent(new Event('press'));\n  check('7 remove', removedHits === 0);\n\n  // 8. 非冒泡事件不上浮 + CustomEvent.detail。\n  let parentHits = 0;\n  const onParent = () => { parentHits++; };\n  let detail = null;\n  const onDetail = (event) => { detail = event.detail; };\n  stage.addEventListener('ping', onParent);\n  leaf.addEventListener('ping', onDetail);\n  leaf.dispatchEvent(new CustomEvent('ping', { detail: 7 }));\n  stage.removeEventListener('ping', onParent);\n  leaf.removeEventListener('ping', onDetail);\n  check('8 detail', parentHits === 0 && detail === 7);\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.2206,
+        "glyph": 0.2279,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 13,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1453,12 +2193,27 @@
         "reference": "data/canvas-pixels/reference.png",
         "adapted": "data/canvas-pixels/adapted.png",
         "diff": "data/canvas-pixels/diff.png",
-        "diffNoText": "data/canvas-pixels/diff-notext.png"
+        "diffNoText": "data/canvas-pixels/diff-notext.png",
+        "typora": "data/canvas-pixels/typora.png",
+        "typoraDiff": "data/canvas-pixels/typora-diff.png",
+        "typoraDiffNoText": "data/canvas-pixels/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas-pixels</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"sheet\" width=\"200\" height=\"140\"></canvas>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
         "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }\n/* 一格 100x200 = 20000 像素 = 视口 4.2%：任一断言失败都超过 2% 阈值。 */\n.cell { width: 100px; height: 200px; display: flex; align-items: flex-start; justify-content: center;\n  padding-top: 10px; box-sizing: border-box; color: #0b0f14; font: 700 26px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\ncanvas { display: block; border: 1px solid #22303d; }\n.row { display: flex; gap: 10px; align-items: flex-start; }\nimg { display: block; width: 80px; height: 80px; background: #16202b; }\n",
         "js": "// conformance case: canvas-pixels\n// 像素级接口：getImageData 读回、putImageData 写回、createImageData、ImageData 构造、\n// toDataURL。游戏用它做像素级碰撞与取色，读回来的通道顺序/alpha 必须一致。\nglobalThis.__case = 'canvas-pixels';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  const sheet = document.getElementById('sheet');\n  const ctx = sheet.getContext('2d');\n\n  // 四分色 + 一个半透明块，读回的值就是参考。\n  ctx.fillStyle = '#ff0000';\n  ctx.fillRect(0, 0, 40, 40);\n  ctx.fillStyle = '#00ff00';\n  ctx.fillRect(40, 0, 40, 40);\n  ctx.fillStyle = '#0000ff';\n  ctx.fillRect(0, 40, 40, 40);\n  ctx.fillStyle = '#ffffff';\n  ctx.fillRect(40, 40, 40, 40);\n  ctx.fillStyle = 'rgba(255, 0, 255, 0.5)';\n  ctx.fillRect(80, 0, 40, 40);\n\n  const read = ctx.getImageData(20, 20, 1, 1).data;\n  check('1 getImageData', read[0] === 255 && read[1] === 0 && read[2] === 0 && read[3] === 255);\n\n  const block = ctx.getImageData(0, 0, 80, 80);\n  check('2 imagedata', block.width === 80 && block.height === 80 && block.data.length === 80 * 80 * 4);\n  ctx.putImageData(block, 120, 60);\n  const moved = ctx.getImageData(140, 80, 1, 1).data;\n  check('3 putImageData', moved[0] === 255 && moved[1] === 0 && moved[2] === 0 && moved[3] === 255);\n\n  const tile = ctx.createImageData(8, 8);\n  for (let index = 0; index < tile.data.length; index += 4) {\n    tile.data[index] = 40;\n    tile.data[index + 1] = 200;\n    tile.data[index + 2] = 120;\n    tile.data[index + 3] = 255;\n  }\n  ctx.putImageData(tile, 150, 0);\n  const tileRead = ctx.getImageData(152, 2, 1, 1).data;\n  check('4 createImageData', tileRead[0] === 40 && tileRead[1] === 200 && tileRead[2] === 120);\n\n  const url = sheet.toDataURL('image/png');\n  check('5 toDataURL', typeof url === 'string' && url.indexOf('data:image/png;base64,') === 0 && url.length > 100);\n\n  try {\n    const direct = new ImageData(new Uint8ClampedArray(4 * 4 * 4), 4, 4);\n    check('6 ImageData', direct.width === 4 && direct.height === 4 && direct.data.length === 64);\n  } catch (error) {\n    check('6 ImageData', false);\n  }\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.27,
+        "glyph": 0.2784,
+        "rects": 1,
+        "compared": 1,
+        "maxDelta": 598,
+        "text": 0,
+        "onlyReference": 7,
+        "onlyAdapted": 0,
+        "reason": "pixels + rects + structure"
       }
     },
     {
@@ -1482,12 +2237,27 @@
         "reference": "data/image-object-fit/reference.png",
         "adapted": "data/image-object-fit/adapted.png",
         "diff": "data/image-object-fit/diff.png",
-        "diffNoText": "data/image-object-fit/diff-notext.png"
+        "diffNoText": "data/image-object-fit/diff-notext.png",
+        "typora": "data/image-object-fit/typora.png",
+        "typoraDiff": "data/image-object-fit/typora-diff.png",
+        "typoraDiffNoText": "data/image-object-fit/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · image-object-fit</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div class=\"row\">\n    <div class=\"shot\" id=\"s1\"></div>\n    <div class=\"shot\" id=\"s2\"></div>\n    <div class=\"shot\" id=\"s3\"></div>\n  </div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }\n/* 一格 100x200 = 20000 像素 = 视口 4.2%：任一断言失败都超过 2% 阈值。 */\n.cell { width: 100px; height: 200px; display: flex; align-items: flex-start; justify-content: center;\n  padding-top: 10px; box-sizing: border-box; color: #0b0f14; font: 700 26px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n.row { display: flex; gap: 10px; align-items: flex-start; }\n.shot { width: 80px; height: 80px; background: #16202b; }\n.shot img { display: block; width: 80px; height: 80px; }\n",
         "js": "// conformance case: image-object-fit\n// <img> 的加载与 object-fit：源图用 toDataURL 现场生成，两侧拿到同一份 PNG 字节。\n// fill 拉伸、contain 留边、cover 裁切三种都必须和原版逐像素一致。\nglobalThis.__case = 'image-object-fit';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  const source = document.createElement('canvas');\n  source.width = 40;\n  source.height = 20;\n  const sctx = source.getContext('2d');\n  sctx.fillStyle = '#ff9f43';\n  sctx.fillRect(0, 0, 20, 20);\n  sctx.fillStyle = '#2d6cdf';\n  sctx.fillRect(20, 0, 20, 20);\n  sctx.fillStyle = '#2fbf71';\n  sctx.fillRect(10, 6, 20, 8);\n\n  const image = new Image();\n  image.onload = () => {\n    check('1 natural size', image.naturalWidth === 40 && image.naturalHeight === 20);\n    check('2 complete', image.complete === true);\n    const fits = ['fill', 'contain', 'cover'];\n    for (let index = 0; index < fits.length; index++) {\n      const holder = document.getElementById('s' + (index + 1));\n      const view = document.createElement('img');\n      view.src = image.src;\n      view.style.objectFit = fits[index];\n      holder.appendChild(view);\n    }\n    check('3 appended', document.querySelectorAll('.shot img').length === 3);\n    paint();\n  };\n  image.onerror = () => {\n    check('1 natural size', false);\n    paint();\n  };\n  image.src = source.toDataURL('image/png');\n\n  function paint() {\n  for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.1511,
+        "glyph": 0.1553,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 12,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1511,12 +2281,27 @@
         "reference": "data/raf-timing/reference.png",
         "adapted": "data/raf-timing/adapted.png",
         "diff": "data/raf-timing/diff.png",
-        "diffNoText": "data/raf-timing/diff-notext.png"
+        "diffNoText": "data/raf-timing/diff-notext.png",
+        "typora": "data/raf-timing/typora.png",
+        "typoraDiff": "data/raf-timing/typora-diff.png",
+        "typoraDiffNoText": "data/raf-timing/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · raf-timing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\"><div id=\"cells\"></div></div>\n</body>\n</html>\n",
         "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }\n/* 一格 100x200 = 20000 像素 = 视口 4.2%：任一断言失败都超过 2% 阈值。 */\n.cell { width: 100px; height: 200px; display: flex; align-items: flex-start; justify-content: center;\n  padding-top: 10px; box-sizing: border-box; color: #0b0f14; font: 700 26px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n.row { display: flex; gap: 10px; align-items: flex-start; }\n.shot { width: 80px; height: 80px; background: #16202b; }\n.shot img { display: block; width: 80px; height: 80px; }\n",
         "js": "// conformance case: raf-timing\n// 帧循环：同一帧里 rAF 按注册顺序执行、cancelAnimationFrame 不再触发、\n// 回调里再排的一帧不在本帧执行、时间戳与 id 都是数字。\n// 断言全部在第一帧内用微任务收尾——不依赖「第二帧一定会来」，长跑也不抖。\nglobalThis.__case = 'raf-timing';\n(function run() {\n  const cells = document.getElementById('cells');\n  const order = [];\n  const stamps = [];\n  let cancelledRan = false;\n  let nestedRan = false;\n  let finished = false;\n\n  function finish() {\n    if (finished) return;\n    finished = true;\n    const checks = [];\n    const check = (name, pass) => checks.push([name, !!pass]);\n    check('1 order', order.length === 2 && order[0] === 'a' && order[1] === 'b');\n    check('2 cancel', cancelledRan === false);\n    check('3 nested-not-same-frame', nestedRan === false);\n    check('4 timestamp', stamps.length === 2 && stamps.every((value) => typeof value === 'number' && value >= 0));\n    check('5 id', typeof id === 'number' && id > 0);\n    for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n\n  requestAnimationFrame((stamp) => {\n    order.push('a');\n    stamps.push(stamp);\n    requestAnimationFrame(() => { nestedRan = true; });\n  });\n  requestAnimationFrame((stamp) => {\n    order.push('b');\n    stamps.push(stamp);\n    // 本帧的最后一个回调：微任务仍在同一帧内，'a' 与 'b' 都已跑过，\n    // 嵌套排的那一帧还没到。\n    Promise.resolve().then(finish);\n  });\n  const id = requestAnimationFrame(() => { cancelledRan = true; });\n  cancelAnimationFrame(id);\n  // 兜底：万一 rAF 一帧都没来（隐藏页），也要在截图之前给出结论。\n  setTimeout(finish, 300);\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.1999,
+        "glyph": 0.2069,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 7,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1548,12 +2333,27 @@
         "reference": "data/block-auto-height/reference.png",
         "adapted": "data/block-auto-height/adapted.png",
         "diff": "data/block-auto-height/diff.png",
-        "diffNoText": "data/block-auto-height/diff-notext.png"
+        "diffNoText": "data/block-auto-height/diff-notext.png",
+        "typora": "data/block-auto-height/typora.png",
+        "typoraDiff": "data/block-auto-height/typora-diff.png",
+        "typoraDiffNoText": "data/block-auto-height/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · block-auto-height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"card\">\n  <div class=\"tag\">上</div>\n  <canvas id=\"cv\" width=\"200\" height=\"140\"></canvas>\n  <div id=\"wrap\">\n    <div class=\"chip\">1</div><div class=\"chip\">2</div><div class=\"chip\">3</div>\n    <div class=\"chip\">4</div><div class=\"chip\">5</div><div class=\"chip\">6</div>\n  </div>\n  <div class=\"tag\">下</div>\n</div>\n</body>\n</html>\n",
         "css": "/* 块级 auto 高度：容器高度必须等于它排好的子节点总高。\n   里层是 flex-wrap 容器（六个 100x60 的块，800 视口里一行放得下），\n   容器要是按「量出来的行数」而不是「排好的高度」算，下面的标记就会掉下去。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#card { margin: 12px; background: #16202b; }\n.tag { height: 20px; background: #2d6cdf; }\n#wrap { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; }\n.chip { width: 100px; height: 60px; display: flex; align-items: center; justify-content: center;\n  background: #2fbf71; color: #0b0f14; font: 700 18px/1 monospace; }\ncanvas { display: block; border: 1px solid #22303d; }\n",
         "js": "// conformance case: block-auto-height\n// 只为一件事故障：块级容器的 auto 高度要等于排好的内容高度。\nglobalThis.__case = 'block-auto-height';\n(function run() {\n  globalThis.__ready = true;\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.1329,
+        "glyph": 0.1387,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 11,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1577,12 +2377,27 @@
         "reference": "data/flex-in-grid/reference.png",
         "adapted": "data/flex-in-grid/adapted.png",
         "diff": "data/flex-in-grid/diff.png",
-        "diffNoText": "data/flex-in-grid/diff-notext.png"
+        "diffNoText": "data/flex-in-grid/diff-notext.png",
+        "typora": "data/flex-in-grid/typora.png",
+        "typoraDiff": "data/flex-in-grid/typora-diff.png",
+        "typoraDiffNoText": "data/flex-in-grid/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-in-grid</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">短</span></div>\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">中等长度的说明文字 占两行</span></div>\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">更长一些的说明文字 用来把这一格撑到三行以上看看</span></div>\n</div>\n</body>\n</html>\n",
         "css": "/* grid 的 1fr 轨道里放 flex 卡：轨道要按 1fr 等分，卡内文字按轨道宽度换行，\n   flex:1 + min-width:0 让文字可以真正收缩（不然 max-content 会把轨道顶开）。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px; width: 600px; }\n.card { display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding: 8px; background: #16202b; }\n.dot { flex: none; width: 10px; height: 10px; background: #ffb03a; }\n.label { flex: 1; min-width: 0; }\n",
         "js": "// conformance case: flex-in-grid\nglobalThis.__case = 'flex-in-grid';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0006,
+        "glyph": 0.0042,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 10,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -1606,12 +2421,27 @@
         "reference": "data/absolute-in-flex/reference.png",
         "adapted": "data/absolute-in-flex/adapted.png",
         "diff": "data/absolute-in-flex/diff.png",
-        "diffNoText": "data/absolute-in-flex/diff-notext.png"
+        "diffNoText": "data/absolute-in-flex/diff-notext.png",
+        "typora": "data/absolute-in-flex/typora.png",
+        "typoraDiff": "data/absolute-in-flex/typora-diff.png",
+        "typoraDiffNoText": "data/absolute-in-flex/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · absolute-in-flex</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"bar\">\n  <span class=\"title\">标题</span>\n  <span class=\"count\">3</span>\n  <i class=\"badge\">8</i>\n  <i class=\"line\"></i>\n</div>\n<div class=\"bar second\">\n  <span class=\"title\">只有左侧</span>\n  <i class=\"badge\">9</i>\n</div>\n</body>\n</html>\n",
         "css": "/* flex 容器里的绝对定位子节点：它们不参与主轴分配，也不该把 justify-content:\n   space-between 的两个子节点挤歪；定位基准是容器的 padding box（right:-6px 会溢出）。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.bar { position: relative; display: flex; align-items: center; justify-content: space-between;\n  height: 44px; padding: 0 12px; margin: 12px; background: #16202b; }\n.bar.second { justify-content: flex-start; }\n.title { color: #e8eef6; }\n.count { color: #ffb03a; }\n.badge { position: absolute; right: -6px; top: -6px; width: 18px; height: 18px;\n  display: flex; align-items: center; justify-content: center; background: #ff6b6b; color: #0b0f14; }\n.line { position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: #2d6cdf; }\n",
         "js": "// conformance case: absolute-in-flex\nglobalThis.__case = 'absolute-in-flex';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0034,
+        "glyph": 0.0051,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 8,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -1643,12 +2473,27 @@
         "reference": "data/canvas-in-frame/reference.png",
         "adapted": "data/canvas-in-frame/adapted.png",
         "diff": "data/canvas-in-frame/diff.png",
-        "diffNoText": "data/canvas-in-frame/diff-notext.png"
+        "diffNoText": "data/canvas-in-frame/diff-notext.png",
+        "typora": "data/canvas-in-frame/typora.png",
+        "typoraDiff": "data/canvas-in-frame/typora-diff.png",
+        "typoraDiffNoText": "data/canvas-in-frame/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas-in-frame</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"frame\"><canvas id=\"cv\" width=\"120\" height=\"80\"></canvas></div>\n</body>\n</html>\n",
         "css": "/* 画布被放进「带边框 + 圆角 + overflow:hidden + rotate」的框里：游戏画布按内容盒\n   合成，外层的变换/裁剪/圆角都要作用在合成结果上，错一处整块就跑位或被裁掉。 */\nbody { margin: 0; background: #0b0f14; }\n.frame { margin: 24px; width: 160px; height: 120px; padding: 8px; border: 2px solid #22303d;\n  border-radius: 10px; background: #111a24; overflow: hidden; transform: rotate(-4deg); }\ncanvas { display: block; width: 120px; height: 80px; margin: 8px auto; }\n",
         "js": "// conformance case: canvas-in-frame\n// 画布内容本身是确定性的：四色象限 + 对角条 + 中心方块，位置/缩放错了立刻可见。\nglobalThis.__case = 'canvas-in-frame';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 120, 80);\n  ctx.fillStyle = '#ff9f43';\n  ctx.fillRect(0, 0, 60, 40);\n  ctx.fillStyle = '#2d6cdf';\n  ctx.fillRect(60, 0, 60, 40);\n  ctx.fillStyle = '#2fbf71';\n  ctx.fillRect(0, 40, 60, 40);\n  ctx.fillStyle = '#b18cff';\n  ctx.fillRect(60, 40, 60, 40);\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 4;\n  ctx.beginPath();\n  ctx.moveTo(0, 80);\n  ctx.lineTo(120, 0);\n  ctx.stroke();\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(48, 32, 24, 16);\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0173,
+        "glyph": 0.0173,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 2,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -1689,12 +2534,27 @@
         "reference": "data/table-cell-flex/reference.png",
         "adapted": "data/table-cell-flex/adapted.png",
         "diff": "data/table-cell-flex/diff.png",
-        "diffNoText": "data/table-cell-flex/diff-notext.png"
+        "diffNoText": "data/table-cell-flex/diff-notext.png",
+        "typora": "data/table-cell-flex/typora.png",
+        "typoraDiff": "data/table-cell-flex/typora-diff.png",
+        "typoraDiffNoText": "data/table-cell-flex/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-cell-flex</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tbl\">\n  <div class=\"tr\">\n    <div class=\"td\">名字</div>\n    <div class=\"td wide\"><div class=\"row\"><i class=\"ico\"></i><span class=\"txt\">逐帧稳定的说明文字 会折成两行</span></div></div>\n    <div class=\"td num\">12</div>\n  </div>\n  <div class=\"tr\">\n    <div class=\"td\">短</div>\n    <div class=\"td wide\"><div class=\"row\"><i class=\"ico\"></i><span class=\"txt\">短</span></div></div>\n    <div class=\"td num\">7</div>\n  </div>\n</div>\n</body>\n</html>\n",
         "css": "/* 表格单元格里放 flex 行：列宽由单元格内容的 max-content 决定，而单元格的\n   max-content 来自 flex 行（图标 + 可换行文字），两条链路必须接上。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.tbl { display: table; width: 380px; margin: 12px; }\n.tr { display: table-row; }\n.td { display: table-cell; padding: 6px; vertical-align: top; background: #2d6cdf; }\n.td.wide { background: #2fbf71; }\n.td.num { background: #b18cff; text-align: right; }\n.row { display: flex; align-items: flex-start; gap: 6px; }\n.ico { flex: none; width: 8px; height: 8px; margin-top: 4px; background: #0b0f14; }\n.txt { flex: 1; min-width: 0; }\n",
         "js": "// conformance case: table-cell-flex\nglobalThis.__case = 'table-cell-flex';\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0324,
+        "glyph": 0.0428,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 15,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1718,12 +2578,27 @@
         "reference": "data/ui-controls/reference.png",
         "adapted": "data/ui-controls/adapted.png",
         "diff": "data/ui-controls/diff.png",
-        "diffNoText": "data/ui-controls/diff-notext.png"
+        "diffNoText": "data/ui-controls/diff-notext.png",
+        "typora": "data/ui-controls/typora.png",
+        "typoraDiff": "data/ui-controls/typora-diff.png",
+        "typoraDiffNoText": "data/ui-controls/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-controls</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"panel\">\n  <div class=\"row\"><button class=\"btn primary\">开始游戏</button><button class=\"btn ghost\">设置</button><button class=\"btn\" disabled>已禁用</button></div>\n  <div class=\"switch is-on\"><i class=\"knob\"></i></div>\n  <div class=\"tabs\"><span class=\"tab is-active\">排行</span><span class=\"tab\">成就</span></div>\n  <div class=\"bar\"><i class=\"fill\"></i></div>\n  <label class=\"check\"><input type=\"checkbox\" id=\"c1\" checked><span>音效</span></label>\n  <label class=\"check\"><input type=\"checkbox\" id=\"c2\"><span>震动</span></label>\n  <div class=\"badge\">7</div>\n</div>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
         "css": "/* 常见控件都用元素搭出来（按钮/开关/标签页/进度条/复选框/角标）。\n   面板本身用纵向 flex 排：不引入 inline 行盒与基线游戏，让这个用例只考控件本身。\n   复选框用 appearance: none 去掉系统控件，两侧才都是我们画的方块。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.panel { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 12px; width: 420px; }\n.row { display: flex; gap: 8px; }\n.btn { display: block; padding: 8px 14px; border: 0; border-radius: 8px;\n  background: #1b2632; color: #cfe3f5; font: 700 13px/16px monospace; }\n.btn.primary { background: #2d6cdf; color: #ffffff; }\n.btn.ghost { background: transparent; border: 1px solid #2d3f52; }\n.btn:disabled { background: #16202b; color: #4b5a6b; }\n.switch { position: relative; display: block; width: 44px; height: 24px; border-radius: 12px; background: #1b2632; }\n.switch.is-on { background: #2fbf71; }\n.switch .knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;\n  background: #e8eef6; }\n.switch.is-on .knob { left: 23px; }\n.tabs { display: flex; gap: 6px; }\n.tab { display: block; padding: 6px 12px; border-radius: 8px; background: #16202b; color: #8fa3b8; }\n.tab.is-active { background: #35e0ff; color: #0b0f14; }\n.bar { display: block; width: 240px; height: 10px; border-radius: 5px; background: #1b2632; }\n.bar .fill { display: block; width: 62%; height: 10px; border-radius: 5px; background: #ffb03a; }\n.check { display: flex; align-items: center; gap: 6px; }\n.check input { appearance: none; -webkit-appearance: none; width: 14px; height: 14px;\n  border: 1px solid #4b5a6b; border-radius: 4px; background: #0b0f14; }\n.check input:checked { background: #2fbf71; border-color: #2fbf71; }\n.badge { display: block; padding: 2px 8px; border-radius: 999px; background: #ff6b6b; color: #0b0f14; font-weight: 700; }\n",
         "js": "// conformance case: ui-controls\n// 控件外观靠 CSS（两侧逐像素比），状态语义靠断言画格子：:checked / :disabled 的\n// 属性反射、显式状态类、标签页的 aria 状态。\nglobalThis.__case = 'ui-controls';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n  const c1 = document.getElementById('c1');\n  const c2 = document.getElementById('c2');\n  const disabled = document.querySelector('button[disabled]');\n\n  check('1 checked-attr', c1.hasAttribute('checked') && c1.getAttribute('checked') !== null);\n  check('2 checked-prop', c1.checked === true);\n  check('3 unchecked', c2.checked === false && !c2.hasAttribute('checked'));\n  check('4 disabled', !!disabled && disabled.disabled === true && disabled.hasAttribute('disabled'));\n  check('5 switch-class', !!document.querySelector('.switch.is-on'));\n  check('6 tabs', document.querySelectorAll('.tab').length === 2\n    && document.querySelector('.tab.is-active').textContent === '排行');\n  check('7 progress', Math.round(document.querySelector('.bar .fill').getBoundingClientRect().width) === 149);\n  check('8 toggle', (function () { c2.checked = true; return c2.checked === true && c2.hasAttribute('checked'); })());\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.0104,
+        "glyph": 0.0156,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 28,
+        "onlyAdapted": 1,
+        "reason": "structure"
       }
     },
     {
@@ -1750,12 +2625,27 @@
         "reference": "data/ui-animation/reference.png",
         "adapted": "data/ui-animation/adapted.png",
         "diff": "data/ui-animation/diff.png",
-        "diffNoText": "data/ui-animation/diff-notext.png"
+        "diffNoText": "data/ui-animation/diff-notext.png",
+        "typora": "data/ui-animation/typora.png",
+        "typoraDiff": "data/ui-animation/typora-diff.png",
+        "typoraDiffNoText": "data/ui-animation/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-animation</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <i class=\"pulse\" id=\"pulse\"></i>\n  <i class=\"slide\" id=\"slide\"></i>\n</div>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
         "css": "/* UI 动画：keyframes 用 animation-play-state: paused + 负 delay 钉在固定帧，\n   两侧都该渲染 0.5s 那一帧；driven 由 rAF 用冻结的 performance.now() 算位置。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.stage { position: relative; margin: 16px; width: 420px; height: 120px; background: #111a24; }\n.pulse { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; background: #ffb03a;\n  animation: pulse 1s linear infinite; animation-play-state: paused; animation-delay: -0.5s; }\n@keyframes pulse { 0% { transform: scale(0.4); opacity: 0.2; } 100% { transform: scale(1); opacity: 1; } }\n.slide { position: absolute; left: 100px; top: 16px; width: 30px; height: 40px; background: #2d6cdf;\n  animation: slide 1s linear infinite; animation-play-state: paused; animation-delay: -0.5s; }\n@keyframes slide { from { transform: translateX(0); } to { transform: translateX(120px); } }\n.cell { display: inline-flex; align-items: center; justify-content: center; width: 100px; height: 120px;\n  color: #0b0f14; font: 700 22px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n#cells { margin: 0 16px; }\n",
         "js": "// conformance case: ui-animation\n// UI 动画的声明与帧：keyframes 用 animation-play-state: paused + 负 delay 钉在 0.5s，\n// 参考会渲染那一帧（pulse 缩到 0.7、slide 位移 60px）。断言同时看「声明」与「渲染结果」，\n// 后者是判定这个机制有没有真的跑起来的唯一办法。\nglobalThis.__case = 'ui-animation';\n(function run() {\n  const cells = document.getElementById('cells');\n  const stage = document.querySelector('.stage');\n  const pulse = document.getElementById('pulse');\n  const slide = document.getElementById('slide');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1-3：声明本身（两侧的计算样式应当一致）。\n  const pulseStyle = getComputedStyle(pulse);\n  check('1 animation-name', pulseStyle.animationName === 'pulse');\n  check('2 play-state', pulseStyle.animationPlayState === 'paused');\n  check('3 delay', pulseStyle.animationDelay === '-0.5s');\n\n  // 4-5：帧是否真的应用（这一条才是机制本身）。\n  const stageBox = stage.getBoundingClientRect();\n  const slideBox = slide.getBoundingClientRect();\n  check('4 keyframe-transform', Math.round(slideBox.left - stageBox.left) === 160);\n  check('5 keyframe-scale', Math.round(pulse.getBoundingClientRect().width) === 28);\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.1242,
+        "glyph": 0.1299,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 9,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     },
     {
@@ -1763,8 +2653,8 @@
       "id": "ui-interactive",
       "built": true,
       "pass": false,
-      "pixels": 0.0564,
-      "glyph": 0.0586,
+      "pixels": 0.0607,
+      "glyph": 0.0629,
       "rects": 0,
       "compared": 9,
       "maxDelta": 0,
@@ -1777,17 +2667,32 @@
       ],
       "reason": "pixels · 已知残差：点击没有送达：pointermove 生效（hover 变色），但 pointerdown/pointerup/click 没到节点，监听器不改状态。参考页点 b1 后变绿，适配版保持原色，5.64% 差异。",
       "known": true,
-      "paint": 0.0564,
+      "paint": 0.0607,
       "images": {
         "reference": "data/ui-interactive/reference.png",
         "adapted": "data/ui-interactive/adapted.png",
         "diff": "data/ui-interactive/diff.png",
-        "diffNoText": "data/ui-interactive/diff-notext.png"
+        "diffNoText": "data/ui-interactive/diff-notext.png",
+        "typora": "data/ui-interactive/typora.png",
+        "typoraDiff": "data/ui-interactive/typora-diff.png",
+        "typoraDiffNoText": "data/ui-interactive/typora-diff-notext.png"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-interactive</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<button class=\"b\" id=\"b1\">开关</button>\n<button class=\"b\" id=\"b2\">悬停</button>\n<button class=\"b\" id=\"b3\">聚焦</button>\n<button class=\"b\" id=\"b4\" disabled>禁用</button>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
         "css": "/* 真点击：四个按钮摆在固定坐标上，判定集按 cases.json 里的 clicks 点它们。\n   b1 点击后切 is-on（变色）；b2 点完鼠标停在上面，:hover 变色；\n   b3 点完获得焦点，:focus 出现 focus ring；b4 是 disabled，点击必须没反应。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.b { position: absolute; width: 200px; height: 140px; border: 0; padding: 0;\n  background: #1b2632; color: #cfe3f5; font: 700 16px/140px monospace; text-align: center; }\n#b1 { left: 12px; top: 12px; }\n#b2 { left: 12px; top: 164px; }\n#b3 { left: 224px; top: 12px; }\n#b4 { left: 224px; top: 164px; }\n#b1.is-on { background: #2fbf71; color: #0b0f14; }\n#b2:hover { background: #2d6cdf; color: #ffffff; }\n#b3:focus { box-shadow: 0 0 0 3px #35e0ff; }\n#b4:disabled { background: #16202b; color: #4b5a6b; }\n#cells { position: absolute; left: 12px; top: 320px; display: flex; gap: 4px; }\n.cell { width: 100px; height: 120px; display: flex; align-items: center; justify-content: center;\n  color: #0b0f14; font: 700 22px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n",
         "js": "// conformance case: ui-interactive\n// 交互链路：命中判定 → pointerdown/up → click → 监听器 → class → 样式 → 重绘。\n// 判定集点了四次（见 cases.json 的 clicks），结论画成格子，格子由点击处理函数重画。\nglobalThis.__case = 'ui-interactive';\n(function run() {\n  const cells = document.getElementById('cells');\n  const b1 = document.getElementById('b1');\n  const b2 = document.getElementById('b2');\n  const b3 = document.getElementById('b3');\n  const b4 = document.getElementById('b4');\n\n  b1.addEventListener('click', () => { b1.classList.toggle('is-on'); paint(); });\n  b4.addEventListener('click', () => { b4.classList.toggle('is-on'); paint(); });\n\n  function paint() {\n    const checks = [];\n    const check = (name, pass) => checks.push([name, !!pass]);\n    check('1 click', b1.classList.contains('is-on'));\n    check('2 hover', getComputedStyle(b2).backgroundColor === 'rgb(45, 108, 223)');\n    check('3 focus', document.activeElement === b3);\n    check('4 disabled', !b4.classList.contains('is-on'));\n    cells.innerHTML = '';\n    for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n\n  paint();\n  setTimeout(paint, 60);\n  setTimeout(paint, 200);\n})();\n"
+      },
+      "typora": {
+        "pass": false,
+        "paint": 0.151,
+        "glyph": 0.1583,
+        "rects": 0,
+        "compared": 0,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 9,
+        "onlyAdapted": 1,
+        "reason": "pixels + structure"
       }
     }
   ]

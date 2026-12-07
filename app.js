@@ -2,7 +2,7 @@
  * 机制判定实验室：把 switch 判定集的结论摆成看得懂的页面。
  *
  * 数据来自 tools/refresh.mjs 生成的 data/report.json：每个用例一条结论、
- * 四张截图（参考 / 适配 / 差异 / 差异·去文字）与用例源码。
+ * 六张截图（参考 / 适配 v1 / 适配 v2 / 两路差异 / 去文字差异）、并排三列与用例源码。
  * 页面本身不跑判定——判定要在 Node 里用 Playwright 跑，这里只负责呈现。
  */
 
@@ -15,10 +15,13 @@ const state = {
 
 const VIEWS = [
   { key: 'reference', label: '原版' },
-  { key: 'adapted', label: '适配版' },
-  { key: 'diff', label: '差异图' },
+  { key: 'adapted', label: '适配版 v1' },
+  { key: 'typora', label: '适配版 v2' },
+  { key: 'diff', label: 'v1 差异' },
+  { key: 'typoraDiff', label: 'v2 差异' },
   { key: 'diffNoText', label: '差异·去文字' }
 ];
+const COMPARE = 'compare';
 
 const el = (id) => document.getElementById(id);
 const pct = (value) => (value == null ? '—' : (value * 100).toFixed(2) + '%');
@@ -31,6 +34,10 @@ function renderMeta() {
     '<span class="chip ' + (ok ? 'ok' : data.regressions ? 'bad' : 'warn') + '">通过 ' + data.passed + '/' + data.total + '</span>',
     '<span class="chip ' + (data.regressions ? 'bad' : 'ok') + '">回归 ' + (data.regressions || 0) + '</span>',
     ...(known ? ['<span class="chip warn">已知残差 ' + known + '</span>'] : []),
+    ...(data.typora ? ['<span class="chip ' + (data.typora.passed === data.typora.total ? 'ok' : 'bad') + '">v2 ' + data.typora.passed + '/' + data.typora.total + '</span>'] : []),
+    '<span class="chip">编号 #' + (data.cases[0] && data.cases[0].number != null ? data.cases[0].number : 1)
+      + '–#' + (data.cases.length && data.cases[data.cases.length - 1].number != null
+        ? data.cases[data.cases.length - 1].number : data.cases.length) + '</span>',
     '<span class="chip">视口 ' + data.viewport.width + '×' + data.viewport.height + '</span>',
     '<span class="chip">矩形容差 ' + data.tolerance + 'px</span>',
     '<span class="chip">← → 切换用例</span>'
@@ -56,7 +63,8 @@ function renderList() {
     button.innerHTML = '<span class="mark ' + markState + '"></span>'
       + '<span class="idx">#' + (item.number == null ? '?' : item.number) + '</span>'
       + '<span class="name">' + item.id + '</span>'
-      + '<span class="num">' + paint + '</span>';
+      + '<span class="num">' + paint + '</span>'
+      + (item.typora ? '<span class="num v2" title="适配版 v2">' + pct(item.typora.paint) + '</span>' : '');
     button.addEventListener('click', () => select(item.id));
     list.appendChild(button);
   }
@@ -76,7 +84,9 @@ function renderDetail() {
   const images = item.images || {};
   const src = images[state.view];
   const tabs = VIEWS.map((view) => '<button class="tab" type="button" data-view="' + view.key + '" aria-pressed="'
-    + (view.key === state.view) + '">' + view.label + '</button>').join('');
+    + (view.key === state.view) + '">' + view.label + '</button>').join('')
+    + '<button class="tab" type="button" data-view="' + COMPARE + '" aria-pressed="'
+    + (state.view === COMPARE) + '">并排三列</button>';
   const worst = (item.worst || []).slice(0, 6);
   const worstRows = worst.length
     ? worst.map((row) => '<tr><td class="num">' + row.delta.toFixed(1) + '</td><td>' + (row.cls || row.id || '—')
@@ -89,12 +99,18 @@ function renderDetail() {
     '<div class="head">',
     '<h2>' + (item.number == null ? '' : '#' + item.number + ' ') + item.id + '</h2>',
     '<span class="verdict ' + (item.pass ? 'pass' : item.known ? 'known' : 'fail') + '">'
-      + (item.pass ? '通过' : item.known ? '已知残差' : '未通过') + '</span>',
-    '<span class="note">' + (item.reason && item.reason !== 'ok' ? item.reason : '矩形、文本与结构全部命中') + '</span>',
+      + 'v1 ' + (item.pass ? '通过' : item.known ? '已知残差' : '未通过') + '</span>',
+    item.typora ? '<span class="verdict ' + (item.typora.pass ? 'pass' : 'fail') + '">v2 '
+      + (item.typora.pass ? '通过' : '未通过') + '</span>' : '',
+    '<span class="note">' + (item.typora && !item.typora.pass
+      ? 'v2: ' + (item.typora.reason || '未通过')
+      : (item.reason && item.reason !== 'ok' ? item.reason : '矩形、文本与结构全部命中')) + '</span>',
     '</div>',
     '<div class="tabs">' + tabs + '</div>',
-    '<div class="shot ' + (state.view.startsWith('diff') ? 'diff' : '') + '">'
-      + (src ? '<img alt="' + item.id + ' ' + state.view + '" src="' + src + '">' : '') + '</div>',
+    state.view === COMPARE
+      ? renderCompare(item)
+      : '<div class="shot ' + (state.view.startsWith('diff') || state.view === 'typoraDiff' ? 'diff' : '') + '">'
+        + (src ? '<img alt="' + item.id + ' ' + state.view + '" src="' + src + '">' : '') + '</div>',
     state.view.startsWith('diff') && item.paint === 0
       ? '<p class="hint">这一例的差异图是空白的：参考版与适配版逐像素一致。</p>'
       : '',
@@ -106,6 +122,11 @@ function renderDetail() {
     metric('文本差异', String(item.text || 0), item.text ? 'warn' : 'good'),
     metric('结构差异', (item.onlyReference || 0) + '/' + (item.onlyAdapted || 0),
       (item.onlyReference || item.onlyAdapted) ? 'warn' : 'good'),
+    item.typora ? metric('v2 paint', pct(item.typora.paint), item.typora.paint > 0.02 ? 'warn' : 'good') : '',
+    item.typora ? metric('v2 矩形', (item.typora.rects || 0) + '/' + (item.typora.compared || 0),
+      item.typora.rects ? 'warn' : 'good') : '',
+    item.typora ? metric('v2 结构', (item.typora.onlyReference || 0) + '/' + (item.typora.onlyAdapted || 0),
+      (item.typora.onlyReference || item.typora.onlyAdapted) ? 'warn' : 'good') : '',
     '</div>',
     '<table class="worst"><thead><tr><th>maxΔ</th><th>class</th><th>节点路径</th></tr></thead><tbody>'
       + worstRows + '</tbody></table>',
@@ -114,6 +135,19 @@ function renderDetail() {
   for (const tab of detail.querySelectorAll('.tab')) {
     tab.addEventListener('click', () => { state.view = tab.dataset.view; renderDetail(); });
   }
+}
+
+function renderCompare(item) {
+  const columns = [
+    { key: 'reference', label: '原版' },
+    { key: 'adapted', label: '适配版 v1' },
+    { key: 'typora', label: '适配版 v2' }
+  ].filter((column) => (item.images || {})[column.key]);
+  if (!columns.length) return '<p class="hint">还没有可并排的截图。</p>';
+  return '<div class="compare">' + columns.map((column) =>
+    '<figure><figcaption>' + column.label + ' · ' + item.id + '</figcaption>'
+      + '<img alt="' + item.id + ' ' + column.label + '" src="' + item.images[column.key] + '"></figure>'
+  ).join('') + '</div>';
 }
 
 function escapeHtml(text) {
