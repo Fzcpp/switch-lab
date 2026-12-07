@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-07T14:13:04.990Z",
+  "updatedAt": "2026-12-07T14:27:03.115Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 44,
+  "passed": 46,
   "total": 46,
   "regressions": 0,
   "stale": 0,
@@ -266,9 +266,9 @@
     {
       "id": "css-vars",
       "built": true,
-      "pass": false,
-      "pixels": 0.1624,
-      "glyph": 0.1624,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
       "rects": 0,
       "compared": 4,
       "maxDelta": 0,
@@ -276,12 +276,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [
-        "pixels"
-      ],
-      "reason": "pixels · 已知残差：自定义属性在编译期按整份 CSS 全局收集，没有元素级作用域：子元素覆盖 `--accent` 之后两张卡片变成同一颜色（16.24%）。正解是把多处声明的变量留给运行时按元素解析，这一版没做完",
-      "known": true,
-      "paint": 0.1624,
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
       "images": {
         "reference": "data/css-vars/reference.png",
         "adapted": "data/css-vars/adapted.png",
@@ -717,36 +714,19 @@
     {
       "id": "margin-collapse",
       "built": true,
-      "pass": false,
-      "pixels": 0.0208,
-      "glyph": 0.0208,
-      "rects": 5,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
       "compared": 8,
-      "maxDelta": 18,
+      "maxDelta": 0,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
-      "worst": [
-        {
-          "path": "/body/div[4]",
-          "delta": 18
-        },
-        {
-          "path": "/body/div[2]/div[1]",
-          "delta": 12
-        },
-        {
-          "path": "/body/div[2]",
-          "delta": 6
-        }
-      ],
-      "reasons": [
-        "pixels",
-        "rects"
-      ],
-      "reason": "pixels + rects · 已知残差：相邻兄弟取最大值已实现，父盒的「末尾子元素下外边距不撑高」也已生效；仍缺「首个子元素上外边距穿出父盒」这一半，矩形 5/8、maxΔ 18",
-      "known": true,
-      "paint": 0.0208,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
       "images": {
         "reference": "data/margin-collapse/reference.png",
         "adapted": "data/margin-collapse/adapted.png",
