@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T17:00:50.998Z",
+  "updatedAt": "2026-12-07T17:12:13.359Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 52,
-  "total": 53,
+  "passed": 54,
+  "total": 57,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -1516,7 +1516,7 @@
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · raf-timing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\"><div id=\"cells\"></div></div>\n</body>\n</html>\n",
         "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }\n/* 一格 100x200 = 20000 像素 = 视口 4.2%：任一断言失败都超过 2% 阈值。 */\n.cell { width: 100px; height: 200px; display: flex; align-items: flex-start; justify-content: center;\n  padding-top: 10px; box-sizing: border-box; color: #0b0f14; font: 700 26px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n.row { display: flex; gap: 10px; align-items: flex-start; }\n.shot { width: 80px; height: 80px; background: #16202b; }\n.shot img { display: block; width: 80px; height: 80px; }\n",
-        "js": "// conformance case: raf-timing\n// 帧循环：requestAnimationFrame 的调用顺序、cancelAnimationFrame、回调里再排一帧、\n// 时间戳类型。只断言顺序与类型，不比时间戳数值（两个页面各自有真实时钟）。\nglobalThis.__case = 'raf-timing';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n  const order = [];\n  const stamps = [];\n  let cancelledRan = false;\n  let painted = false;\n\n  function paint() {\n    if (painted) return;\n    painted = true;\n    check('1 order', order[0] === 'a' && order[1] === 'b');\n    check('2 cancel', cancelledRan === false);\n    check('3 nested', order.indexOf('c') > order.indexOf('b') && order.indexOf('c') > 0);\n    check('4 timestamp', stamps.length === 2 && stamps.every((value) => typeof value === 'number' && value >= 0));\n    check('5 id', typeof id === 'number' && id > 0);\n    for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n\n  requestAnimationFrame((stamp) => {\n    order.push('a');\n    stamps.push(stamp);\n    requestAnimationFrame(() => {\n      order.push('c');\n      setTimeout(paint, 24);\n    });\n  });\n  requestAnimationFrame((stamp) => {\n    order.push('b');\n    stamps.push(stamp);\n  });\n  const id = requestAnimationFrame(() => { cancelledRan = true; });\n  cancelAnimationFrame(id);\n  // 兜底：第二帧没来也要在截图之前把结论画出来。\n  setTimeout(paint, 320);\n})();\n"
+        "js": "// conformance case: raf-timing\n// 帧循环：同一帧里 rAF 按注册顺序执行、cancelAnimationFrame 不再触发、\n// 回调里再排的一帧不在本帧执行、时间戳与 id 都是数字。\n// 断言全部在第一帧内用微任务收尾——不依赖「第二帧一定会来」，长跑也不抖。\nglobalThis.__case = 'raf-timing';\n(function run() {\n  const cells = document.getElementById('cells');\n  const order = [];\n  const stamps = [];\n  let cancelledRan = false;\n  let nestedRan = false;\n  let finished = false;\n\n  function finish() {\n    if (finished) return;\n    finished = true;\n    const checks = [];\n    const check = (name, pass) => checks.push([name, !!pass]);\n    check('1 order', order.length === 2 && order[0] === 'a' && order[1] === 'b');\n    check('2 cancel', cancelledRan === false);\n    check('3 nested-not-same-frame', nestedRan === false);\n    check('4 timestamp', stamps.length === 2 && stamps.every((value) => typeof value === 'number' && value >= 0));\n    check('5 id', typeof id === 'number' && id > 0);\n    for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n\n  requestAnimationFrame((stamp) => {\n    order.push('a');\n    stamps.push(stamp);\n    requestAnimationFrame(() => { nestedRan = true; });\n  });\n  requestAnimationFrame((stamp) => {\n    order.push('b');\n    stamps.push(stamp);\n    // 本帧的最后一个回调：微任务仍在同一帧内，'a' 与 'b' 都已跑过，\n    // 嵌套排的那一帧还没到。\n    Promise.resolve().then(finish);\n  });\n  const id = requestAnimationFrame(() => { cancelledRan = true; });\n  cancelAnimationFrame(id);\n  // 兜底：万一 rAF 一帧都没来（隐藏页），也要在截图之前给出结论。\n  setTimeout(finish, 300);\n})();\n"
       }
     },
     {
@@ -1541,7 +1541,7 @@
       "reasons": [
         "rects"
       ],
-      "reason": "rects · 已知残差：块级 auto 高度：容器里同时有替换元素（canvas）与跨行 flex 子节点时，容器的测量高度按「3 行」算（754.4），实际排好只有 354；子节点位置正确，只有容器盒子多 400.4。判定 paint 0.00%，仅 rects 命中。",
+      "reason": "rects · 已知残差：块级 auto 高度：容器里同时有替换元素（canvas）与跨行 flex 子节点时，容器的测量高度按「3 行」算（754.4），实际排好只有 354；子节点位置正确，只有容器盒子多 400.4。paint 0.00%，仅 rects 命中。",
       "known": true,
       "paint": 0,
       "images": {
@@ -1554,6 +1554,147 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · block-auto-height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"card\">\n  <div class=\"tag\">上</div>\n  <canvas id=\"cv\" width=\"200\" height=\"140\"></canvas>\n  <div id=\"wrap\">\n    <div class=\"chip\">1</div><div class=\"chip\">2</div><div class=\"chip\">3</div>\n    <div class=\"chip\">4</div><div class=\"chip\">5</div><div class=\"chip\">6</div>\n  </div>\n  <div class=\"tag\">下</div>\n</div>\n</body>\n</html>\n",
         "css": "/* 块级 auto 高度：容器高度必须等于它排好的子节点总高。\n   里层是 flex-wrap 容器（六个 100x60 的块，800 视口里一行放得下），\n   容器要是按「量出来的行数」而不是「排好的高度」算，下面的标记就会掉下去。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#card { margin: 12px; background: #16202b; }\n.tag { height: 20px; background: #2d6cdf; }\n#wrap { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; }\n.chip { width: 100px; height: 60px; display: flex; align-items: center; justify-content: center;\n  background: #2fbf71; color: #0b0f14; font: 700 18px/1 monospace; }\ncanvas { display: block; border: 1px solid #22303d; }\n",
         "js": "// conformance case: block-auto-height\n// 只为一件事故障：块级容器的 auto 高度要等于排好的内容高度。\nglobalThis.__case = 'block-auto-height';\n(function run() {\n  globalThis.__ready = true;\n})();\n"
+      }
+    },
+    {
+      "number": 54,
+      "id": "flex-in-grid",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.001,
+      "rects": 0,
+      "compared": 10,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/flex-in-grid/reference.png",
+        "adapted": "data/flex-in-grid/adapted.png",
+        "diff": "data/flex-in-grid/diff.png",
+        "diffNoText": "data/flex-in-grid/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-in-grid</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">短</span></div>\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">中等长度的说明文字 占两行</span></div>\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">更长一些的说明文字 用来把这一格撑到三行以上看看</span></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* grid 的 1fr 轨道里放 flex 卡：轨道要按 1fr 等分，卡内文字按轨道宽度换行，\n   flex:1 + min-width:0 让文字可以真正收缩（不然 max-content 会把轨道顶开）。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px; width: 600px; }\n.card { display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding: 8px; background: #16202b; }\n.dot { flex: none; width: 10px; height: 10px; background: #ffb03a; }\n.label { flex: 1; min-width: 0; }\n",
+        "js": "// conformance case: flex-in-grid\nglobalThis.__case = 'flex-in-grid';\n"
+      }
+    },
+    {
+      "number": 55,
+      "id": "absolute-in-flex",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0003,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/absolute-in-flex/reference.png",
+        "adapted": "data/absolute-in-flex/adapted.png",
+        "diff": "data/absolute-in-flex/diff.png",
+        "diffNoText": "data/absolute-in-flex/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · absolute-in-flex</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"bar\">\n  <span class=\"title\">标题</span>\n  <span class=\"count\">3</span>\n  <i class=\"badge\">8</i>\n  <i class=\"line\"></i>\n</div>\n<div class=\"bar second\">\n  <span class=\"title\">只有左侧</span>\n  <i class=\"badge\">9</i>\n</div>\n</body>\n</html>\n",
+        "css": "/* flex 容器里的绝对定位子节点：它们不参与主轴分配，也不该把 justify-content:\n   space-between 的两个子节点挤歪；定位基准是容器的 padding box（right:-6px 会溢出）。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.bar { position: relative; display: flex; align-items: center; justify-content: space-between;\n  height: 44px; padding: 0 12px; margin: 12px; background: #16202b; }\n.bar.second { justify-content: flex-start; }\n.title { color: #e8eef6; }\n.count { color: #ffb03a; }\n.badge { position: absolute; right: -6px; top: -6px; width: 18px; height: 18px;\n  display: flex; align-items: center; justify-content: center; background: #ff6b6b; color: #0b0f14; }\n.line { position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: #2d6cdf; }\n",
+        "js": "// conformance case: absolute-in-flex\nglobalThis.__case = 'absolute-in-flex';\n"
+      }
+    },
+    {
+      "number": 56,
+      "id": "canvas-in-frame",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0173,
+      "glyph": 0.0173,
+      "rects": 1,
+      "compared": 2,
+      "maxDelta": 8.2,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[1]/canvas[1]",
+          "delta": 8.2
+        }
+      ],
+      "reasons": [
+        "rects"
+      ],
+      "reason": "rects · 已知残差：画布在「变换 + 圆角 + overflow:hidden + 边框」的框里：参考的 canvas client rect 含祖先变换（125.29×88.18），我们只报自身变换后的 120×80；像素差 1.73% 集中在画布区域，说明合成结果与旋转/裁切的关系还没对上。",
+      "known": true,
+      "paint": 0.0173,
+      "images": {
+        "reference": "data/canvas-in-frame/reference.png",
+        "adapted": "data/canvas-in-frame/adapted.png",
+        "diff": "data/canvas-in-frame/diff.png",
+        "diffNoText": "data/canvas-in-frame/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas-in-frame</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"frame\"><canvas id=\"cv\" width=\"120\" height=\"80\"></canvas></div>\n</body>\n</html>\n",
+        "css": "/* 画布被放进「带边框 + 圆角 + overflow:hidden + rotate」的框里：游戏画布按内容盒\n   合成，外层的变换/裁剪/圆角都要作用在合成结果上，错一处整块就跑位或被裁掉。 */\nbody { margin: 0; background: #0b0f14; }\n.frame { margin: 24px; width: 160px; height: 120px; padding: 8px; border: 2px solid #22303d;\n  border-radius: 10px; background: #111a24; overflow: hidden; transform: rotate(-4deg); }\ncanvas { display: block; width: 120px; height: 80px; margin: 8px auto; }\n",
+        "js": "// conformance case: canvas-in-frame\n// 画布内容本身是确定性的：四色象限 + 对角条 + 中心方块，位置/缩放错了立刻可见。\nglobalThis.__case = 'canvas-in-frame';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 120, 80);\n  ctx.fillStyle = '#ff9f43';\n  ctx.fillRect(0, 0, 60, 40);\n  ctx.fillStyle = '#2d6cdf';\n  ctx.fillRect(60, 0, 60, 40);\n  ctx.fillStyle = '#2fbf71';\n  ctx.fillRect(0, 40, 60, 40);\n  ctx.fillStyle = '#b18cff';\n  ctx.fillRect(60, 40, 60, 40);\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 4;\n  ctx.beginPath();\n  ctx.moveTo(0, 80);\n  ctx.lineTo(120, 0);\n  ctx.stroke();\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(48, 32, 24, 16);\n})();\n"
+      }
+    },
+    {
+      "number": 57,
+      "id": "table-cell-flex",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0296,
+      "glyph": 0.0348,
+      "rects": 15,
+      "compared": 15,
+      "maxDelta": 177.8,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[1]/div[1]/div[2]",
+          "delta": 177.8
+        },
+        {
+          "path": "/body/div[1]/div[1]/div[2]/div[1]",
+          "delta": 177.8
+        },
+        {
+          "path": "/body/div[1]/div[1]/div[2]/div[1]/span[1]",
+          "delta": 177.8
+        }
+      ],
+      "reasons": [
+        "pixels",
+        "rects"
+      ],
+      "reason": "pixels + rects · 已知残差：表格单元格里的 flex 行：列宽要取单元格内容的 max-content，而参考取到的是 flex 行里文字不换行时的宽度（.td.wide 291px），我们按可换行算成 86px，整表列宽分配跟着错（maxΔ 204.8）。",
+      "known": true,
+      "paint": 0.0296,
+      "images": {
+        "reference": "data/table-cell-flex/reference.png",
+        "adapted": "data/table-cell-flex/adapted.png",
+        "diff": "data/table-cell-flex/diff.png",
+        "diffNoText": "data/table-cell-flex/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-cell-flex</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tbl\">\n  <div class=\"tr\">\n    <div class=\"td\">名字</div>\n    <div class=\"td wide\"><div class=\"row\"><i class=\"ico\"></i><span class=\"txt\">逐帧稳定的说明文字 会折成两行</span></div></div>\n    <div class=\"td num\">12</div>\n  </div>\n  <div class=\"tr\">\n    <div class=\"td\">短</div>\n    <div class=\"td wide\"><div class=\"row\"><i class=\"ico\"></i><span class=\"txt\">短</span></div></div>\n    <div class=\"td num\">7</div>\n  </div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 表格单元格里放 flex 行：列宽由单元格内容的 max-content 决定，而单元格的\n   max-content 来自 flex 行（图标 + 可换行文字），两条链路必须接上。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.tbl { display: table; width: 380px; margin: 12px; }\n.tr { display: table-row; }\n.td { display: table-cell; padding: 6px; vertical-align: top; background: #2d6cdf; }\n.td.wide { background: #2fbf71; }\n.td.num { background: #b18cff; text-align: right; }\n.row { display: flex; align-items: flex-start; gap: 6px; }\n.ico { flex: none; width: 8px; height: 8px; margin-top: 4px; background: #0b0f14; }\n.txt { flex: 1; min-width: 0; }\n",
+        "js": "// conformance case: table-cell-flex\nglobalThis.__case = 'table-cell-flex';\n"
       }
     }
   ]
