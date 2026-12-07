@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-07T12:23:22.905Z",
+  "updatedAt": "2026-12-07T12:37:51.728Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 35,
+  "passed": 36,
   "total": 45,
   "regressions": 0,
   "stale": 0,
@@ -921,9 +921,9 @@
     {
       "id": "pseudo-content",
       "built": true,
-      "pass": false,
-      "pixels": 0.0781,
-      "glyph": 0.0785,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0.0004,
       "rects": 0,
       "compared": 2,
       "maxDelta": 0,
@@ -931,12 +931,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [
-        "pixels"
-      ],
-      "reason": "pixels · 已知残差：`::before` / `::after` 生成盒完全没画：装饰条、圆点、标签方块都缺（7.81%）",
-      "known": true,
-      "paint": 0.0781,
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
       "images": {
         "reference": "data/pseudo-content/reference.png",
         "adapted": "data/pseudo-content/adapted.png",

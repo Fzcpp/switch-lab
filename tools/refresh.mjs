@@ -7,7 +7,7 @@
  * 浏览器优先用 CHROME 环境变量指定的 Chrome，否则用 Playwright 自带的 chromium。
  */
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -40,6 +40,21 @@ if (!existsSync(summaryPath)) {
   process.exit(1);
 }
 const summary = JSON.parse(readFileSync(summaryPath, 'utf8'));
+
+// 判定集可能只跑了一部分（--only=xxx）：把半份结论收进 data/ 会把看板清空。
+// 这里拦住，真要收半份得显式加 --partial。
+const caseDir = path.join(switchDir, 'conformance', 'cases');
+const caseCount = existsSync(caseDir)
+  ? readdirSync(caseDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('_') && !entry.name.startsWith('.')).length
+  : 0;
+const collected = (summary.cases || []).length;
+if (caseCount && collected < caseCount && !passthrough.includes('--partial')) {
+  console.error('[switch-lab] 判定集只有 ' + collected + '/' + caseCount + ' 例的结论；'
+    + '先在 switch 里跑完整判定集（node tools/conformance.mjs --tolerance 3），'
+    + '或者用 --partial 明确只收这一部分。');
+  process.exit(1);
+}
 
 const IMAGES = {
   reference: 'reference.png',
