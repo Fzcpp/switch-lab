@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-07T13:30:24.296Z",
+  "updatedAt": "2026-12-07T13:53:06.233Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 37,
+  "passed": 42,
   "total": 46,
   "regressions": 0,
   "stale": 0,
@@ -70,9 +70,9 @@
     {
       "id": "background-clip",
       "built": true,
-      "pass": false,
-      "pixels": 0.0437,
-      "glyph": 0.0437,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
       "rects": 0,
       "compared": 3,
       "maxDelta": 0,
@@ -80,12 +80,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [
-        "pixels"
-      ],
-      "reason": "pixels · 已知残差：`background-clip: padding-box/content-box` 没按裁切区域画：三块都按 padding box 铺满，`.content` 那块 30px 内边距圈没有露出来（4.37%）",
-      "known": true,
-      "paint": 0.0437,
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
       "images": {
         "reference": "data/background-clip/reference.png",
         "adapted": "data/background-clip/adapted.png",
@@ -185,9 +182,9 @@
     {
       "id": "box-shadow-inset",
       "built": true,
-      "pass": false,
-      "pixels": 0.0689,
-      "glyph": 0.0689,
+      "pass": true,
+      "pixels": 0.0047,
+      "glyph": 0.0047,
       "rects": 0,
       "compared": 2,
       "maxDelta": 0,
@@ -195,12 +192,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [
-        "pixels"
-      ],
-      "reason": "pixels · 已知残差：只画外阴影，`inset` 层被忽略：40px 实心内框在参考里存在，我们这版是纯色（6.89%）",
-      "known": true,
-      "paint": 0.0689,
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0047,
       "images": {
         "reference": "data/box-shadow-inset/reference.png",
         "adapted": "data/box-shadow-inset/adapted.png",
@@ -355,7 +349,7 @@
         "rects",
         "structure"
       ],
-      "reason": "pixels + rects + structure · 已知残差：`children` 返回了全部子节点（含文本与伪元素盒），规范只返回元素：首格缺失、后续整体上移。根因是内部遍历数组兼作 DOM 列表，要拆成 `_children` 才能同时修好这一条与伪元素在 `children`/`childNodes`/`querySelectorAll` 里的暴露",
+      "reason": "pixels + rects + structure · 已知残差：`children` 返回了全部子节点（含文本与伪元素盒），规范只返回元素：首格缺失、后续整体上移。根因是内部遍历数组兼作 DOM 列表",
       "known": true,
       "paint": 0.0587,
       "images": {
@@ -498,9 +492,9 @@
     {
       "id": "gradient-kinds",
       "built": true,
-      "pass": false,
-      "pixels": 0.0213,
-      "glyph": 0.0213,
+      "pass": true,
+      "pixels": 0.0141,
+      "glyph": 0.0141,
       "rects": 0,
       "compared": 3,
       "maxDelta": 0,
@@ -508,12 +502,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [
-        "pixels"
-      ],
-      "reason": "pixels · 已知残差：`repeating-linear-gradient` 未实现：条纹层退化成单色",
-      "known": true,
-      "paint": 0.0213,
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0141,
       "images": {
         "reference": "data/gradient-kinds/reference.png",
         "adapted": "data/gradient-kinds/adapted.png",
@@ -669,26 +660,18 @@
     {
       "id": "line-clamp",
       "built": true,
-      "pass": false,
+      "pass": true,
       "pixels": 0,
-      "glyph": 0.0021,
-      "rects": 1,
+      "glyph": 0.0008,
+      "rects": 0,
       "compared": 1,
-      "maxDelta": 20,
+      "maxDelta": 0,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
-      "worst": [
-        {
-          "path": "/body/div[1]",
-          "delta": 20
-        }
-      ],
-      "reasons": [
-        "rects"
-      ],
-      "reason": "rects · 已知残差：`-webkit-line-clamp` 在 properties.js 里就是 DEFERRED：三段文字没有截成两行",
-      "known": true,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
       "paint": 0,
       "images": {
         "reference": "data/line-clamp/reference.png",
@@ -733,9 +716,9 @@
     {
       "id": "list-markers",
       "built": true,
-      "pass": false,
-      "pixels": 0.0265,
-      "glyph": 0.0265,
+      "pass": true,
+      "pixels": 0.0001,
+      "glyph": 0.0001,
       "rects": 0,
       "compared": 7,
       "maxDelta": 0,
@@ -743,12 +726,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [
-        "pixels"
-      ],
-      "reason": "pixels · 已知残差：列表标记完全没画（`listStyleType` 在 DEFERRED）：reference 有圆点，我们这版直接是内容（2.65%）",
-      "known": true,
-      "paint": 0.0265,
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0001,
       "images": {
         "reference": "data/list-markers/reference.png",
         "adapted": "data/list-markers/adapted.png",
