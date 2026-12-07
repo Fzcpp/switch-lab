@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T11:13:43.426Z",
+  "updatedAt": "2026-12-07T11:43:00.899Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 25,
-  "total": 25,
+  "passed": 37,
+  "total": 43,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -37,6 +37,62 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · absolute inset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\" id=\"stage\">\n  <div class=\"pin tl\" id=\"tl\"></div><div class=\"pin br\" id=\"br\"></div>\n  <div class=\"pin stretch\" id=\"stretch\"></div><div class=\"pin centered\" id=\"centered\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.stage{position:relative;width:300px;height:180px;margin:16px;background:#111a24}\n.pin{position:absolute;width:40px;height:40px;background:#2d6cdf}\n.tl{left:10px;top:10px}\n.br{right:10px;bottom:10px;background:#ff9f43}\n.stretch{left:60px;right:60px;top:60px;bottom:60px;width:auto;height:auto;background:#2fbf71}\n.centered{left:50%;top:50%;margin:-20px 0 0 -20px;background:#c94f4f}\n",
         "js": "// conformance case: absolute inset\nglobalThis.__case = 'absolute-inset';\n"
+      }
+    },
+    {
+      "id": "aspect-ratio",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/aspect-ratio/reference.png",
+        "adapted": "data/aspect-ratio/adapted.png",
+        "diff": "data/aspect-ratio/diff.png",
+        "diffNoText": "data/aspect-ratio/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · aspect-ratio</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wide\"></div>\n<div class=\"tall\"></div>\n<div class=\"framed\"></div>\n</body>\n</html>\n",
+        "css": "/* 只给一侧尺寸时按比例推另一侧；content-box 与 border-box 下比例的基准\n   不同；带边框时边框不参与比例。 */\nbody { margin: 0; background: #0b0f14; }\n.wide { width: 160px; aspect-ratio: 16 / 9; margin: 12px; background: #2d6cdf; }\n.tall { height: 72px; aspect-ratio: 1; margin: 12px; background: #2fbf71; }\n.framed { width: 120px; aspect-ratio: 1; margin: 12px; box-sizing: border-box;\n  border: 6px solid #ff9f43; background: #b18cff; }\n",
+        "js": "// conformance case: aspect-ratio\nglobalThis.__case = \"aspect-ratio\";\n"
+      }
+    },
+    {
+      "id": "background-clip",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0112,
+      "glyph": 0.0112,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0112,
+      "images": {
+        "reference": "data/background-clip/reference.png",
+        "adapted": "data/background-clip/adapted.png",
+        "diff": "data/background-clip/diff.png",
+        "diffNoText": "data/background-clip/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"pad\"></div>\n<div class=\"content\"></div>\n<div class=\"normal\"></div>\n</body>\n</html>\n",
+        "css": "/* background-clip 的三种取值：背景色与背景图都受它裁切，border-box 会画到\n   边框下面，padding-box 停在边框内侧，content-box 只留内容区。 */\nbody { margin: 0; background: #0b0f14; }\n.pad, .content, .normal { width: 140px; height: 60px; margin: 14px; padding: 12px;\n  border: 8px solid #e6edf3; background-color: #ff9f43;\n  background-image: linear-gradient(#2d6cdf, #2d6cdf); }\n.pad { background-clip: padding-box; }\n.content { background-clip: content-box; }\n.normal { background-clip: border-box; }\n",
+        "js": "// conformance case: background-clip\nglobalThis.__case = \"background-clip\";\n"
       }
     },
     {
@@ -124,6 +180,34 @@
       }
     },
     {
+      "id": "box-shadow-inset",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0024,
+      "glyph": 0.0024,
+      "rects": 0,
+      "compared": 2,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0024,
+      "images": {
+        "reference": "data/box-shadow-inset/reference.png",
+        "adapted": "data/box-shadow-inset/adapted.png",
+        "diff": "data/box-shadow-inset/diff.png",
+        "diffNoText": "data/box-shadow-inset/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · box-shadow-inset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"></div>\n<div class=\"ring\"></div>\n</body>\n</html>\n",
+        "css": "/* 外阴影带扩散与偏移、内阴影贴着内边框画、多层阴影按声明顺序叠加。 */\nbody { margin: 0; background: #0b0f14; }\n.card { width: 140px; height: 70px; margin: 20px; background: #121a2a; border-radius: 8px;\n  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.7), 0 8px 14px rgba(45, 108, 223, 0.55); }\n.ring { width: 80px; height: 80px; margin: 20px; border-radius: 50%; background: #2fbf71;\n  box-shadow: 0 0 0 8px rgba(255, 159, 67, 0.65), inset 0 0 0 6px #0b0f14; }\n",
+        "js": "// conformance case: box-shadow-inset\nglobalThis.__case = \"box-shadow-inset\";\n"
+      }
+    },
+    {
       "id": "box-sizing",
       "built": true,
       "pass": true,
@@ -152,6 +236,62 @@
       }
     },
     {
+      "id": "canvas2d-draw",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0005,
+      "glyph": 0.0005,
+      "rects": 0,
+      "compared": 1,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0005,
+      "images": {
+        "reference": "data/canvas2d-draw/reference.png",
+        "adapted": "data/canvas2d-draw/adapted.png",
+        "diff": "data/canvas2d-draw/diff.png",
+        "diffNoText": "data/canvas2d-draw/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas2d-draw</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"cv\" width=\"320\" height=\"220\"></canvas>\n</body>\n</html>\n",
+        "css": "/* 一块 320x220 的 2D 画布，铺在页面左上角：像素按绘制缓冲原样合成，\n   不做缩放，避免采样方式差异。 */\nbody { margin: 0; background: #0b0f14; }\ncanvas { display: block; margin: 12px; border: 1px solid #22303d; }\n",
+        "js": "// conformance case: canvas2d-draw\n// 2D 画布的常用绘制面：纯色矩形、线性/径向渐变、状态栈与变换、圆与圆弧、\n// globalAlpha 与遮罩式合成。判定只比像素，没有文字。\nglobalThis.__case = 'canvas2d-draw';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 320, 220);\n  ctx.fillStyle = '#2d6cdf';\n  ctx.fillRect(10, 10, 80, 50);\n  const linear = ctx.createLinearGradient(100, 10, 180, 10);\n  linear.addColorStop(0, '#ff9f43');\n  linear.addColorStop(1, '#2fbf71');\n  ctx.fillStyle = linear;\n  ctx.fillRect(100, 10, 80, 50);\n  const radial = ctx.createRadialGradient(240, 35, 4, 240, 35, 34);\n  radial.addColorStop(0, '#e8eef6');\n  radial.addColorStop(1, '#0f1520');\n  ctx.fillStyle = radial;\n  ctx.fillRect(200, 10, 80, 50);\n  ctx.save();\n  ctx.translate(60, 110);\n  ctx.rotate(Math.PI / 6);\n  ctx.fillStyle = '#b18cff';\n  ctx.fillRect(-34, -12, 68, 24);\n  ctx.restore();\n  ctx.beginPath();\n  ctx.arc(170, 110, 30, 0, Math.PI * 2);\n  ctx.fillStyle = '#ffb03a';\n  ctx.fill();\n  ctx.beginPath();\n  ctx.moveTo(230, 140);\n  ctx.lineTo(280, 80);\n  ctx.lineTo(300, 140);\n  ctx.closePath();\n  ctx.fillStyle = '#7ee081';\n  ctx.fill();\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 3;\n  ctx.beginPath();\n  ctx.moveTo(20, 180);\n  ctx.bezierCurveTo(80, 150, 160, 210, 300, 170);\n  ctx.stroke();\n  ctx.globalAlpha = 0.45;\n  ctx.fillStyle = '#ff6b6b';\n  ctx.fillRect(20, 150, 120, 40);\n  ctx.globalAlpha = 1;\n  ctx.globalCompositeOperation = 'multiply';\n  ctx.fillStyle = '#4f8cff';\n  ctx.fillRect(90, 160, 120, 40);\n  ctx.globalCompositeOperation = 'source-over';\n})();\n"
+      }
+    },
+    {
+      "id": "css-vars",
+      "built": true,
+      "pass": true,
+      "pixels": 0.009,
+      "glyph": 0.009,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.009,
+      "images": {
+        "reference": "data/css-vars/reference.png",
+        "adapted": "data/css-vars/adapted.png",
+        "diff": "data/css-vars/diff.png",
+        "diffNoText": "data/css-vars/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · css-vars</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"></div>\n<div class=\"card override\"></div>\n<div class=\"chain\"></div>\n<div class=\"shift\"></div>\n</body>\n</html>\n",
+        "css": "/* var() 的四种情形：带兜底、变量引用变量、子元素覆盖同名变量、\n   var 出现在 transform 里。 */\n:root { --pad: 12px; --accent: #2d6cdf; --chain: var(--accent); --dx: 24px; }\nbody { margin: 0; background: #0b0f14; }\n.card { width: 160px; margin: 12px; padding: var(--pad); background: var(--accent);\n  border-radius: var(--radius, 8px); }\n.override { --accent: #2fbf71; }\n.chain { width: 60px; height: 20px; margin: 12px; background: var(--chain); }\n.shift { width: 40px; height: 20px; margin: 12px; background: #ff9f43; transform: translateX(var(--dx)); }\n",
+        "js": "// conformance case: css-vars\nglobalThis.__case = \"css-vars\";\n"
+      }
+    },
+    {
       "id": "dom-runtime",
       "built": true,
       "pass": true,
@@ -177,6 +317,76 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-runtime</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
         "css": "/* Everything below is built by the script, so every style it needs has to come\n   from the cascade rather than from the flat bag the build wrote. This is the\n   shape of a Vite/Lit page: an empty shell plus a runtime DOM. */\n/* 行高必须显式：`line-height: normal` 随字体的 hhea/OS2 度量变化 —— 14px 下\n   Segoe UI / Noto Sans 是 19px，DejaVu Sans / Arial 是 16px，Linux CI 与 Windows\n   会差 3px，而这一例要判的是「运行时节点走级联」，不是字体度量。\n   表单控件的 UA `line-height: normal` 由语料里的真实按钮覆盖（容差内）。 */\nbody { margin: 0; padding: 20px; background: #0b0f14; color: #e8eef6;\n  font-family: \"Microsoft YaHei\", \"PingFang SC\", sans-serif; font-size: 14px; line-height: 20px; }\n.card {\n  width: 240px;\n  padding: 12px 16px;\n  border: 1px solid #35407a;\n  border-radius: 10px;\n  background: rgba(14, 19, 48, 0.86);\n}\n.card .icon {\n  display: inline-block;\n  width: 18px; height: 18px;\n  margin-right: 8px;\n  border-radius: 50%;\n  background: #35e0ff;\n  text-align: center;\n  font-style: normal;\n  color: #0b0f14;\n}\n.card .label { font-size: 13px; letter-spacing: .1em; }\n.title {\n  margin: 16px 0 0;\n  font-size: 30px;\n  font-weight: 700;\n  background-image: linear-gradient(90deg, #35e0ff, #b18cff);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}\n.btn {\n  display: block;\n  margin-top: 12px;\n  padding: 8px 14px;\n  border: 0;\n  border-radius: 8px;\n  background: color-mix(in srgb, #35e0ff 18%, #0e1330);\n  color: #e8eef6;\n  font-size: 14px;\n  line-height: 20px;\n}\n",
         "js": "// conformance case: dom-runtime\nglobalThis.__case = 'dom-runtime';\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  // innerHTML on a runtime node\n  const card = document.createElement('div');\n  card.className = 'card';\n  card.innerHTML = '<i class=\"icon\">a</i><span class=\"label\">运行时构建</span>';\n  host.appendChild(card);\n  // insertAdjacentElement after it\n  const title = document.createElement('div');\n  title.className = 'title';\n  title.textContent = '渐变标题';\n  card.insertAdjacentElement('afterend', title);\n  // insertAdjacentHTML before the card\n  const badge = document.createElement('div');\n  badge.className = 'card';\n  badge.textContent = '前一张卡';\n  title.insertAdjacentElement('afterend', badge);\n  // a color-mix background on a button, then a replaceWith swap\n  const button = document.createElement('button');\n  button.className = 'btn';\n  button.textContent = '开始';\n  badge.after(button);\n  const swap = document.createElement('span');\n  swap.className = 'label';\n  swap.textContent = '换掉';\n  button.replaceWith(Object.assign(document.createElement('button'), { className: 'btn', textContent: '开始' }));\n  host.appendChild(swap);\n})();\n"
+      }
+    },
+    {
+      "id": "dom-semantics",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0587,
+      "glyph": 0.0587,
+      "rects": 2,
+      "compared": 9,
+      "maxDelta": 22,
+      "text": 0,
+      "onlyReference": 1,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[1]",
+          "delta": 22
+        },
+        {
+          "path": "/body/div[1]/div[1]",
+          "delta": 22
+        }
+      ],
+      "reasons": [
+        "pixels",
+        "rects",
+        "structure"
+      ],
+      "reason": "pixels + rects + structure · 已知残差：children 返回了全部子节点（含文本），DOM 规范只返回元素：首格因此缺失，后续格子整体上移，结构差 1 个节点",
+      "known": true,
+      "paint": 0.0587,
+      "images": {
+        "reference": "data/dom-semantics/reference.png",
+        "adapted": "data/dom-semantics/adapted.png",
+        "diff": "data/dom-semantics/diff.png",
+        "diffNoText": "data/dom-semantics/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-semantics</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
+        "css": "/* 每一格对应 case.js 里的一条 DOM 语义断言：语义对才画一格，\n   少一格、错一格都会在几何上体现出来。 */\nbody { margin: 0; background: #0b0f14; }\n/* 两个盒都自成 BFC：这一例只考 DOM 语义，不把外边距合并混进来。 */\n#host { overflow: hidden; }\n.col { width: 220px; margin: 12px; overflow: hidden; }\n.cell { height: 16px; margin-bottom: 6px; background: #2d6cdf; }\n.c1 { background: #2fbf71; }\n.c2 { background: #ff9f43; }\n.c3 { background: #b18cff; }\n.c4 { background: #ffb03a; }\n.c5 { background: #e6edf3; }\n.c6 { background: #7ee081; }\n.c7 { background: #ff6b6b; }\n",
+        "js": "// conformance case: dom-semantics\n// 每条断言画一格：语义与 DOM 规范一致才出格，缺格或错位都算差异。\nglobalThis.__case = 'dom-semantics';\nglobalThis.__checks = [\n  'children 只数元素',\n  'childNodes 连文本节点',\n  'querySelectorAll 只收元素且按文档顺序',\n  'classList add/toggle/contains',\n  'dataset 与 data-* 属性同一份存储',\n  'closest 与 matches 走祖先链',\n  'insertBefore 移动已存在的节点',\n  'textContent 赋值清掉子元素'\n];\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  const col = document.createElement('div');\n  col.className = 'col';\n  host.appendChild(col);\n  const cell = (index) => {\n    const box = document.createElement('div');\n    box.className = 'cell c' + index;\n    col.appendChild(box);\n  };\n  // 断言抛错或缺席都只表现为少一格，不会把整页打断。\n  const test = (index, fn) => {\n    try { if (fn()) cell(index); } catch (error) { return; }\n  };\n  const parsed = (html) => { const node = document.createElement('div'); node.innerHTML = html; return node; };\n  test(0, () => parsed('<i></i>文本<b></b>').children.length === 2);\n  test(1, () => parsed('<i></i>文本<b></b>').childNodes.length === 3);\n  test(2, () => {\n    const found = parsed('<i></i>文本<b></b>').querySelectorAll('*');\n    return found.length === 2 && found[0].tagName === 'I' && found[1].tagName === 'B';\n  });\n  test(3, () => {\n    const node = document.createElement('div');\n    node.className = 'on';\n    node.classList.add('extra');\n    node.classList.toggle('on');\n    return node.classList.contains('extra') && !node.classList.contains('on');\n  });\n  test(4, () => {\n    const node = document.createElement('div');\n    node.dataset.kind = 'probe';\n    return node.getAttribute('data-kind') === 'probe';\n  });\n  test(5, () => {\n    const tree = parsed('<section><span class=\"leaf\"></span></section>');\n    const leaf = tree.querySelector('.leaf');\n    return leaf.closest('section') === tree.firstChild && leaf.matches('section .leaf');\n  });\n  test(6, () => {\n    const list = parsed('<b></b><i></i>');\n    list.insertBefore(list.lastChild, list.firstChild);\n    return list.firstElementChild.tagName === 'I' && list.children.length === 2;\n  });\n  test(7, () => {\n    const tree = parsed('<p class=\"p\">a<b></b></p>');\n    const p = tree.querySelector('.p');\n    p.textContent = 'b';\n    // 只检查 textContent 是否把子元素换成一个文本节点；children 是否只含元素\n    // 由第 1 条断言负责，这里不重复踩同一个坑。\n    return p.textContent === 'b' && p.childNodes.length === 1;\n  });\n})();\n"
+      }
+    },
+    {
+      "id": "flex-alignment",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 12,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/flex-alignment/reference.png",
+        "adapted": "data/flex-alignment/adapted.png",
+        "diff": "data/flex-alignment/diff.png",
+        "diffNoText": "data/flex-alignment/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-alignment</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row between\"><div class=\"box\"></div><div class=\"box tall\"></div><div class=\"box\"></div></div>\n<div class=\"row centered\"><div class=\"box\"></div><div class=\"box tall end\"></div><div class=\"box\"></div></div>\n<div class=\"column\"><div class=\"bar\"></div><div class=\"bar\"></div><div class=\"bar first\"></div></div>\n</body>\n</html>\n",
+        "css": "/* Flex 主轴分布、交叉轴对齐、align-self 覆盖、order 重排、column 方向的\n   flex-end 与 gap。全部用固定尺寸盒子，不依赖字体度量。 */\nbody { margin: 0; background: #0b0f14; font: 12px/16px sans-serif; color: #e6edf3; }\n.row { display: flex; width: 360px; height: 56px; margin: 12px; gap: 8px; background: #121a2a; }\n.between { justify-content: space-between; }\n.centered { align-items: center; justify-content: center; }\n.end { align-self: flex-end; }\n.column { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch;\n  width: 120px; height: 56px; margin: 12px; gap: 6px; background: #121a2a; }\n.box { width: 44px; height: 20px; background: #2d6cdf; }\n.box.tall { height: 32px; background: #2fbf71; }\n.bar { height: 12px; background: #ff9f43; }\n.bar.first { order: -1; background: #ff6b6b; }\n",
+        "js": "// conformance case: flex-alignment\nglobalThis.__case = \"flex-alignment\";\n"
       }
     },
     {
@@ -233,6 +443,106 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-wrap-rows</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"foot\" id=\"f1\">\n  <button class=\"btn\" id=\"b1\">音效：开</button>\n  <span class=\"dot\" id=\"d1\">·</span>\n  <button class=\"btn\" id=\"b2\" hidden>返回游戏厅</button>\n  <span class=\"note\" id=\"n1\">同人学习项目 · 美术与音效全部程序生成</span>\n</div>\n</body>\n</html>\n",
         "css": "/* A wrapped flex row takes the cross size of the items in it. Pulling in an\n   extra strut made the second row 21px where the reference has 16px, which\n   centred the whole start screen 2.5px too high. */\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; font-size: 10px; }\n.foot {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 5px 10px;\n  font-size: 10px;\n}\n.btn { width: 48px; height: 28px; border: 0; font-size: 10px; background: #1b2632; color: #cfe3f5; }\n.dot { display: none; }\n.note { width: 100%; text-align: center; color: #7d8fa3; font-size: 10px; }\n",
         "js": "// conformance case: flex-wrap-rows\nglobalThis.__case = 'flex-wrap-rows';\n"
+      }
+    },
+    {
+      "id": "float-wrap",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0337,
+      "glyph": 0.0337,
+      "rects": 2,
+      "compared": 4,
+      "maxDelta": 80,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[1]/div[2]",
+          "delta": 80
+        },
+        {
+          "path": "/body/div[1]/div[3]",
+          "delta": 40
+        }
+      ],
+      "reasons": [
+        "pixels",
+        "rects"
+      ],
+      "reason": "pixels + rects · 已知残差：未实现 float / clear：浮动盒仍按普通块堆叠，clear 也不换行",
+      "known": true,
+      "paint": 0.0337,
+      "images": {
+        "reference": "data/float-wrap/reference.png",
+        "adapted": "data/float-wrap/adapted.png",
+        "diff": "data/float-wrap/diff.png",
+        "diffNoText": "data/float-wrap/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · float-wrap</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"pic\"></div>\n  <div class=\"pic small\"></div>\n  <div class=\"tail\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 浮动盒并排在同一行、clear 在浮动之后换行、父盒不被浮动撑高。\n   用固定尺寸盒子而不是文字，避免字体度量参与判定。 */\nbody { margin: 0; background: #0b0f14; }\n.wrap { width: 320px; height: 120px; margin: 12px; background: #121a2a; }\n.pic { float: left; width: 80px; height: 80px; background: #2d6cdf; }\n.pic.small { width: 56px; height: 40px; background: #2fbf71; }\n.tail { clear: both; height: 20px; background: #ff9f43; }\n",
+        "js": "// conformance case: float-wrap\nglobalThis.__case = \"float-wrap\";\n"
+      }
+    },
+    {
+      "id": "gradient-kinds",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0213,
+      "glyph": 0.0213,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [
+        "pixels"
+      ],
+      "reason": "pixels · 已知残差：repeating-linear-gradient 未实现：条纹层退化成单色，paint 2.13%",
+      "known": true,
+      "paint": 0.0213,
+      "images": {
+        "reference": "data/gradient-kinds/reference.png",
+        "adapted": "data/gradient-kinds/adapted.png",
+        "diff": "data/gradient-kinds/diff.png",
+        "diffNoText": "data/gradient-kinds/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · gradient-kinds</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"repeat\"></div>\n<div class=\"angled\"></div>\n<div class=\"radial\"></div>\n</body>\n</html>\n",
+        "css": "/* 三种渐变：repeating-linear-gradient 的平铺条纹、带角度与多色标的\n   linear-gradient、椭圆 radial-gradient 的中心与半径。 */\nbody { margin: 0; background: #0b0f14; }\n.repeat { width: 200px; height: 60px; margin: 12px;\n  background-image: repeating-linear-gradient(90deg, #2d6cdf 0 8px, transparent 8px 16px); }\n.angled { width: 200px; height: 80px; margin: 12px;\n  background-image: linear-gradient(45deg, #ff9f43, #b18cff 40%, #2fbf71 80%); }\n.radial { width: 180px; height: 120px; margin: 12px;\n  background-image: radial-gradient(ellipse at 30% 20%, #ffb03a 0 20%, transparent 60%); }\n",
+        "js": "// conformance case: gradient-kinds\nglobalThis.__case = \"gradient-kinds\";\n"
+      }
+    },
+    {
+      "id": "grid-placement",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/grid-placement/reference.png",
+        "adapted": "data/grid-placement/adapted.png",
+        "diff": "data/grid-placement/diff.png",
+        "diffNoText": "data/grid-placement/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid-placement</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <div class=\"cell pin\"></div>\n  <div class=\"cell wide\"></div>\n  <div class=\"cell tall\"></div>\n  <div class=\"cell\"></div>\n  <div class=\"cell\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 显式网格线放格：span 跨列、跨行、grid-column-start/row-start 定点，\n   以及 gap 分开行列。显式项先落位，其余按文档顺序自动填充。 */\nbody { margin: 0; background: #0b0f14; }\n.grid { display: grid; width: 344px; margin: 12px; gap: 8px;\n  grid-template-columns: 80px 80px 80px 80px; grid-template-rows: 36px 36px 36px; }\n.cell { background: #2d6cdf; }\n.wide { grid-column: 1 / span 2; background: #2fbf71; }\n.tall { grid-row: 2 / span 2; grid-column: 4; background: #ff9f43; }\n.pin { grid-column-start: 3; grid-row-start: 1; background: #b18cff; }\n",
+        "js": "// conformance case: grid-placement\nglobalThis.__case = \"grid-placement\";\n"
       }
     },
     {
@@ -348,6 +658,42 @@
       }
     },
     {
+      "id": "line-clamp",
+      "built": true,
+      "pass": false,
+      "pixels": 0,
+      "glyph": 0.0056,
+      "rects": 1,
+      "compared": 1,
+      "maxDelta": 20,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[1]",
+          "delta": 20
+        }
+      ],
+      "reasons": [
+        "rects"
+      ],
+      "reason": "rects · 已知残差：-webkit-line-clamp 属于明确未实现（properties.js 的 DEFERRED），三段文字没有截成两行",
+      "known": true,
+      "paint": 0,
+      "images": {
+        "reference": "data/line-clamp/reference.png",
+        "adapted": "data/line-clamp/adapted.png",
+        "diff": "data/line-clamp/diff.png",
+        "diffNoText": "data/line-clamp/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-clamp</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"clamp\">这一段文字故意写得比较长，用来占满三行以上，检查多行截断之后只保留两行并在末尾补省略号。</div>\n</body>\n</html>\n",
+        "css": "/* -webkit-line-clamp: 2 把块级文本截成两行并在行尾加省略号；行高显式写死，\n   免得字体度量把行数改掉。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n.clamp { width: 220px; margin: 14px; display: -webkit-box; -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2; overflow: hidden; }\n",
+        "js": "// conformance case: line-clamp\nglobalThis.__case = \"line-clamp\";\n"
+      }
+    },
+    {
       "id": "line-height-normal",
       "built": true,
       "pass": true,
@@ -373,6 +719,79 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-height-normal</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"mono\" id=\"m1\">生涯 12 场 · 最高 7 分</p>\n<p class=\"mono tiny\" id=\"m2\">关卡 3 / 12</p>\n<p class=\"mono\" id=\"m3\">LOWPOLY ARCADE</p>\n<p class=\"ui\" id=\"u1\">连击 <b id=\"u1b\">×3</b> 倍率</p>\n<p class=\"big\" id=\"b1\"><span id=\"b1s\">打砖块</span></p>\n<p class=\"fixed\" id=\"f1\">固定行高 20px 的混合 Mix 文本</p>\n</body>\n</html>\n",
         "css": "/* line-height: normal is the font's own strut, and the strut of the fonts the\n   run really uses: CJK glyphs come from a fallback font, whose ascent and\n   descent are taller than the Latin primary. A 10px Cascadia line is 14px,\n   not the 11px the Latin metrics alone give. */\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; }\np { margin: 0 0 12px; }\n.mono { font-family: \"Cascadia Code\", Consolas, monospace; font-size: 10px; }\n.tiny { font-size: 9px; }\n.ui { font-family: \"Segoe UI\", \"Microsoft YaHei\", sans-serif; font-size: 16px; }\n.big { font-family: \"Cascadia Code\", Consolas, monospace; font-size: 40px; }\n.fixed { font-size: 13px; line-height: 20px; }\n",
         "js": "// conformance case: line-height-normal\nglobalThis.__case = 'line-height-normal';\n"
+      }
+    },
+    {
+      "id": "list-markers",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0001,
+      "glyph": 0.0012,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0001,
+      "images": {
+        "reference": "data/list-markers/reference.png",
+        "adapted": "data/list-markers/adapted.png",
+        "diff": "data/list-markers/diff.png",
+        "diffNoText": "data/list-markers/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · list-markers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<ul class=\"disc\">\n  <li>第一项</li>\n  <li>第二项</li>\n</ul>\n<ol class=\"decimal\">\n  <li>甲</li>\n  <li>乙</li>\n</ol>\n</body>\n</html>\n",
+        "css": "/* 列表标记：disc 与 decimal 的标记画在内容盒左侧的 padding 区里，\n   列表项的块盒从 padding-inline-start 之后开始。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\nul, ol { margin: 12px; padding-left: 28px; }\n.disc { list-style-type: disc; }\n.decimal { list-style-type: decimal; }\nli { padding: 2px 0; }\n",
+        "js": "// conformance case: list-markers\nglobalThis.__case = \"list-markers\";\n"
+      }
+    },
+    {
+      "id": "margin-collapse",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0342,
+      "glyph": 0.0342,
+      "rects": 6,
+      "compared": 8,
+      "maxDelta": 34,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[4]",
+          "delta": 34
+        },
+        {
+          "path": "/body/div[3]",
+          "delta": 24
+        },
+        {
+          "path": "/body/div[2]/div[1]",
+          "delta": 22
+        }
+      ],
+      "reasons": [
+        "pixels",
+        "rects"
+      ],
+      "reason": "pixels + rects · 已知残差：外边距合并只做了「相邻兄弟取较大值」：子元素上外边距没有穿出父盒，末尾子元素的下外边距仍然撑高父盒",
+      "known": true,
+      "paint": 0.0342,
+      "images": {
+        "reference": "data/margin-collapse/reference.png",
+        "adapted": "data/margin-collapse/adapted.png",
+        "diff": "data/margin-collapse/diff.png",
+        "diffNoText": "data/margin-collapse/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · margin-collapse</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"sibling\"><div class=\"a\"></div><div class=\"b\"></div></div>\n<div class=\"parent\"><div class=\"head\"></div></div>\n<div class=\"tail\"><div class=\"last\"></div></div>\n<div class=\"after\"></div>\n</body>\n</html>\n",
+        "css": "/* 三种外边距合并：相邻兄弟取较大值（16 而不是 26）、子元素上外边距穿出\n   父盒（父盒 height:auto 且无 padding/border 时高度为 0）、末尾子元素的\n   下外边距不撑高父盒。 */\nbody { margin: 0; background: #0b0f14; }\n.sibling { width: 200px; margin: 12px; }\n.sibling .a { height: 20px; margin-bottom: 16px; background: #2d6cdf; }\n.sibling .b { height: 20px; margin-top: 10px; background: #2fbf71; }\n.parent { width: 200px; margin: 12px; background: #121a2a; }\n.parent .head { height: 16px; margin-top: 18px; background: #ff9f43; }\n.tail { width: 200px; margin: 12px; }\n.tail .last { height: 20px; margin-bottom: 24px; background: #b18cff; }\n.after { width: 200px; height: 10px; margin: 12px; background: #e6edf3; }\n",
+        "js": "// conformance case: margin-collapse\nglobalThis.__case = \"margin-collapse\";\n"
       }
     },
     {
@@ -460,6 +879,34 @@
       }
     },
     {
+      "id": "pseudo-content",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0016,
+      "glyph": 0.002,
+      "rects": 0,
+      "compared": 2,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0016,
+      "images": {
+        "reference": "data/pseudo-content/reference.png",
+        "adapted": "data/pseudo-content/adapted.png",
+        "diff": "data/pseudo-content/diff.png",
+        "diffNoText": "data/pseudo-content/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · pseudo-content</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"flag\"></div>\n<div class=\"badge\">标签</div>\n</body>\n</html>\n",
+        "css": "/* ::before / ::after 生成盒：空 content 撑起装饰条、伪元素里的绝对定位\n   相对宿主定位、带文字的伪元素参与行内流。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n.flag { position: relative; width: 200px; height: 40px; margin: 12px; background: #121a2a; }\n.flag::before { content: \"\"; position: absolute; left: 0; top: 0; width: 16px; height: 40px; background: #2d6cdf; }\n.flag::after { content: \"\"; position: absolute; right: 8px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; }\n.badge { margin: 12px; padding-left: 18px; position: relative; width: 160px; }\n.badge::before { content: \"\"; position: absolute; left: 0; top: 6px; width: 10px; height: 10px; background: #ff9f43; }\n",
+        "js": "// conformance case: pseudo-content\nglobalThis.__case = \"pseudo-content\";\n"
+      }
+    },
+    {
       "id": "radius-shadow",
       "built": true,
       "pass": true,
@@ -485,6 +932,107 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · radius & shadow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"dot\" id=\"dot\"></div><div class=\"pill\" id=\"pill\"></div>\n  <div class=\"ellipse\" id=\"ellipse\"></div><div class=\"hard\" id=\"hard\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.wrap{display:flex;gap:18px;padding:20px}\n.dot{width:24px;height:24px;border-radius:50%;background:#ffb03a;box-shadow:0 0 0 4px rgba(255,176,58,.15),0 0 18px rgba(255,176,58,.55)}\n.pill{width:120px;height:40px;border-radius:20px;background:#2d6cdf}\n.ellipse{width:120px;height:40px;border-radius:50%;background:#2fbf71}\n.hard{width:60px;height:24px;background:#c94f4f;border-radius:6px;box-shadow:0 4px 0 #6a1f1f}\n",
         "js": "// conformance case: radius & shadow\nglobalThis.__case = 'radius-shadow';\n"
+      }
+    },
+    {
+      "id": "storage-api",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 10,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/storage-api/reference.png",
+        "adapted": "data/storage-api/adapted.png",
+        "diff": "data/storage-api/diff.png",
+        "diffNoText": "data/storage-api/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · storage-api</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
+        "css": "/* 每一格对应 case.js 里的一条存储语义断言（Web Storage 是按字符串存取）。 */\nbody { margin: 0; background: #0b0f14; }\n/* 两个盒都自成 BFC：这一例只考存储语义，不把外边距合并混进来。 */\n#host { overflow: hidden; }\n.col { width: 220px; margin: 12px; overflow: hidden; }\n.cell { height: 16px; margin-bottom: 6px; background: #2d6cdf; }\n.c1 { background: #2fbf71; }\n.c2 { background: #ff9f43; }\n.c3 { background: #b18cff; }\n.c4 { background: #ffb03a; }\n.c5 { background: #e6edf3; }\n.c6 { background: #7ee081; }\n",
+        "js": "// conformance case: storage-api\n// Web Storage 的字符串语义：缺 key 返回 null，写入按字符串存，length 与 key()\n// 跟随增删。random-dice 曾因为 getItem 返回空串把存档判成损坏。\nglobalThis.__case = 'storage-api';\nglobalThis.__checks = [\n  '缺失的 key 返回 null',\n  '写入后读回同一个字符串',\n  'JSON 存档能存取往返',\n  'removeItem 之后回到 null',\n  '数字写入被转成字符串',\n  'length 跟随增删',\n  'clear 清空全部',\n  'sessionStorage 与 localStorage 互不干扰'\n];\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  const col = document.createElement('div');\n  col.className = 'col';\n  host.appendChild(col);\n  const cell = (index) => {\n    const box = document.createElement('div');\n    box.className = 'cell c' + index;\n    col.appendChild(box);\n  };\n  const test = (index, fn) => {\n    try { if (fn()) cell(index); } catch (error) { return; }\n  };\n  const store = window.localStorage;\n  try { store.clear(); } catch (error) { return; }\n  test(0, () => store.getItem('missing') === null);\n  test(1, () => { store.setItem('k', 'v'); return store.getItem('k') === 'v'; });\n  test(2, () => {\n    store.setItem('save', JSON.stringify({ level: 3, score: 120 }));\n    return JSON.parse(store.getItem('save')).level === 3;\n  });\n  test(3, () => { store.removeItem('k'); return store.getItem('k') === null; });\n  test(4, () => { store.setItem('num', 1); return store.getItem('num') === '1'; });\n  test(5, () => {\n    store.clear();\n    store.setItem('a', '1');\n    store.setItem('b', '2');\n    return store.length === 2 && store.key(0) === 'a' && store.key(1) === 'b';\n  });\n  test(6, () => { store.clear(); return store.length === 0; });\n  test(7, () => {\n    window.sessionStorage.setItem('s', '1');\n    return window.sessionStorage.getItem('s') === '1' && store.getItem('s') === null;\n  });\n})();\n"
+      }
+    },
+    {
+      "id": "table-layout",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0658,
+      "glyph": 0.0658,
+      "rects": 11,
+      "compared": 11,
+      "maxDelta": 182.6,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[1]/div[1]/div[1]",
+          "delta": 182.6
+        },
+        {
+          "path": "/body/div[1]/div[2]/div[1]",
+          "delta": 182.6
+        },
+        {
+          "path": "/body/div[1]/div[1]/div[2]",
+          "delta": 117.4
+        }
+      ],
+      "reasons": [
+        "pixels",
+        "rects"
+      ],
+      "reason": "pixels + rects · 已知残差：未实现 display: table / table-row / table-cell：单元格退化成块，列宽不再按内容取最大值",
+      "known": true,
+      "paint": 0.0658,
+      "images": {
+        "reference": "data/table-layout/reference.png",
+        "adapted": "data/table-layout/adapted.png",
+        "diff": "data/table-layout/diff.png",
+        "diffNoText": "data/table-layout/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-layout</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tbl\">\n  <div class=\"tr\"><div class=\"td\"><div class=\"sw\"></div></div><div class=\"td wide\"><div class=\"sw2\"></div></div></div>\n  <div class=\"tr\"><div class=\"td\"><div class=\"sw\"></div></div><div class=\"td wide\"><div class=\"sw2\"></div></div></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* display:table / table-row / table-cell：列宽按内容取最大值并跨行一致，\n   同一行的单元格等高。内容用固定尺寸盒子，避免字体度量。 */\nbody { margin: 0; background: #0b0f14; }\n.tbl { display: table; width: 300px; margin: 12px; }\n.tr { display: table-row; }\n.td { display: table-cell; padding: 4px 6px; background: #2d6cdf; }\n.td.wide { background: #2fbf71; }\n.sw { width: 60px; height: 20px; background: #e6edf3; }\n.sw2 { width: 100px; height: 28px; background: #ffb03a; }\n",
+        "js": "// conformance case: table-layout\nglobalThis.__case = \"table-layout\";\n"
+      }
+    },
+    {
+      "id": "text-align-kinds",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0002,
+      "glyph": 0.0013,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0002,
+      "images": {
+        "reference": "data/text-align-kinds/reference.png",
+        "adapted": "data/text-align-kinds/adapted.png",
+        "diff": "data/text-align-kinds/diff.png",
+        "diffNoText": "data/text-align-kinds/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-align-kinds</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"box left\">左对齐</div>\n<div class=\"box center\">居中</div>\n<div class=\"box right\">右对齐</div>\n<div class=\"box rtl\">反向</div>\n</body>\n</html>\n",
+        "css": "/* 四种行内对齐：left / center / right / 右到左文本。盒子宽度固定、文本\n   不换行，只考对齐基准点的位置。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n.box { width: 200px; height: 24px; margin: 12px; background: #121a2a; white-space: nowrap; }\n.left { text-align: left; }\n.center { text-align: center; }\n.right { text-align: right; }\n.rtl { direction: rtl; text-align: start; }\n",
+        "js": "// conformance case: text-align-kinds\nglobalThis.__case = \"text-align-kinds\";\n"
       }
     },
     {
@@ -625,6 +1173,34 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · transform-units</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"title\" id=\"t1\"><span id=\"solid\">打砖</span><span class=\"slash\" id=\"slash\"></span><span id=\"solid2\">块</span></div>\n<div class=\"stage\"><div class=\"moved\" id=\"m1\"></div></div>\n<div class=\"stage\"><div class=\"moved2\" id=\"m2\"></div></div>\n</body>\n</html>\n",
         "css": "/* Transform lengths resolve in em/rem/% against the element, not against 1px.\n   `translateY(.05em)` on a 96px inline-block is 4.8px; reading the number\n   alone made it 0.05px and the box landed 4.5px high. */\nhtml { font-size: 20px; }\nbody { margin: 0; padding: 24px; background: #0b0f14; color: #e8eef6; }\n.title {\n  display: flex;\n  align-items: center;\n  font-size: 96px;\n  line-height: .84;\n}\n.slash {\n  display: inline-block;\n  width: 20px;\n  height: 64px;\n  margin: 0 .06em;\n  background: #ffb03a;\n  transform: skewX(-18deg) translateY(.05em);\n}\n.stage { margin: 40px 0; width: 200px; height: 80px; background: #111a24; }\n.moved {\n  width: 60px;\n  height: 30px;\n  font-size: 12px;\n  background: #48c0e8;\n  transform: translate(10%, 2em);\n}\n.moved2 {\n  width: 60px;\n  height: 30px;\n  background: #7ee081;\n  transform: translate(-1.5rem, .5em);\n}\n",
         "js": "// conformance case: transform-units\nglobalThis.__case = 'transform-units';\n"
+      }
+    },
+    {
+      "id": "visibility-display",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/visibility-display/reference.png",
+        "adapted": "data/visibility-display/adapted.png",
+        "diff": "data/visibility-display/diff.png",
+        "diffNoText": "data/visibility-display/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · visibility-display</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stack\">\n  <div class=\"box\"></div>\n  <div class=\"box vhidden\"></div>\n  <div class=\"box none\"></div>\n  <div class=\"box clear\"></div>\n  <div class=\"box last\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* visibility:hidden 保留几何、display:none 移出布局、opacity:0 照旧占位\n   也能被后续兄弟感知到位置。 */\nbody { margin: 0; background: #0b0f14; }\n/* overflow:hidden 让 .stack 自成 BFC：末尾子元素的下外边距留在盒内，\n   这一例只考 visibility/display，不把外边距合并混进来。 */\n.stack { width: 200px; margin: 12px; overflow: hidden; }\n.box { height: 24px; margin-bottom: 8px; background: #2d6cdf; }\n.box.vhidden { visibility: hidden; background: #2fbf71; }\n.box.none { display: none; background: #ff9f43; }\n.box.clear { opacity: 0; background: #b18cff; }\n.box.last { background: #e6edf3; }\n",
+        "js": "// conformance case: visibility-display\nglobalThis.__case = \"visibility-display\";\n"
       }
     },
     {

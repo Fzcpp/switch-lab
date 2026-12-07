@@ -25,10 +25,12 @@ const pct = (value) => (value == null ? '—' : (value * 100).toFixed(2) + '%');
 
 function renderMeta() {
   const data = state.data;
-  const ok = data.passed === data.total;
+  const known = data.cases.filter((item) => item.known).length;
+  const ok = !data.regressions && !known;
   const chips = [
-    '<span class="chip ' + (ok ? 'ok' : 'bad') + '">通过 ' + data.passed + '/' + data.total + '</span>',
+    '<span class="chip ' + (ok ? 'ok' : data.regressions ? 'bad' : 'warn') + '">通过 ' + data.passed + '/' + data.total + '</span>',
     '<span class="chip ' + (data.regressions ? 'bad' : 'ok') + '">回归 ' + (data.regressions || 0) + '</span>',
+    ...(known ? ['<span class="chip warn">已知残差 ' + known + '</span>'] : []),
     '<span class="chip">视口 ' + data.viewport.width + '×' + data.viewport.height + '</span>',
     '<span class="chip">矩形容差 ' + data.tolerance + 'px</span>',
     '<span class="chip">← → 切换用例</span>'
@@ -49,7 +51,9 @@ function renderList() {
     button.type = 'button';
     button.setAttribute('aria-current', String(item.id === state.id));
     const paint = pct(item.paint);
-    button.innerHTML = '<span class="mark ' + (item.pass ? 'pass' : 'fail') + '"></span>'
+    // 已知残差不是回归：单独一种颜色，免得和待修项混在一起。
+    const markState = item.pass ? 'pass' : (item.known ? 'known' : 'fail');
+    button.innerHTML = '<span class="mark ' + markState + '"></span>'
       + '<span class="name">' + item.id + '</span>'
       + '<span class="num">' + paint + '</span>';
     button.addEventListener('click', () => select(item.id));
@@ -83,7 +87,8 @@ function renderDetail() {
   detail.innerHTML = [
     '<div class="head">',
     '<h2>' + item.id + '</h2>',
-    '<span class="verdict ' + (item.pass ? 'pass' : 'fail') + '">' + (item.pass ? '通过' : '未通过') + '</span>',
+    '<span class="verdict ' + (item.pass ? 'pass' : item.known ? 'known' : 'fail') + '">'
+      + (item.pass ? '通过' : item.known ? '已知残差' : '未通过') + '</span>',
     '<span class="note">' + (item.reason && item.reason !== 'ok' ? item.reason : '矩形、文本与结构全部命中') + '</span>',
     '</div>',
     '<div class="tabs">' + tabs + '</div>',
