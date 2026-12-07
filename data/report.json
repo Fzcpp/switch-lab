@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:21:12.995Z",
+  "updatedAt": "2026-12-07T17:30:45.809Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -7,7 +7,7 @@
   "tolerance": 3,
   "maxRatio": 0.02,
   "passed": 55,
-  "total": 59,
+  "total": 60,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -1756,6 +1756,38 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-animation</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <i class=\"pulse\" id=\"pulse\"></i>\n  <i class=\"slide\" id=\"slide\"></i>\n</div>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
         "css": "/* UI 动画：keyframes 用 animation-play-state: paused + 负 delay 钉在固定帧，\n   两侧都该渲染 0.5s 那一帧；driven 由 rAF 用冻结的 performance.now() 算位置。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.stage { position: relative; margin: 16px; width: 420px; height: 120px; background: #111a24; }\n.pulse { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; background: #ffb03a;\n  animation: pulse 1s linear infinite; animation-play-state: paused; animation-delay: -0.5s; }\n@keyframes pulse { 0% { transform: scale(0.4); opacity: 0.2; } 100% { transform: scale(1); opacity: 1; } }\n.slide { position: absolute; left: 100px; top: 16px; width: 30px; height: 40px; background: #2d6cdf;\n  animation: slide 1s linear infinite; animation-play-state: paused; animation-delay: -0.5s; }\n@keyframes slide { from { transform: translateX(0); } to { transform: translateX(120px); } }\n.cell { display: inline-flex; align-items: center; justify-content: center; width: 100px; height: 120px;\n  color: #0b0f14; font: 700 22px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n#cells { margin: 0 16px; }\n",
         "js": "// conformance case: ui-animation\n// UI 动画的声明与帧：keyframes 用 animation-play-state: paused + 负 delay 钉在 0.5s，\n// 参考会渲染那一帧（pulse 缩到 0.7、slide 位移 60px）。断言同时看「声明」与「渲染结果」，\n// 后者是判定这个机制有没有真的跑起来的唯一办法。\nglobalThis.__case = 'ui-animation';\n(function run() {\n  const cells = document.getElementById('cells');\n  const stage = document.querySelector('.stage');\n  const pulse = document.getElementById('pulse');\n  const slide = document.getElementById('slide');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1-3：声明本身（两侧的计算样式应当一致）。\n  const pulseStyle = getComputedStyle(pulse);\n  check('1 animation-name', pulseStyle.animationName === 'pulse');\n  check('2 play-state', pulseStyle.animationPlayState === 'paused');\n  check('3 delay', pulseStyle.animationDelay === '-0.5s');\n\n  // 4-5：帧是否真的应用（这一条才是机制本身）。\n  const stageBox = stage.getBoundingClientRect();\n  const slideBox = slide.getBoundingClientRect();\n  check('4 keyframe-transform', Math.round(slideBox.left - stageBox.left) === 160);\n  check('5 keyframe-scale', Math.round(pulse.getBoundingClientRect().width) === 28);\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
+      }
+    },
+    {
+      "number": 60,
+      "id": "ui-interactive",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0564,
+      "glyph": 0.0586,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [
+        "pixels"
+      ],
+      "reason": "pixels · 已知残差：点击没有送达：pointermove 生效（hover 变色），但 pointerdown/pointerup/click 没到节点，监听器不改状态。参考页点 b1 后变绿，适配版保持原色，5.64% 差异。",
+      "known": true,
+      "paint": 0.0564,
+      "images": {
+        "reference": "data/ui-interactive/reference.png",
+        "adapted": "data/ui-interactive/adapted.png",
+        "diff": "data/ui-interactive/diff.png",
+        "diffNoText": "data/ui-interactive/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-interactive</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<button class=\"b\" id=\"b1\">开关</button>\n<button class=\"b\" id=\"b2\">悬停</button>\n<button class=\"b\" id=\"b3\">聚焦</button>\n<button class=\"b\" id=\"b4\" disabled>禁用</button>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
+        "css": "/* 真点击：四个按钮摆在固定坐标上，判定集按 cases.json 里的 clicks 点它们。\n   b1 点击后切 is-on（变色）；b2 点完鼠标停在上面，:hover 变色；\n   b3 点完获得焦点，:focus 出现 focus ring；b4 是 disabled，点击必须没反应。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.b { position: absolute; width: 200px; height: 140px; border: 0; padding: 0;\n  background: #1b2632; color: #cfe3f5; font: 700 16px/140px monospace; text-align: center; }\n#b1 { left: 12px; top: 12px; }\n#b2 { left: 12px; top: 164px; }\n#b3 { left: 224px; top: 12px; }\n#b4 { left: 224px; top: 164px; }\n#b1.is-on { background: #2fbf71; color: #0b0f14; }\n#b2:hover { background: #2d6cdf; color: #ffffff; }\n#b3:focus { box-shadow: 0 0 0 3px #35e0ff; }\n#b4:disabled { background: #16202b; color: #4b5a6b; }\n#cells { position: absolute; left: 12px; top: 320px; display: flex; gap: 4px; }\n.cell { width: 100px; height: 120px; display: flex; align-items: center; justify-content: center;\n  color: #0b0f14; font: 700 22px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n",
+        "js": "// conformance case: ui-interactive\n// 交互链路：命中判定 → pointerdown/up → click → 监听器 → class → 样式 → 重绘。\n// 判定集点了四次（见 cases.json 的 clicks），结论画成格子，格子由点击处理函数重画。\nglobalThis.__case = 'ui-interactive';\n(function run() {\n  const cells = document.getElementById('cells');\n  const b1 = document.getElementById('b1');\n  const b2 = document.getElementById('b2');\n  const b3 = document.getElementById('b3');\n  const b4 = document.getElementById('b4');\n\n  b1.addEventListener('click', () => { b1.classList.toggle('is-on'); paint(); });\n  b4.addEventListener('click', () => { b4.classList.toggle('is-on'); paint(); });\n\n  function paint() {\n    const checks = [];\n    const check = (name, pass) => checks.push([name, !!pass]);\n    check('1 click', b1.classList.contains('is-on'));\n    check('2 hover', getComputedStyle(b2).backgroundColor === 'rgb(45, 108, 223)');\n    check('3 focus', document.activeElement === b3);\n    check('4 disabled', !b4.classList.contains('is-on'));\n    cells.innerHTML = '';\n    for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n\n  paint();\n  setTimeout(paint, 60);\n  setTimeout(paint, 200);\n})();\n"
       }
     }
   ]
