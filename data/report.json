@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T11:56:44.250Z",
+  "updatedAt": "2026-12-07T12:15:30.049Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 32,
-  "total": 43,
+  "passed": 34,
+  "total": 44,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -978,38 +978,49 @@
       }
     },
     {
-      "id": "table-layout",
+      "id": "table-cell-align",
       "built": true,
-      "pass": false,
-      "pixels": 0.0658,
-      "glyph": 0.0658,
-      "rects": 11,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
       "compared": 11,
-      "maxDelta": 182.6,
+      "maxDelta": 0,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
-      "worst": [
-        {
-          "path": "/body/div[1]/div[1]/div[1]",
-          "delta": 182.6
-        },
-        {
-          "path": "/body/div[1]/div[2]/div[1]",
-          "delta": 182.6
-        },
-        {
-          "path": "/body/div[1]/div[1]/div[2]",
-          "delta": 117.4
-        }
-      ],
-      "reasons": [
-        "pixels",
-        "rects"
-      ],
-      "reason": "pixels + rects · 已知残差：未实现 `display: table` / `table-row` / `table-cell`：单元格退化成块，列宽不再按内容取最大值",
-      "known": true,
-      "paint": 0.0658,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/table-cell-align/reference.png",
+        "adapted": "data/table-cell-align/adapted.png",
+        "diff": "data/table-cell-align/diff.png",
+        "diffNoText": "data/table-cell-align/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-cell-align</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tbl\">\n  <div class=\"tr\"><div class=\"td\"><div class=\"tall\"></div></div><div class=\"td mid\"><div class=\"short\"></div></div><div class=\"td bot\"><div class=\"short\"></div></div></div>\n</div>\n<div class=\"anon\">\n  <div class=\"box\"></div>\n  <div class=\"box second\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 单元格把内容对齐到行里：top / middle / bottom 各一格，行高由最高的格子决定。\n   第二张表故意不写 display: table-row / table-cell，考匿名表格盒：块子元素\n   各成一行，而不是被丢掉或横排。 */\nbody { margin: 0; background: #0b0f14; }\n.tbl { display: table; width: 360px; margin: 12px; }\n.tr { display: table-row; }\n.td { display: table-cell; width: 120px; padding: 6px; background: #121a2a; vertical-align: top; }\n.td.mid { vertical-align: middle; background: #16202c; }\n.td.bot { vertical-align: bottom; background: #1a2430; }\n.tall { width: 40px; height: 96px; background: #2d6cdf; }\n.short { width: 40px; height: 24px; background: #2fbf71; }\n.anon { display: table; width: 240px; margin: 12px; }\n.anon .box { width: 60px; height: 20px; background: #ff9f43; }\n.anon .second { background: #b18cff; }\n",
+        "js": "// conformance case: table-cell-align\nglobalThis.__case = \"table-cell-align\";\n"
+      }
+    },
+    {
+      "id": "table-layout",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 11,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
       "images": {
         "reference": "data/table-layout/reference.png",
         "adapted": "data/table-layout/adapted.png",
