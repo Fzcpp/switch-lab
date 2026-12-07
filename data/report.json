@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T16:20:16.372Z",
+  "updatedAt": "2026-12-07T16:35:14.192Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 46,
-  "total": 46,
+  "passed": 49,
+  "total": 49,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -236,6 +236,34 @@
       }
     },
     {
+      "id": "canvas-image",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 1,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/canvas-image/reference.png",
+        "adapted": "data/canvas-image/adapted.png",
+        "diff": "data/canvas-image/diff.png",
+        "diffNoText": "data/canvas-image/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas-image</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"cv\" width=\"320\" height=\"240\"></canvas>\n</body>\n</html>\n",
+        "css": "/* 一块 320x240 的 2D 画布：只考图像相关的绘制面（drawImage 采样、图案平铺、\n   合成模式、裁剪与状态栈、阴影、虚线）。画布按绘制缓冲原样合成，不缩放。 */\nbody { margin: 0; background: #0b0f14; }\ncanvas { display: block; margin: 12px; border: 1px solid #22303d; }\n",
+        "js": "// conformance case: canvas-image\n// 位图相关的 2D 绘制面。全部确定性：源图像由像素逐点写入，没有随机、没有文字。\nglobalThis.__case = 'canvas-image';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n\n  // 4x4 源图：四色象限 + 对角透明缺口，放大后既能看采样也能看 alpha 边缘。\n  const src = document.createElement('canvas');\n  src.width = 4;\n  src.height = 4;\n  const sctx = src.getContext('2d');\n  sctx.fillStyle = '#ff9f43';\n  sctx.fillRect(0, 0, 2, 2);\n  sctx.fillStyle = '#2d6cdf';\n  sctx.fillRect(2, 0, 2, 2);\n  sctx.fillStyle = '#2fbf71';\n  sctx.fillRect(0, 2, 2, 2);\n  sctx.fillStyle = '#b18cff';\n  sctx.fillRect(2, 2, 2, 2);\n  sctx.clearRect(0, 0, 1, 1);\n\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 320, 240);\n\n  // 最近邻放大：8 倍块状，色块边界必须落在整像素上。\n  ctx.imageSmoothingEnabled = false;\n  ctx.drawImage(src, 0, 0, 4, 4, 10, 10, 80, 80);\n\n  // 双线性放大：同样的源画成柔和过渡。\n  ctx.imageSmoothingEnabled = true;\n  ctx.drawImage(src, 0, 0, 4, 4, 110, 10, 80, 80);\n\n  // 裁切 + 状态栈：圆内的图案，圆外保持底色。\n  ctx.save();\n  ctx.beginPath();\n  ctx.arc(260, 50, 38, 0, Math.PI * 2);\n  ctx.clip();\n  const pattern = ctx.createPattern(src, 'repeat');\n  if (pattern) {\n    ctx.fillStyle = pattern;\n    ctx.fillRect(210, 0, 100, 100);\n  }\n  ctx.restore();\n\n  // 合成模式：multiply / destination-out / source-atop。\n  ctx.globalCompositeOperation = 'multiply';\n  ctx.fillStyle = '#ffb03a';\n  ctx.fillRect(10, 110, 90, 50);\n  ctx.fillStyle = '#7ee081';\n  ctx.fillRect(40, 130, 90, 50);\n  ctx.globalCompositeOperation = 'destination-out';\n  ctx.beginPath();\n  ctx.arc(100, 180, 18, 0, Math.PI * 2);\n  ctx.fill();\n  ctx.globalCompositeOperation = 'source-atop';\n  ctx.fillStyle = 'rgba(255, 107, 107, 0.7)';\n  ctx.fillRect(80, 160, 70, 40);\n  ctx.globalCompositeOperation = 'source-over';\n\n  // 阴影：偏移 + 模糊。\n  ctx.save();\n  ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';\n  ctx.shadowBlur = 8;\n  ctx.shadowOffsetX = 6;\n  ctx.shadowOffsetY = 6;\n  ctx.fillStyle = '#e8eef6';\n  ctx.fillRect(200, 120, 70, 40);\n  ctx.restore();\n\n  // 虚线：dash 序列 + 偏移 + 圆头。\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 4;\n  ctx.lineCap = 'round';\n  ctx.setLineDash([12, 8]);\n  ctx.lineDashOffset = 5;\n  ctx.beginPath();\n  ctx.moveTo(10, 220);\n  ctx.lineTo(310, 220);\n  ctx.stroke();\n  ctx.setLineDash([]);\n\n  // 文字度量：条形图的宽度来自 measureText，不用字体盒。\n  const label = 'MEASURE';\n  ctx.font = '600 13px sans-serif';\n  const width = ctx.measureText(label).width;\n  ctx.fillStyle = '#22303d';\n  ctx.fillRect(10, 200, Math.round(width), 8);\n})();\n"
+      }
+    },
+    {
       "id": "canvas2d-draw",
       "built": true,
       "pass": true,
@@ -292,6 +320,34 @@
       }
     },
     {
+      "id": "dom-api",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 10,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/dom-api/reference.png",
+        "adapted": "data/dom-api/adapted.png",
+        "diff": "data/dom-api/diff.png",
+        "diffNoText": "data/dom-api/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-api</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"target\"><span id=\"inner\">起点</span></div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; }\n/* 一格 = 80x160 = 12800 像素 = 视口的 2.7%：任何一条断言失败都会超过 2% 阈值，\n   不会因为「只有一格不对」被判定集放过。 */\n.cell { width: 80px; height: 160px; display: flex; align-items: center; justify-content: center;\n  color: #0b0f14; font: 700 20px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n",
+        "js": "// conformance case: dom-api\n// DOM 接口语义：classList、dataset、属性、textContent/innerHTML、插入与克隆、\n// 选择器。每条断言画成一格：绿=通过，红=不通过，像素差就是判定。\nglobalThis.__case = 'dom-api';\n(function run() {\n  const host = document.getElementById('cells');\n  const target = document.getElementById('target');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1. classList：增删、强制 toggle、replace、长度。\n  target.classList.add('a', 'b');\n  target.classList.remove('b');\n  target.classList.toggle('c', true);\n  target.classList.toggle('a', false);\n  target.classList.replace('c', 'd');\n  check('1 classList', target.classList.length === 1 && target.classList.contains('d') && !target.classList.contains('a'));\n\n  // 2. dataset 写入映射到 data-* 属性。\n  target.dataset.zone = 'north';\n  check('2 dataset-set', target.getAttribute('data-zone') === 'north');\n\n  // 3. 属性写回 dataset（驼峰 ← 连字符）。\n  target.setAttribute('data-level', '3');\n  check('3 dataset-read', target.dataset.level === '3');\n\n  // 4. 属性枚举、hasAttribute、toggleAttribute。\n  const names = target.getAttributeNames();\n  target.toggleAttribute('hidden', true);\n  check('4 attributes', names.indexOf('data-zone') >= 0 && names.indexOf('data-level') >= 0\n    && target.hasAttribute('hidden') && !target.hasAttribute('data-missing'));\n\n  // 5. textContent 替换子节点（不是解析 HTML）。\n  const textHost = document.createElement('div');\n  textHost.innerHTML = '<b>旧</b>';\n  textHost.textContent = '<b>新</b>';\n  check('5 textContent', textHost.children.length === 0 && textHost.textContent === '<b>新</b>');\n\n  // 6. innerHTML 解析出元素与文字。\n  const htmlHost = document.createElement('div');\n  htmlHost.innerHTML = '<span class=\"p\">7</span>';\n  check('6 innerHTML', htmlHost.children.length === 1 && htmlHost.textContent === '7'\n    && htmlHost.firstElementChild.className === 'p');\n\n  // 7. insertAdjacentHTML / insertBefore / removeChild / replaceChildren 的顺序。\n  const list = document.createElement('div');\n  list.innerHTML = '<i>a</i>';\n  list.insertAdjacentHTML('beforeend', '<i>b</i>');\n  const first = document.createElement('i');\n  first.textContent = 'z';\n  list.insertBefore(first, list.firstElementChild);\n  list.removeChild(list.lastElementChild);\n  check('7 nodes', list.children.length === 2 && list.textContent === 'zab');\n\n  // 8. cloneNode(true) 深拷贝 + 选择器命中。\n  const source = document.createElement('div');\n  source.className = 'card';\n  source.dataset.kind = 'card';\n  source.innerHTML = '<em>8</em>';\n  const copy = source.cloneNode(true);\n  const copyHost = document.createElement('div');\n  copyHost.appendChild(copy);\n  check('8 clone', copyHost.querySelector('[data-kind]') === copy\n    && copy.textContent === '8' && copy.firstElementChild.tagName === 'EM');\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    host.appendChild(cell);\n  }\n})();\n"
+      }
+    },
+    {
       "id": "dom-runtime",
       "built": true,
       "pass": true,
@@ -345,6 +401,34 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-semantics</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"host\"></div>\n</body>\n</html>\n",
         "css": "/* 每一格对应 case.js 里的一条 DOM 语义断言：语义对才画一格，\n   少一格、错一格都会在几何上体现出来。 */\nbody { margin: 0; background: #0b0f14; }\n/* 两个盒都自成 BFC：这一例只考 DOM 语义，不把外边距合并混进来。 */\n#host { overflow: hidden; }\n.col { width: 220px; margin: 12px; overflow: hidden; }\n.cell { height: 16px; margin-bottom: 6px; background: #2d6cdf; }\n.c1 { background: #2fbf71; }\n.c2 { background: #ff9f43; }\n.c3 { background: #b18cff; }\n.c4 { background: #ffb03a; }\n.c5 { background: #e6edf3; }\n.c6 { background: #7ee081; }\n.c7 { background: #ff6b6b; }\n",
         "js": "// conformance case: dom-semantics\n// 每条断言画一格：语义与 DOM 规范一致才出格，缺格或错位都算差异。\nglobalThis.__case = 'dom-semantics';\nglobalThis.__checks = [\n  'children 只数元素',\n  'childNodes 连文本节点',\n  'querySelectorAll 只收元素且按文档顺序',\n  'classList add/toggle/contains',\n  'dataset 与 data-* 属性同一份存储',\n  'closest 与 matches 走祖先链',\n  'insertBefore 移动已存在的节点',\n  'textContent 赋值清掉子元素'\n];\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  const col = document.createElement('div');\n  col.className = 'col';\n  host.appendChild(col);\n  const cell = (index) => {\n    const box = document.createElement('div');\n    box.className = 'cell c' + index;\n    col.appendChild(box);\n  };\n  // 断言抛错或缺席都只表现为少一格，不会把整页打断。\n  const test = (index, fn) => {\n    try { if (fn()) cell(index); } catch (error) { return; }\n  };\n  const parsed = (html) => { const node = document.createElement('div'); node.innerHTML = html; return node; };\n  test(0, () => parsed('<i></i>文本<b></b>').children.length === 2);\n  test(1, () => parsed('<i></i>文本<b></b>').childNodes.length === 3);\n  test(2, () => {\n    const found = parsed('<i></i>文本<b></b>').querySelectorAll('*');\n    return found.length === 2 && found[0].tagName === 'I' && found[1].tagName === 'B';\n  });\n  test(3, () => {\n    const node = document.createElement('div');\n    node.className = 'on';\n    node.classList.add('extra');\n    node.classList.toggle('on');\n    return node.classList.contains('extra') && !node.classList.contains('on');\n  });\n  test(4, () => {\n    const node = document.createElement('div');\n    node.dataset.kind = 'probe';\n    return node.getAttribute('data-kind') === 'probe';\n  });\n  test(5, () => {\n    const tree = parsed('<section><span class=\"leaf\"></span></section>');\n    const leaf = tree.querySelector('.leaf');\n    return leaf.closest('section') === tree.firstChild && leaf.matches('section .leaf');\n  });\n  test(6, () => {\n    const list = parsed('<b></b><i></i>');\n    list.insertBefore(list.lastChild, list.firstChild);\n    return list.firstElementChild.tagName === 'I' && list.children.length === 2;\n  });\n  test(7, () => {\n    const tree = parsed('<p class=\"p\">a<b></b></p>');\n    const p = tree.querySelector('.p');\n    p.textContent = 'b';\n    // 只检查 textContent 是否把子元素换成一个文本节点；children 是否只含元素\n    // 由第 1 条断言负责，这里不重复踩同一个坑。\n    return p.textContent === 'b' && p.childNodes.length === 1;\n  });\n})();\n"
+      }
+    },
+    {
+      "id": "event-dispatch",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 13,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/event-dispatch/reference.png",
+        "adapted": "data/event-dispatch/adapted.png",
+        "diff": "data/event-dispatch/diff.png",
+        "diffNoText": "data/event-dispatch/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · event-dispatch</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"host\">\n    <div id=\"leaf\"></div>\n    <div id=\"other\"></div>\n  </div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; }\n/* 一格 = 80x160 = 12800 像素 = 视口的 2.7%：任何一条断言失败都会超过 2% 阈值，\n   不会因为「只有一格不对」被判定集放过。 */\n.cell { width: 80px; height: 160px; display: flex; align-items: center; justify-content: center;\n  color: #0b0f14; font: 700 20px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n#host { width: 200px; height: 60px; background: #16202b; position: relative; }\n#leaf, #other { position: absolute; top: 6px; width: 80px; height: 48px; background: #2d6cdf; }\n#leaf { left: 6px; }\n#other { left: 106px; background: #2f3b4a; }\n",
+        "js": "// conformance case: event-dispatch\n// 事件语义：构造器参数、冒泡与 currentTarget、stopPropagation、preventDefault、\n// once、removeEventListener、非冒泡事件、CustomEvent.detail。\nglobalThis.__case = 'event-dispatch';\n(function run() {\n  const cells = document.getElementById('cells');\n  const stage = document.getElementById('stage');\n  const host = document.getElementById('host');\n  const leaf = document.getElementById('leaf');\n  const other = document.getElementById('other');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1. MouseEvent 构造参数与 target。\n  let seen = null;\n  const onLeaf = (event) => { seen = event; };\n  leaf.addEventListener('click', onLeaf);\n  const click = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 12, clientY: 34 });\n  leaf.dispatchEvent(click);\n  check('1 MouseEvent', !!seen && seen.target === leaf && seen.clientX === 12 && seen.clientY === 34\n    && seen.type === 'click' && seen.bubbles === true);\n  leaf.removeEventListener('click', onLeaf);\n\n  // 2. 冒泡按 leaf → host → stage 的顺序，各一次。\n  const phases = [];\n  const onHost = (event) => phases.push(event.currentTarget);\n  const onStage = (event) => phases.push(event.currentTarget);\n  host.addEventListener('click', onHost);\n  stage.addEventListener('click', onStage);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  check('2 bubbles', phases.length === 2 && phases[0] === host && phases[1] === stage);\n\n  // 3. target 始终是触发元素，currentTarget 逐层变化。\n  const targetPhases = [];\n  const onLeafTarget = (event) => targetPhases.push(event.target === leaf && event.currentTarget === leaf);\n  leaf.addEventListener('click', onLeafTarget);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  leaf.removeEventListener('click', onLeafTarget);\n  host.removeEventListener('click', onHost);\n  stage.removeEventListener('click', onStage);\n  check('3 target', targetPhases.length === 1 && targetPhases[0] === true);\n\n  // 4. stopPropagation 只打断冒泡。\n  let hostHits = 0;\n  const onStopHost = () => { hostHits++; };\n  const onStopLeaf = (event) => { event.stopPropagation(); };\n  host.addEventListener('click', onStopHost);\n  leaf.addEventListener('click', onStopLeaf);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  leaf.removeEventListener('click', onStopLeaf);\n  host.removeEventListener('click', onStopHost);\n  check('4 stopPropagation', hostHits === 0);\n\n  // 5. preventDefault：dispatchEvent 返回 false，事件对象记 defaultPrevented。\n  const onCancel = (event) => { event.preventDefault(); };\n  leaf.addEventListener('submit', onCancel);\n  const submit = new Event('submit', { bubbles: true, cancelable: true });\n  const notCancelled = leaf.dispatchEvent(submit);\n  leaf.removeEventListener('submit', onCancel);\n  check('5 preventDefault', notCancelled === false && submit.defaultPrevented === true);\n\n  // 6. once 只触发一次。\n  let onceHits = 0;\n  const onOnce = () => { onceHits++; };\n  other.addEventListener('tap', onOnce, { once: true });\n  other.dispatchEvent(new Event('tap'));\n  other.dispatchEvent(new Event('tap'));\n  check('6 once', onceHits === 1);\n\n  // 7. removeEventListener 生效。\n  let removedHits = 0;\n  const onRemoved = () => { removedHits++; };\n  other.addEventListener('press', onRemoved);\n  other.removeEventListener('press', onRemoved);\n  other.dispatchEvent(new Event('press'));\n  check('7 remove', removedHits === 0);\n\n  // 8. 非冒泡事件不上浮 + CustomEvent.detail。\n  let parentHits = 0;\n  const onParent = () => { parentHits++; };\n  let detail = null;\n  const onDetail = (event) => { detail = event.detail; };\n  stage.addEventListener('ping', onParent);\n  leaf.addEventListener('ping', onDetail);\n  leaf.dispatchEvent(new CustomEvent('ping', { detail: 7 }));\n  stage.removeEventListener('ping', onParent);\n  leaf.removeEventListener('ping', onDetail);\n  check('8 detail', parentHits === 0 && detail === 7);\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
       }
     },
     {
