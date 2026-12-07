@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T16:43:18.921Z",
+  "updatedAt": "2026-12-07T17:00:50.998Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 49,
-  "total": 49,
+  "passed": 52,
+  "total": 53,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -1430,6 +1430,130 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · event-dispatch</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"host\">\n    <div id=\"leaf\"></div>\n    <div id=\"other\"></div>\n  </div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
         "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; }\n/* 一格 = 80x160 = 12800 像素 = 视口的 2.7%：任何一条断言失败都会超过 2% 阈值，\n   不会因为「只有一格不对」被判定集放过。 */\n.cell { width: 80px; height: 160px; display: flex; align-items: center; justify-content: center;\n  color: #0b0f14; font: 700 20px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n#host { width: 200px; height: 60px; background: #16202b; position: relative; }\n#leaf, #other { position: absolute; top: 6px; width: 80px; height: 48px; background: #2d6cdf; }\n#leaf { left: 6px; }\n#other { left: 106px; background: #2f3b4a; }\n",
         "js": "// conformance case: event-dispatch\n// 事件语义：构造器参数、冒泡与 currentTarget、stopPropagation、preventDefault、\n// once、removeEventListener、非冒泡事件、CustomEvent.detail。\nglobalThis.__case = 'event-dispatch';\n(function run() {\n  const cells = document.getElementById('cells');\n  const stage = document.getElementById('stage');\n  const host = document.getElementById('host');\n  const leaf = document.getElementById('leaf');\n  const other = document.getElementById('other');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1. MouseEvent 构造参数与 target。\n  let seen = null;\n  const onLeaf = (event) => { seen = event; };\n  leaf.addEventListener('click', onLeaf);\n  const click = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 12, clientY: 34 });\n  leaf.dispatchEvent(click);\n  check('1 MouseEvent', !!seen && seen.target === leaf && seen.clientX === 12 && seen.clientY === 34\n    && seen.type === 'click' && seen.bubbles === true);\n  leaf.removeEventListener('click', onLeaf);\n\n  // 2. 冒泡按 leaf → host → stage 的顺序，各一次。\n  const phases = [];\n  const onHost = (event) => phases.push(event.currentTarget);\n  const onStage = (event) => phases.push(event.currentTarget);\n  host.addEventListener('click', onHost);\n  stage.addEventListener('click', onStage);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  check('2 bubbles', phases.length === 2 && phases[0] === host && phases[1] === stage);\n\n  // 3. target 始终是触发元素，currentTarget 逐层变化。\n  const targetPhases = [];\n  const onLeafTarget = (event) => targetPhases.push(event.target === leaf && event.currentTarget === leaf);\n  leaf.addEventListener('click', onLeafTarget);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  leaf.removeEventListener('click', onLeafTarget);\n  host.removeEventListener('click', onHost);\n  stage.removeEventListener('click', onStage);\n  check('3 target', targetPhases.length === 1 && targetPhases[0] === true);\n\n  // 4. stopPropagation 只打断冒泡。\n  let hostHits = 0;\n  const onStopHost = () => { hostHits++; };\n  const onStopLeaf = (event) => { event.stopPropagation(); };\n  host.addEventListener('click', onStopHost);\n  leaf.addEventListener('click', onStopLeaf);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  leaf.removeEventListener('click', onStopLeaf);\n  host.removeEventListener('click', onStopHost);\n  check('4 stopPropagation', hostHits === 0);\n\n  // 5. preventDefault：dispatchEvent 返回 false，事件对象记 defaultPrevented。\n  const onCancel = (event) => { event.preventDefault(); };\n  leaf.addEventListener('submit', onCancel);\n  const submit = new Event('submit', { bubbles: true, cancelable: true });\n  const notCancelled = leaf.dispatchEvent(submit);\n  leaf.removeEventListener('submit', onCancel);\n  check('5 preventDefault', notCancelled === false && submit.defaultPrevented === true);\n\n  // 6. once 只触发一次。\n  let onceHits = 0;\n  const onOnce = () => { onceHits++; };\n  other.addEventListener('tap', onOnce, { once: true });\n  other.dispatchEvent(new Event('tap'));\n  other.dispatchEvent(new Event('tap'));\n  check('6 once', onceHits === 1);\n\n  // 7. removeEventListener 生效。\n  let removedHits = 0;\n  const onRemoved = () => { removedHits++; };\n  other.addEventListener('press', onRemoved);\n  other.removeEventListener('press', onRemoved);\n  other.dispatchEvent(new Event('press'));\n  check('7 remove', removedHits === 0);\n\n  // 8. 非冒泡事件不上浮 + CustomEvent.detail。\n  let parentHits = 0;\n  const onParent = () => { parentHits++; };\n  let detail = null;\n  const onDetail = (event) => { detail = event.detail; };\n  stage.addEventListener('ping', onParent);\n  leaf.addEventListener('ping', onDetail);\n  leaf.dispatchEvent(new CustomEvent('ping', { detail: 7 }));\n  stage.removeEventListener('ping', onParent);\n  leaf.removeEventListener('ping', onDetail);\n  check('8 detail', parentHits === 0 && detail === 7);\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
+      }
+    },
+    {
+      "number": 50,
+      "id": "canvas-pixels",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/canvas-pixels/reference.png",
+        "adapted": "data/canvas-pixels/adapted.png",
+        "diff": "data/canvas-pixels/diff.png",
+        "diffNoText": "data/canvas-pixels/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas-pixels</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"sheet\" width=\"200\" height=\"140\"></canvas>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
+        "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }\n/* 一格 100x200 = 20000 像素 = 视口 4.2%：任一断言失败都超过 2% 阈值。 */\n.cell { width: 100px; height: 200px; display: flex; align-items: flex-start; justify-content: center;\n  padding-top: 10px; box-sizing: border-box; color: #0b0f14; font: 700 26px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\ncanvas { display: block; border: 1px solid #22303d; }\n.row { display: flex; gap: 10px; align-items: flex-start; }\nimg { display: block; width: 80px; height: 80px; background: #16202b; }\n",
+        "js": "// conformance case: canvas-pixels\n// 像素级接口：getImageData 读回、putImageData 写回、createImageData、ImageData 构造、\n// toDataURL。游戏用它做像素级碰撞与取色，读回来的通道顺序/alpha 必须一致。\nglobalThis.__case = 'canvas-pixels';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  const sheet = document.getElementById('sheet');\n  const ctx = sheet.getContext('2d');\n\n  // 四分色 + 一个半透明块，读回的值就是参考。\n  ctx.fillStyle = '#ff0000';\n  ctx.fillRect(0, 0, 40, 40);\n  ctx.fillStyle = '#00ff00';\n  ctx.fillRect(40, 0, 40, 40);\n  ctx.fillStyle = '#0000ff';\n  ctx.fillRect(0, 40, 40, 40);\n  ctx.fillStyle = '#ffffff';\n  ctx.fillRect(40, 40, 40, 40);\n  ctx.fillStyle = 'rgba(255, 0, 255, 0.5)';\n  ctx.fillRect(80, 0, 40, 40);\n\n  const read = ctx.getImageData(20, 20, 1, 1).data;\n  check('1 getImageData', read[0] === 255 && read[1] === 0 && read[2] === 0 && read[3] === 255);\n\n  const block = ctx.getImageData(0, 0, 80, 80);\n  check('2 imagedata', block.width === 80 && block.height === 80 && block.data.length === 80 * 80 * 4);\n  ctx.putImageData(block, 120, 60);\n  const moved = ctx.getImageData(140, 80, 1, 1).data;\n  check('3 putImageData', moved[0] === 255 && moved[1] === 0 && moved[2] === 0 && moved[3] === 255);\n\n  const tile = ctx.createImageData(8, 8);\n  for (let index = 0; index < tile.data.length; index += 4) {\n    tile.data[index] = 40;\n    tile.data[index + 1] = 200;\n    tile.data[index + 2] = 120;\n    tile.data[index + 3] = 255;\n  }\n  ctx.putImageData(tile, 150, 0);\n  const tileRead = ctx.getImageData(152, 2, 1, 1).data;\n  check('4 createImageData', tileRead[0] === 40 && tileRead[1] === 200 && tileRead[2] === 120);\n\n  const url = sheet.toDataURL('image/png');\n  check('5 toDataURL', typeof url === 'string' && url.indexOf('data:image/png;base64,') === 0 && url.length > 100);\n\n  try {\n    const direct = new ImageData(new Uint8ClampedArray(4 * 4 * 4), 4, 4);\n    check('6 ImageData', direct.width === 4 && direct.height === 4 && direct.data.length === 64);\n  } catch (error) {\n    check('6 ImageData', false);\n  }\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
+      }
+    },
+    {
+      "number": 51,
+      "id": "image-object-fit",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0131,
+      "glyph": 0.0131,
+      "rects": 0,
+      "compared": 12,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0131,
+      "images": {
+        "reference": "data/image-object-fit/reference.png",
+        "adapted": "data/image-object-fit/adapted.png",
+        "diff": "data/image-object-fit/diff.png",
+        "diffNoText": "data/image-object-fit/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · image-object-fit</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div class=\"row\">\n    <div class=\"shot\" id=\"s1\"></div>\n    <div class=\"shot\" id=\"s2\"></div>\n    <div class=\"shot\" id=\"s3\"></div>\n  </div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }\n/* 一格 100x200 = 20000 像素 = 视口 4.2%：任一断言失败都超过 2% 阈值。 */\n.cell { width: 100px; height: 200px; display: flex; align-items: flex-start; justify-content: center;\n  padding-top: 10px; box-sizing: border-box; color: #0b0f14; font: 700 26px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n.row { display: flex; gap: 10px; align-items: flex-start; }\n.shot { width: 80px; height: 80px; background: #16202b; }\n.shot img { display: block; width: 80px; height: 80px; }\n",
+        "js": "// conformance case: image-object-fit\n// <img> 的加载与 object-fit：源图用 toDataURL 现场生成，两侧拿到同一份 PNG 字节。\n// fill 拉伸、contain 留边、cover 裁切三种都必须和原版逐像素一致。\nglobalThis.__case = 'image-object-fit';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  const source = document.createElement('canvas');\n  source.width = 40;\n  source.height = 20;\n  const sctx = source.getContext('2d');\n  sctx.fillStyle = '#ff9f43';\n  sctx.fillRect(0, 0, 20, 20);\n  sctx.fillStyle = '#2d6cdf';\n  sctx.fillRect(20, 0, 20, 20);\n  sctx.fillStyle = '#2fbf71';\n  sctx.fillRect(10, 6, 20, 8);\n\n  const image = new Image();\n  image.onload = () => {\n    check('1 natural size', image.naturalWidth === 40 && image.naturalHeight === 20);\n    check('2 complete', image.complete === true);\n    const fits = ['fill', 'contain', 'cover'];\n    for (let index = 0; index < fits.length; index++) {\n      const holder = document.getElementById('s' + (index + 1));\n      const view = document.createElement('img');\n      view.src = image.src;\n      view.style.objectFit = fits[index];\n      holder.appendChild(view);\n    }\n    check('3 appended', document.querySelectorAll('.shot img').length === 3);\n    paint();\n  };\n  image.onerror = () => {\n    check('1 natural size', false);\n    paint();\n  };\n  image.src = source.toDataURL('image/png');\n\n  function paint() {\n  for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n})();\n"
+      }
+    },
+    {
+      "number": 52,
+      "id": "raf-timing",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/raf-timing/reference.png",
+        "adapted": "data/raf-timing/adapted.png",
+        "diff": "data/raf-timing/diff.png",
+        "diffNoText": "data/raf-timing/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · raf-timing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\"><div id=\"cells\"></div></div>\n</body>\n</html>\n",
+        "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#stage { margin: 12px; }\n#cells { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }\n/* 一格 100x200 = 20000 像素 = 视口 4.2%：任一断言失败都超过 2% 阈值。 */\n.cell { width: 100px; height: 200px; display: flex; align-items: flex-start; justify-content: center;\n  padding-top: 10px; box-sizing: border-box; color: #0b0f14; font: 700 26px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n.row { display: flex; gap: 10px; align-items: flex-start; }\n.shot { width: 80px; height: 80px; background: #16202b; }\n.shot img { display: block; width: 80px; height: 80px; }\n",
+        "js": "// conformance case: raf-timing\n// 帧循环：requestAnimationFrame 的调用顺序、cancelAnimationFrame、回调里再排一帧、\n// 时间戳类型。只断言顺序与类型，不比时间戳数值（两个页面各自有真实时钟）。\nglobalThis.__case = 'raf-timing';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n  const order = [];\n  const stamps = [];\n  let cancelledRan = false;\n  let painted = false;\n\n  function paint() {\n    if (painted) return;\n    painted = true;\n    check('1 order', order[0] === 'a' && order[1] === 'b');\n    check('2 cancel', cancelledRan === false);\n    check('3 nested', order.indexOf('c') > order.indexOf('b') && order.indexOf('c') > 0);\n    check('4 timestamp', stamps.length === 2 && stamps.every((value) => typeof value === 'number' && value >= 0));\n    check('5 id', typeof id === 'number' && id > 0);\n    for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n\n  requestAnimationFrame((stamp) => {\n    order.push('a');\n    stamps.push(stamp);\n    requestAnimationFrame(() => {\n      order.push('c');\n      setTimeout(paint, 24);\n    });\n  });\n  requestAnimationFrame((stamp) => {\n    order.push('b');\n    stamps.push(stamp);\n  });\n  const id = requestAnimationFrame(() => { cancelledRan = true; });\n  cancelAnimationFrame(id);\n  // 兜底：第二帧没来也要在截图之前把结论画出来。\n  setTimeout(paint, 320);\n})();\n"
+      }
+    },
+    {
+      "number": 53,
+      "id": "block-auto-height",
+      "built": true,
+      "pass": false,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 1,
+      "compared": 11,
+      "maxDelta": 400.4,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[1]",
+          "delta": 400.4
+        }
+      ],
+      "reasons": [
+        "rects"
+      ],
+      "reason": "rects · 已知残差：块级 auto 高度：容器里同时有替换元素（canvas）与跨行 flex 子节点时，容器的测量高度按「3 行」算（754.4），实际排好只有 354；子节点位置正确，只有容器盒子多 400.4。判定 paint 0.00%，仅 rects 命中。",
+      "known": true,
+      "paint": 0,
+      "images": {
+        "reference": "data/block-auto-height/reference.png",
+        "adapted": "data/block-auto-height/adapted.png",
+        "diff": "data/block-auto-height/diff.png",
+        "diffNoText": "data/block-auto-height/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · block-auto-height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"card\">\n  <div class=\"tag\">上</div>\n  <canvas id=\"cv\" width=\"200\" height=\"140\"></canvas>\n  <div id=\"wrap\">\n    <div class=\"chip\">1</div><div class=\"chip\">2</div><div class=\"chip\">3</div>\n    <div class=\"chip\">4</div><div class=\"chip\">5</div><div class=\"chip\">6</div>\n  </div>\n  <div class=\"tag\">下</div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 块级 auto 高度：容器高度必须等于它排好的子节点总高。\n   里层是 flex-wrap 容器（六个 100x60 的块，800 视口里一行放得下），\n   容器要是按「量出来的行数」而不是「排好的高度」算，下面的标记就会掉下去。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/1.4 monospace; }\n#card { margin: 12px; background: #16202b; }\n.tag { height: 20px; background: #2d6cdf; }\n#wrap { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; }\n.chip { width: 100px; height: 60px; display: flex; align-items: center; justify-content: center;\n  background: #2fbf71; color: #0b0f14; font: 700 18px/1 monospace; }\ncanvas { display: block; border: 1px solid #22303d; }\n",
+        "js": "// conformance case: block-auto-height\n// 只为一件事故障：块级容器的 auto 高度要等于排好的内容高度。\nglobalThis.__case = 'block-auto-height';\n(function run() {\n  globalThis.__ready = true;\n})();\n"
       }
     }
   ]
