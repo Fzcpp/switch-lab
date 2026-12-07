@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-07T11:43:00.899Z",
+  "updatedAt": "2026-12-07T11:56:44.250Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 37,
+  "passed": 32,
   "total": 43,
   "regressions": 0,
   "stale": 0,
@@ -70,9 +70,9 @@
     {
       "id": "background-clip",
       "built": true,
-      "pass": true,
-      "pixels": 0.0112,
-      "glyph": 0.0112,
+      "pass": false,
+      "pixels": 0.0437,
+      "glyph": 0.0437,
       "rects": 0,
       "compared": 3,
       "maxDelta": 0,
@@ -80,9 +80,12 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [],
-      "reason": "ok",
-      "paint": 0.0112,
+      "reasons": [
+        "pixels"
+      ],
+      "reason": "pixels · 已知残差：`background-clip: padding-box/content-box` 没按裁切区域画：三块都按 padding box 铺满，`.content` 那块 30px 内边距圈没有露出来（4.37%）",
+      "known": true,
+      "paint": 0.0437,
       "images": {
         "reference": "data/background-clip/reference.png",
         "adapted": "data/background-clip/adapted.png",
@@ -91,7 +94,7 @@
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"pad\"></div>\n<div class=\"content\"></div>\n<div class=\"normal\"></div>\n</body>\n</html>\n",
-        "css": "/* background-clip 的三种取值：背景色与背景图都受它裁切，border-box 会画到\n   边框下面，padding-box 停在边框内侧，content-box 只留内容区。 */\nbody { margin: 0; background: #0b0f14; }\n.pad, .content, .normal { width: 140px; height: 60px; margin: 14px; padding: 12px;\n  border: 8px solid #e6edf3; background-color: #ff9f43;\n  background-image: linear-gradient(#2d6cdf, #2d6cdf); }\n.pad { background-clip: padding-box; }\n.content { background-clip: content-box; }\n.normal { background-clip: border-box; }\n",
+        "css": "/* background-clip 的三种取值：背景色与背景图都受它裁切，border-box 会画到\n   边框下面，padding-box 停在边框内侧，content-box 只留内容区。 */\nbody { margin: 0; background: #0b0f14; }\n/* 内边距要够厚：content-box 的缺口就是这一圈 padding（约 2 万像素，4.4%），\n   太薄的话差异面积会落到 2% 阈值之下，变成假通过。 */\n.pad, .content, .normal { width: 200px; height: 90px; margin: 14px; padding: 30px;\n  border: 12px solid #e6edf3; background-color: #ff9f43;\n  background-image: linear-gradient(#2d6cdf, #2d6cdf); }\n.pad { background-clip: padding-box; }\n.content { background-clip: content-box; }\n.normal { background-clip: border-box; }\n",
         "js": "// conformance case: background-clip\nglobalThis.__case = \"background-clip\";\n"
       }
     },
@@ -182,9 +185,9 @@
     {
       "id": "box-shadow-inset",
       "built": true,
-      "pass": true,
-      "pixels": 0.0024,
-      "glyph": 0.0024,
+      "pass": false,
+      "pixels": 0.0689,
+      "glyph": 0.0689,
       "rects": 0,
       "compared": 2,
       "maxDelta": 0,
@@ -192,9 +195,12 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [],
-      "reason": "ok",
-      "paint": 0.0024,
+      "reasons": [
+        "pixels"
+      ],
+      "reason": "pixels · 已知残差：只画外阴影，`inset` 层被忽略：40px 实心内框在参考里存在，我们这版是纯色（6.89%）",
+      "known": true,
+      "paint": 0.0689,
       "images": {
         "reference": "data/box-shadow-inset/reference.png",
         "adapted": "data/box-shadow-inset/adapted.png",
@@ -203,7 +209,7 @@
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · box-shadow-inset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"></div>\n<div class=\"ring\"></div>\n</body>\n</html>\n",
-        "css": "/* 外阴影带扩散与偏移、内阴影贴着内边框画、多层阴影按声明顺序叠加。 */\nbody { margin: 0; background: #0b0f14; }\n.card { width: 140px; height: 70px; margin: 20px; background: #121a2a; border-radius: 8px;\n  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.7), 0 8px 14px rgba(45, 108, 223, 0.55); }\n.ring { width: 80px; height: 80px; margin: 20px; border-radius: 50%; background: #2fbf71;\n  box-shadow: 0 0 0 8px rgba(255, 159, 67, 0.65), inset 0 0 0 6px #0b0f14; }\n",
+        "css": "/* 外阴影带扩散与偏移、内阴影贴着内边框画、多层阴影按声明顺序叠加。 */\nbody { margin: 0; background: #0b0f14; }\n/* 内阴影用 40px 扩散画成实心内框：模糊的内阴影面积小、对比低，漏画时只有 0.2%\n   的差异，落到阈值之下。实心内框漏画则是 8% 的硬边差异。 */\n.card { width: 300px; height: 180px; margin: 20px; background: #e8eef6; border-radius: 10px;\n  box-shadow: inset 0 0 0 40px #2d6cdf, 0 8px 14px rgba(45, 108, 223, 0.55); }\n.ring { width: 80px; height: 80px; margin: 20px; border-radius: 50%; background: #2fbf71;\n  box-shadow: 0 0 0 8px rgba(255, 159, 67, 0.65), inset 0 0 0 6px #0b0f14; }\n",
         "js": "// conformance case: box-shadow-inset\nglobalThis.__case = \"box-shadow-inset\";\n"
       }
     },
@@ -266,9 +272,9 @@
     {
       "id": "css-vars",
       "built": true,
-      "pass": true,
-      "pixels": 0.009,
-      "glyph": 0.009,
+      "pass": false,
+      "pixels": 0.1624,
+      "glyph": 0.1624,
       "rects": 0,
       "compared": 4,
       "maxDelta": 0,
@@ -276,9 +282,12 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [],
-      "reason": "ok",
-      "paint": 0.009,
+      "reasons": [
+        "pixels"
+      ],
+      "reason": "pixels · 已知残差：自定义属性在编译期按整份 CSS 全局收集，没有元素级作用域：子元素覆盖 `--accent` 之后两张卡片变成同一颜色（16.24%）",
+      "known": true,
+      "paint": 0.1624,
       "images": {
         "reference": "data/css-vars/reference.png",
         "adapted": "data/css-vars/adapted.png",
@@ -287,7 +296,7 @@
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · css-vars</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"></div>\n<div class=\"card override\"></div>\n<div class=\"chain\"></div>\n<div class=\"shift\"></div>\n</body>\n</html>\n",
-        "css": "/* var() 的四种情形：带兜底、变量引用变量、子元素覆盖同名变量、\n   var 出现在 transform 里。 */\n:root { --pad: 12px; --accent: #2d6cdf; --chain: var(--accent); --dx: 24px; }\nbody { margin: 0; background: #0b0f14; }\n.card { width: 160px; margin: 12px; padding: var(--pad); background: var(--accent);\n  border-radius: var(--radius, 8px); }\n.override { --accent: #2fbf71; }\n.chain { width: 60px; height: 20px; margin: 12px; background: var(--chain); }\n.shift { width: 40px; height: 20px; margin: 12px; background: #ff9f43; transform: translateX(var(--dx)); }\n",
+        "css": "/* var() 的四种情形：带兜底、变量引用变量、子元素覆盖同名变量、\n   var 出现在 transform 里。 */\n:root { --pad: 12px; --accent: #2d6cdf; --chain: var(--accent); --dx: 24px; }\nbody { margin: 0; background: #0b0f14; }\n/* 卡片要够大：子元素覆盖 --accent 失效时，整张卡片的底色都不对（约 7 万像素），\n   小卡片会让这点差异落到 2% 阈值之下。 */\n.card { width: 400px; height: 160px; margin: 12px; padding: var(--pad); background: var(--accent);\n  border-radius: var(--radius, 8px); }\n.override { --accent: #2fbf71; }\n.chain { width: 60px; height: 20px; margin: 12px; background: var(--chain); }\n.shift { width: 40px; height: 20px; margin: 12px; background: #ff9f43; transform: translateX(var(--dx)); }\n",
         "js": "// conformance case: css-vars\nglobalThis.__case = \"css-vars\";\n"
       }
     },
@@ -346,7 +355,7 @@
         "rects",
         "structure"
       ],
-      "reason": "pixels + rects + structure · 已知残差：children 返回了全部子节点（含文本），DOM 规范只返回元素：首格因此缺失，后续格子整体上移，结构差 1 个节点",
+      "reason": "pixels + rects + structure · 已知残差：`children` 返回了全部子节点（含文本），规范只返回元素：首格缺失、后续整体上移",
       "known": true,
       "paint": 0.0587,
       "images": {
@@ -471,7 +480,7 @@
         "pixels",
         "rects"
       ],
-      "reason": "pixels + rects · 已知残差：未实现 float / clear：浮动盒仍按普通块堆叠，clear 也不换行",
+      "reason": "pixels + rects · 已知残差：未实现 `float` / `clear`：浮动盒仍按普通块堆叠，`clear` 也不换行",
       "known": true,
       "paint": 0.0337,
       "images": {
@@ -502,7 +511,7 @@
       "reasons": [
         "pixels"
       ],
-      "reason": "pixels · 已知残差：repeating-linear-gradient 未实现：条纹层退化成单色，paint 2.13%",
+      "reason": "pixels · 已知残差：`repeating-linear-gradient` 未实现：条纹层退化成单色",
       "known": true,
       "paint": 0.0213,
       "images": {
@@ -678,7 +687,7 @@
       "reasons": [
         "rects"
       ],
-      "reason": "rects · 已知残差：-webkit-line-clamp 属于明确未实现（properties.js 的 DEFERRED），三段文字没有截成两行",
+      "reason": "rects · 已知残差：`-webkit-line-clamp` 在 properties.js 里就是 DEFERRED：三段文字没有截成两行",
       "known": true,
       "paint": 0,
       "images": {
@@ -724,19 +733,22 @@
     {
       "id": "list-markers",
       "built": true,
-      "pass": true,
-      "pixels": 0.0001,
-      "glyph": 0.0012,
+      "pass": false,
+      "pixels": 0.0265,
+      "glyph": 0.0265,
       "rects": 0,
-      "compared": 6,
+      "compared": 7,
       "maxDelta": 0,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [],
-      "reason": "ok",
-      "paint": 0.0001,
+      "reasons": [
+        "pixels"
+      ],
+      "reason": "pixels · 已知残差：列表标记完全没画（`listStyleType` 在 DEFERRED）：reference 有圆点，我们这版直接是内容（2.65%）",
+      "known": true,
+      "paint": 0.0265,
       "images": {
         "reference": "data/list-markers/reference.png",
         "adapted": "data/list-markers/adapted.png",
@@ -744,8 +756,8 @@
         "diffNoText": "data/list-markers/diff-notext.png"
       },
       "source": {
-        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · list-markers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<ul class=\"disc\">\n  <li>第一项</li>\n  <li>第二项</li>\n</ul>\n<ol class=\"decimal\">\n  <li>甲</li>\n  <li>乙</li>\n</ol>\n</body>\n</html>\n",
-        "css": "/* 列表标记：disc 与 decimal 的标记画在内容盒左侧的 padding 区里，\n   列表项的块盒从 padding-inline-start 之后开始。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\nul, ol { margin: 12px; padding-left: 28px; }\n.disc { list-style-type: disc; }\n.decimal { list-style-type: decimal; }\nli { padding: 2px 0; }\n",
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · list-markers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<ul class=\"disc\">\n  <li>一</li>\n  <li>二</li>\n  <li>三</li>\n  <li>四</li>\n  <li>五</li>\n  <li>六</li>\n</ul>\n</body>\n</html>\n",
+        "css": "/* 列表标记：disc 与 decimal 的标记画在内容盒左侧的 padding 区里，\n   列表项的块盒从 padding-inline-start 之后开始。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n/* 标记只有 0.35em 大小：字号太小的话「完全没画标记」的差异面积会低于 2% 阈值，\n   变成假通过。这里把字号放大、行高压紧，让标记本身有 2% 以上的面积。 */\nul, ol { margin: 12px; padding-left: 140px; font-size: 150px; line-height: 0.6; }\n.disc { list-style-type: disc; }\n.decimal { list-style-type: decimal; }\nli { padding: 2px 0; }\n",
         "js": "// conformance case: list-markers\nglobalThis.__case = \"list-markers\";\n"
       }
     },
@@ -881,9 +893,9 @@
     {
       "id": "pseudo-content",
       "built": true,
-      "pass": true,
-      "pixels": 0.0016,
-      "glyph": 0.002,
+      "pass": false,
+      "pixels": 0.0781,
+      "glyph": 0.0785,
       "rects": 0,
       "compared": 2,
       "maxDelta": 0,
@@ -891,9 +903,12 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "worst": [],
-      "reasons": [],
-      "reason": "ok",
-      "paint": 0.0016,
+      "reasons": [
+        "pixels"
+      ],
+      "reason": "pixels · 已知残差：`::before` / `::after` 生成盒完全没画：装饰条、圆点、标签方块都缺（7.81%）",
+      "known": true,
+      "paint": 0.0781,
       "images": {
         "reference": "data/pseudo-content/reference.png",
         "adapted": "data/pseudo-content/adapted.png",
@@ -902,7 +917,7 @@
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · pseudo-content</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"flag\"></div>\n<div class=\"badge\">标签</div>\n</body>\n</html>\n",
-        "css": "/* ::before / ::after 生成盒：空 content 撑起装饰条、伪元素里的绝对定位\n   相对宿主定位、带文字的伪元素参与行内流。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n.flag { position: relative; width: 200px; height: 40px; margin: 12px; background: #121a2a; }\n.flag::before { content: \"\"; position: absolute; left: 0; top: 0; width: 16px; height: 40px; background: #2d6cdf; }\n.flag::after { content: \"\"; position: absolute; right: 8px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; }\n.badge { margin: 12px; padding-left: 18px; position: relative; width: 160px; }\n.badge::before { content: \"\"; position: absolute; left: 0; top: 6px; width: 10px; height: 10px; background: #ff9f43; }\n",
+        "css": "/* ::before / ::after 生成盒：空 content 撑起装饰条、伪元素里的绝对定位\n   相对宿主定位、带文字的伪元素参与行内流。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 13px/20px sans-serif; }\n/* 装饰条与圆点都放大：伪元素完全没画时差异只有 0.16%，低于 2% 阈值就成了\n   假通过。放大后漏画是 7% 以上的硬边差异。 */\n.flag { position: relative; width: 400px; height: 240px; margin: 12px; background: #121a2a; }\n.flag::before { content: \"\"; position: absolute; left: 0; top: 0; width: 120px; height: 240px; background: #2d6cdf; }\n.flag::after { content: \"\"; position: absolute; right: 24px; top: 72px; width: 96px; height: 96px; border-radius: 50%; background: #2fbf71; }\n.badge { margin: 12px; padding-left: 56px; position: relative; width: 320px; }\n.badge::before { content: \"\"; position: absolute; left: 0; top: 0; width: 40px; height: 40px; background: #ff9f43; }\n",
         "js": "// conformance case: pseudo-content\nglobalThis.__case = \"pseudo-content\";\n"
       }
     },
@@ -992,7 +1007,7 @@
         "pixels",
         "rects"
       ],
-      "reason": "pixels + rects · 已知残差：未实现 display: table / table-row / table-cell：单元格退化成块，列宽不再按内容取最大值",
+      "reason": "pixels + rects · 已知残差：未实现 `display: table` / `table-row` / `table-cell`：单元格退化成块，列宽不再按内容取最大值",
       "known": true,
       "paint": 0.0658,
       "images": {
