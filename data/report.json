@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T12:15:30.049Z",
+  "updatedAt": "2026-12-07T12:23:22.905Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 34,
-  "total": 44,
+  "passed": 35,
+  "total": 45,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -804,6 +804,34 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · margin-collapse</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"sibling\"><div class=\"a\"></div><div class=\"b\"></div></div>\n<div class=\"parent\"><div class=\"head\"></div></div>\n<div class=\"tail\"><div class=\"last\"></div></div>\n<div class=\"after\"></div>\n</body>\n</html>\n",
         "css": "/* 三种外边距合并：相邻兄弟取较大值（16 而不是 26）、子元素上外边距穿出\n   父盒（父盒 height:auto 且无 padding/border 时高度为 0）、末尾子元素的\n   下外边距不撑高父盒。 */\nbody { margin: 0; background: #0b0f14; }\n.sibling { width: 200px; margin: 12px; }\n.sibling .a { height: 20px; margin-bottom: 16px; background: #2d6cdf; }\n.sibling .b { height: 20px; margin-top: 10px; background: #2fbf71; }\n.parent { width: 200px; margin: 12px; background: #121a2a; }\n.parent .head { height: 16px; margin-top: 18px; background: #ff9f43; }\n.tail { width: 200px; margin: 12px; }\n.tail .last { height: 20px; margin-bottom: 24px; background: #b18cff; }\n.after { width: 200px; height: 10px; margin: 12px; background: #e6edf3; }\n",
         "js": "// conformance case: margin-collapse\nglobalThis.__case = \"margin-collapse\";\n"
+      }
+    },
+    {
+      "id": "media-query",
+      "built": true,
+      "pass": true,
+      "pixels": 0,
+      "glyph": 0,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0,
+      "images": {
+        "reference": "data/media-query/reference.png",
+        "adapted": "data/media-query/adapted.png",
+        "diff": "data/media-query/diff.png",
+        "diffNoText": "data/media-query/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · media-query</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"box wide-only\"></div>\n<div class=\"box narrow-only\"></div>\n<div class=\"box both\"></div>\n</body>\n</html>\n",
+        "css": "/* 视口 800x600 下三条查询：min-width 命中、max-width 不命中、带 and 的组合命中。\n   编译期按 --viewport 求值，所以「不该生效的那条」也必须真的不生效。 */\nbody { margin: 0; background: #0b0f14; }\n.box { width: 120px; height: 40px; margin: 12px; background: #2d6cdf; }\n@media (min-width: 600px) {\n  .wide-only { width: 200px; background: #2fbf71; }\n}\n@media (max-width: 500px) {\n  .narrow-only { width: 200px; background: #ff9f43; }\n}\n@media (orientation: landscape) and (min-width: 600px) {\n  .both { height: 80px; background: #b18cff; }\n}\n",
+        "js": "// conformance case: media-query\nglobalThis.__case = \"media-query\";\n"
       }
     },
     {
