@@ -54,6 +54,7 @@ function renderList() {
     // 已知残差不是回归：单独一种颜色，免得和待修项混在一起。
     const markState = item.pass ? 'pass' : (item.known ? 'known' : 'fail');
     button.innerHTML = '<span class="mark ' + markState + '"></span>'
+      + '<span class="idx">#' + (item.number == null ? '?' : item.number) + '</span>'
       + '<span class="name">' + item.id + '</span>'
       + '<span class="num">' + paint + '</span>';
     button.addEventListener('click', () => select(item.id));
@@ -86,7 +87,7 @@ function renderDetail() {
     '<h3>' + key + '</h3><pre>' + escapeHtml(source[key]) + '</pre>').join('');
   detail.innerHTML = [
     '<div class="head">',
-    '<h2>' + item.id + '</h2>',
+    '<h2>' + (item.number == null ? '' : '#' + item.number + ' ') + item.id + '</h2>',
     '<span class="verdict ' + (item.pass ? 'pass' : item.known ? 'known' : 'fail') + '">'
       + (item.pass ? '通过' : item.known ? '已知残差' : '未通过') + '</span>',
     '<span class="note">' + (item.reason && item.reason !== 'ok' ? item.reason : '矩形、文本与结构全部命中') + '</span>',

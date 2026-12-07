@@ -56,6 +56,7 @@ body {
 .item .mark.pass { background: var(--pass); }
 .item .mark.fail { background: var(--fail); }
 .item .mark.known { background: var(--warn); }
+.item .idx { color: var(--dim); font-size: 11px; min-width: 26px; text-align: right; font-variant-numeric: tabular-nums; }
 .item .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .item .num { font-size: 11px; color: var(--dim); }
 .detail { overflow-y: auto; padding: 18px 20px 32px; }
