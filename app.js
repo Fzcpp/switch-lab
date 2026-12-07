@@ -89,6 +89,9 @@ function renderDetail() {
     '<div class="tabs">' + tabs + '</div>',
     '<div class="shot ' + (state.view.startsWith('diff') ? 'diff' : '') + '">'
       + (src ? '<img alt="' + item.id + ' ' + state.view + '" src="' + src + '">' : '') + '</div>',
+    state.view.startsWith('diff') && item.paint === 0
+      ? '<p class="hint">这一例的差异图是空白的：参考版与适配版逐像素一致。</p>'
+      : '',
     '<div class="grid">',
     metric('paint 像素差', pct(item.paint), item.paint > 0.02 ? 'warn' : 'good'),
     metric('glyph 整帧差', pct(item.glyph)),
