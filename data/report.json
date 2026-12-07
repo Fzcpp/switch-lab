@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:58:35.865Z",
+  "updatedAt": "2026-12-07T15:09:25.758Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -296,7 +296,7 @@
       "built": true,
       "pass": true,
       "pixels": 0,
-      "glyph": 0.0018,
+      "glyph": 0.0005,
       "rects": 0,
       "compared": 8,
       "maxDelta": 0.5,
