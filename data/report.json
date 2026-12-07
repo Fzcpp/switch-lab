@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T17:12:13.359Z",
+  "updatedAt": "2026-12-07T17:21:12.995Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 54,
-  "total": 57,
+  "passed": 55,
+  "total": 59,
   "regressions": 0,
   "stale": 0,
   "cases": [
@@ -1695,6 +1695,67 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-cell-flex</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tbl\">\n  <div class=\"tr\">\n    <div class=\"td\">名字</div>\n    <div class=\"td wide\"><div class=\"row\"><i class=\"ico\"></i><span class=\"txt\">逐帧稳定的说明文字 会折成两行</span></div></div>\n    <div class=\"td num\">12</div>\n  </div>\n  <div class=\"tr\">\n    <div class=\"td\">短</div>\n    <div class=\"td wide\"><div class=\"row\"><i class=\"ico\"></i><span class=\"txt\">短</span></div></div>\n    <div class=\"td num\">7</div>\n  </div>\n</div>\n</body>\n</html>\n",
         "css": "/* 表格单元格里放 flex 行：列宽由单元格内容的 max-content 决定，而单元格的\n   max-content 来自 flex 行（图标 + 可换行文字），两条链路必须接上。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.tbl { display: table; width: 380px; margin: 12px; }\n.tr { display: table-row; }\n.td { display: table-cell; padding: 6px; vertical-align: top; background: #2d6cdf; }\n.td.wide { background: #2fbf71; }\n.td.num { background: #b18cff; text-align: right; }\n.row { display: flex; align-items: flex-start; gap: 6px; }\n.ico { flex: none; width: 8px; height: 8px; margin-top: 4px; background: #0b0f14; }\n.txt { flex: 1; min-width: 0; }\n",
         "js": "// conformance case: table-cell-flex\nglobalThis.__case = 'table-cell-flex';\n"
+      }
+    },
+    {
+      "number": 58,
+      "id": "ui-controls",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0003,
+      "glyph": 0.0017,
+      "rects": 0,
+      "compared": 28,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0003,
+      "images": {
+        "reference": "data/ui-controls/reference.png",
+        "adapted": "data/ui-controls/adapted.png",
+        "diff": "data/ui-controls/diff.png",
+        "diffNoText": "data/ui-controls/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-controls</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"panel\">\n  <div class=\"row\"><button class=\"btn primary\">开始游戏</button><button class=\"btn ghost\">设置</button><button class=\"btn\" disabled>已禁用</button></div>\n  <div class=\"switch is-on\"><i class=\"knob\"></i></div>\n  <div class=\"tabs\"><span class=\"tab is-active\">排行</span><span class=\"tab\">成就</span></div>\n  <div class=\"bar\"><i class=\"fill\"></i></div>\n  <label class=\"check\"><input type=\"checkbox\" id=\"c1\" checked><span>音效</span></label>\n  <label class=\"check\"><input type=\"checkbox\" id=\"c2\"><span>震动</span></label>\n  <div class=\"badge\">7</div>\n</div>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
+        "css": "/* 常见控件都用元素搭出来（按钮/开关/标签页/进度条/复选框/角标）。\n   面板本身用纵向 flex 排：不引入 inline 行盒与基线游戏，让这个用例只考控件本身。\n   复选框用 appearance: none 去掉系统控件，两侧才都是我们画的方块。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.panel { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 12px; width: 420px; }\n.row { display: flex; gap: 8px; }\n.btn { display: block; padding: 8px 14px; border: 0; border-radius: 8px;\n  background: #1b2632; color: #cfe3f5; font: 700 13px/16px monospace; }\n.btn.primary { background: #2d6cdf; color: #ffffff; }\n.btn.ghost { background: transparent; border: 1px solid #2d3f52; }\n.btn:disabled { background: #16202b; color: #4b5a6b; }\n.switch { position: relative; display: block; width: 44px; height: 24px; border-radius: 12px; background: #1b2632; }\n.switch.is-on { background: #2fbf71; }\n.switch .knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;\n  background: #e8eef6; }\n.switch.is-on .knob { left: 23px; }\n.tabs { display: flex; gap: 6px; }\n.tab { display: block; padding: 6px 12px; border-radius: 8px; background: #16202b; color: #8fa3b8; }\n.tab.is-active { background: #35e0ff; color: #0b0f14; }\n.bar { display: block; width: 240px; height: 10px; border-radius: 5px; background: #1b2632; }\n.bar .fill { display: block; width: 62%; height: 10px; border-radius: 5px; background: #ffb03a; }\n.check { display: flex; align-items: center; gap: 6px; }\n.check input { appearance: none; -webkit-appearance: none; width: 14px; height: 14px;\n  border: 1px solid #4b5a6b; border-radius: 4px; background: #0b0f14; }\n.check input:checked { background: #2fbf71; border-color: #2fbf71; }\n.badge { display: block; padding: 2px 8px; border-radius: 999px; background: #ff6b6b; color: #0b0f14; font-weight: 700; }\n",
+        "js": "// conformance case: ui-controls\n// 控件外观靠 CSS（两侧逐像素比），状态语义靠断言画格子：:checked / :disabled 的\n// 属性反射、显式状态类、标签页的 aria 状态。\nglobalThis.__case = 'ui-controls';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n  const c1 = document.getElementById('c1');\n  const c2 = document.getElementById('c2');\n  const disabled = document.querySelector('button[disabled]');\n\n  check('1 checked-attr', c1.hasAttribute('checked') && c1.getAttribute('checked') !== null);\n  check('2 checked-prop', c1.checked === true);\n  check('3 unchecked', c2.checked === false && !c2.hasAttribute('checked'));\n  check('4 disabled', !!disabled && disabled.disabled === true && disabled.hasAttribute('disabled'));\n  check('5 switch-class', !!document.querySelector('.switch.is-on'));\n  check('6 tabs', document.querySelectorAll('.tab').length === 2\n    && document.querySelector('.tab.is-active').textContent === '排行');\n  check('7 progress', Math.round(document.querySelector('.bar .fill').getBoundingClientRect().width) === 149);\n  check('8 toggle', (function () { c2.checked = true; return c2.checked === true && c2.hasAttribute('checked'); })());\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
+      }
+    },
+    {
+      "number": 59,
+      "id": "ui-animation",
+      "built": true,
+      "pass": false,
+      "pixels": 0.1183,
+      "glyph": 0.124,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [
+        "pixels"
+      ],
+      "reason": "pixels · 已知残差：CSS keyframes 不渲染：@keyframes 只被编译进产物，布局与绘制都没有人应用它。paused + animation-delay:-0.5s 时参考渲染 0.5s 那一帧（pulse 28×28、slide 位移 60px），我们保持基态（40×40、位移 0），像素差 11.8%。",
+      "known": true,
+      "paint": 0.1183,
+      "images": {
+        "reference": "data/ui-animation/reference.png",
+        "adapted": "data/ui-animation/adapted.png",
+        "diff": "data/ui-animation/diff.png",
+        "diffNoText": "data/ui-animation/diff-notext.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-animation</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <i class=\"pulse\" id=\"pulse\"></i>\n  <i class=\"slide\" id=\"slide\"></i>\n</div>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
+        "css": "/* UI 动画：keyframes 用 animation-play-state: paused + 负 delay 钉在固定帧，\n   两侧都该渲染 0.5s 那一帧；driven 由 rAF 用冻结的 performance.now() 算位置。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 12px/16px monospace; }\n.stage { position: relative; margin: 16px; width: 420px; height: 120px; background: #111a24; }\n.pulse { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; background: #ffb03a;\n  animation: pulse 1s linear infinite; animation-play-state: paused; animation-delay: -0.5s; }\n@keyframes pulse { 0% { transform: scale(0.4); opacity: 0.2; } 100% { transform: scale(1); opacity: 1; } }\n.slide { position: absolute; left: 100px; top: 16px; width: 30px; height: 40px; background: #2d6cdf;\n  animation: slide 1s linear infinite; animation-play-state: paused; animation-delay: -0.5s; }\n@keyframes slide { from { transform: translateX(0); } to { transform: translateX(120px); } }\n.cell { display: inline-flex; align-items: center; justify-content: center; width: 100px; height: 120px;\n  color: #0b0f14; font: 700 22px/1 monospace; }\n.cell.ok { background: #2fbf71; }\n.cell.bad { background: #e04343; }\n#cells { margin: 0 16px; }\n",
+        "js": "// conformance case: ui-animation\n// UI 动画的声明与帧：keyframes 用 animation-play-state: paused + 负 delay 钉在 0.5s，\n// 参考会渲染那一帧（pulse 缩到 0.7、slide 位移 60px）。断言同时看「声明」与「渲染结果」，\n// 后者是判定这个机制有没有真的跑起来的唯一办法。\nglobalThis.__case = 'ui-animation';\n(function run() {\n  const cells = document.getElementById('cells');\n  const stage = document.querySelector('.stage');\n  const pulse = document.getElementById('pulse');\n  const slide = document.getElementById('slide');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1-3：声明本身（两侧的计算样式应当一致）。\n  const pulseStyle = getComputedStyle(pulse);\n  check('1 animation-name', pulseStyle.animationName === 'pulse');\n  check('2 play-state', pulseStyle.animationPlayState === 'paused');\n  check('3 delay', pulseStyle.animationDelay === '-0.5s');\n\n  // 4-5：帧是否真的应用（这一条才是机制本身）。\n  const stageBox = stage.getBoundingClientRect();\n  const slideBox = slide.getBoundingClientRect();\n  check('4 keyframe-transform', Math.round(slideBox.left - stageBox.left) === 160);\n  check('5 keyframe-scale', Math.round(pulse.getBoundingClientRect().width) === 28);\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
       }
     }
   ]
