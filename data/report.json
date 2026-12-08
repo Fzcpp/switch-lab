@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T06:02:45.721Z",
+  "updatedAt": "2026-12-08T06:22:41.150Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,7 +11,7 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 61,
+  "passed": 62,
   "total": 62,
   "v1": {
     "passed": 56,
@@ -156,7 +156,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 2,
+      "blob": 1,
       "ink": 0,
       "rects": 0,
       "compared": 9,
@@ -782,8 +782,8 @@
       "number": 24,
       "pass": true,
       "reason": null,
-      "paint": 0.0006,
-      "blob": 1,
+      "paint": 0,
+      "blob": 0,
       "ink": 0,
       "rects": 0,
       "compared": 5,
@@ -2001,10 +2001,10 @@
     {
       "id": "inline-linebox",
       "number": 61,
-      "pass": false,
-      "reason": "blob",
-      "paint": 0.0002,
-      "blob": 100,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 14,
       "ink": 0,
       "rects": 0,
       "compared": 13,
