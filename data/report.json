@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T07:09:49.287Z",
+  "updatedAt": "2026-12-08T07:29:52.665Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,7 +11,7 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 61,
+  "passed": 62,
   "total": 62,
   "v1": {
     "passed": 56,
@@ -1275,10 +1275,10 @@
     {
       "id": "pseudo-content",
       "number": 39,
-      "pass": false,
-      "reason": "blob",
+      "pass": true,
+      "reason": null,
       "paint": 0,
-      "blob": 19,
+      "blob": 0,
       "ink": 0,
       "rects": 0,
       "compared": 5,
