@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T15:38:12.645Z",
+  "updatedAt": "2026-12-08T15:55:11.178Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 85,
-  "total": 85,
+  "passed": 86,
+  "total": 86,
   "cases": [
     {
       "id": "absolute-inset",
@@ -2137,6 +2137,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · opacity-group</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"panel\">\n  <div class=\"dim\">\n    <div class=\"box\"></div>\n    <span class=\"label\">未解锁</span>\n  </div>\n</div>\n</body>\n</html>\n",
         "css": "/* 元素 opacity 是**整组**合成：祖先的 .42 会一路乘到子元素上。\n   羊了个羊的锁定关卡卡是 .level-card:disabled { opacity: .42 }，\n   卡里的文字与徽标都该一起变淡。只在元素自己的盒上乘、不传给子树时，\n   卡的背景看起来一样（单层 alpha 相乘等价），但文字与徽标仍是全亮——\n   实测 typora 的锁定卡文字差 119/255。 */\nbody { margin: 0; background: #0b0f14; }\n.panel {\n  position: absolute; left: 40px; top: 40px; width: 400px; height: 200px;\n  background: rgb(27, 43, 36); padding: 20px;\n}\n.dim { opacity: .42; }\n.box { width: 160px; height: 48px; background: #a6e15c; }\n.label { display: block; margin-top: 12px; color: #e8f5c8; font: 700 20px \"Segoe UI\", sans-serif; }\n",
         "js": "// conformance case: opacity-group\nglobalThis.__case = \"opacity-group\";\n"
+      }
+    },
+    {
+      "id": "br-line-break",
+      "number": 86,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0.03,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/br-line-break/reference.png?v=62f7c0b8f8",
+        "typora": "data/br-line-break/typora.png?v=acc8db5671",
+        "typoraDiff": "data/br-line-break/typora-diff.png?v=84a636429b"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · br-line-break</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"hint\">点亮的牌才能拿 · <kbd>1</kbd> 提示 · <kbd>2</kbd> 撤回 · <kbd>Esc</kbd> 暂停<br>顶栏「俯视 / 3D」可切换视角：3D 模式拖动旋转、滚轮缩放。</p>\n<p class=\"short\">第一行<br>第二行</p>\n</body>\n</html>\n",
+        "css": "/* <br> 是**强制换行**：它把行内内容切成两个行盒，之后的内容必须另起一行。\n   羊了个羊的提示行正是 .hint-line 里夹了一个 <br>（「…暂停<br>顶栏「俯视 / 3D」…」）。\n   不认 <br> 时两句话接成一长串、换行点整个跑掉：实测该行带差 8142px，\n   占整页差异的 1% 以上。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.hint { width: 720px; margin: 40px auto 0; font: 400 12px \"Segoe UI\", sans-serif; line-height: 1.6; text-align: center; color: #9fb0a8; }\nkbd { font: 700 11px \"Segoe UI\", sans-serif; padding: 1px 5px; border-radius: 5px; background: #1b2a24; color: #cfe3d6; }\n.short { width: 720px; margin: 24px auto 0; font: 700 16px \"Segoe UI\", sans-serif; text-align: center; }\n",
+        "js": "// conformance case: br-line-break\nglobalThis.__case = \"br-line-break\";\n"
       }
     }
   ]
