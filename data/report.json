@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:00:25.664Z",
+  "updatedAt": "2026-12-08T15:38:12.645Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 83,
-  "total": 83,
+  "passed": 85,
+  "total": 85,
   "cases": [
     {
       "id": "absolute-inset",
@@ -2087,6 +2087,56 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · border-shorthand-size</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"><p>边框简写</p></div>\n</body>\n</html>\n",
         "css": "/* `border: 2px solid` 是简写：展开成四条边后，盒子的宽高要把边框算进去。\n   只留简写时布局内核按 borderTopWidth 读不到边框，盒子比 Chrome 小 4px\n   （羊了个羊的按钮 129×50 而非 131×52，卡片高度跟着错）。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.card { margin: 30px; padding: 12px 18px; border: 2px solid #a6e15c; border-radius: 10px; font: 15px/1.5 sans-serif; width: 240px; }\n.card p { margin: 0; }\n",
         "js": "// conformance case: border-shorthand-size\nglobalThis.__case = \"border-shorthand-size\";\n"
+      }
+    },
+    {
+      "id": "alpha-over-backdrop",
+      "number": 84,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/alpha-over-backdrop/reference.png?v=e573ca932d",
+        "typora": "data/alpha-over-backdrop/typora.png?v=e573ca932d",
+        "typoraDiff": "data/alpha-over-backdrop/typora-diff.png?v=62b4fc982b"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · alpha-over-backdrop</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"backdrop\">\n  <div class=\"soft a\"></div>\n  <div class=\"soft b\"></div>\n  <div class=\"soft stack\"><div class=\"inner\"></div></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 半透明背景必须叠在**自己的 backdrop** 上，而不是页面底色。\n   羊了个羊的关卡卡是 rgba(166,225,92,.18) 叠在 .menu-screen(rgba(5,14,12,.38)) 上，\n   backdrop 是暗绿 (27,43,36)。若合成时漏掉 backdrop、或把已被覆盖的底当白的算，\n   卡片整片会偏暗：实测 typora 卡内每像素差 (8,12,10)，蓝通道贡献恰好为 0。\n   两处同时考：单层（.18 / .38 两个 alpha）与两层嵌套（.18 上叠 .25 白）。 */\nbody { margin: 0; background: #0b0f14; }\n.backdrop {\n  position: absolute; left: 40px; top: 40px; width: 320px; height: 240px;\n  background: rgb(27, 43, 36);\n}\n.soft { position: absolute; }\n.soft.a { left: 40px; top: 40px; width: 130px; height: 60px; background: rgba(166, 225, 92, .18); }\n.soft.b { left: 40px; top: 140px; width: 130px; height: 60px; background: rgba(166, 225, 92, .38); }\n.soft.stack { left: 200px; top: 40px; width: 90px; height: 160px; background: rgba(166, 225, 92, .18); }\n.soft.stack .inner { position: absolute; left: 12px; top: 12px; width: 66px; height: 50px; background: rgba(255, 255, 255, .25); }\n",
+        "js": "// conformance case: alpha-over-backdrop\nglobalThis.__case = \"alpha-over-backdrop\";\n"
+      }
+    },
+    {
+      "id": "opacity-group",
+      "number": 85,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/opacity-group/reference.png?v=1482581158",
+        "typora": "data/opacity-group/typora.png?v=692853b4aa",
+        "typoraDiff": "data/opacity-group/typora-diff.png?v=8a332b34ab"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · opacity-group</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"panel\">\n  <div class=\"dim\">\n    <div class=\"box\"></div>\n    <span class=\"label\">未解锁</span>\n  </div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 元素 opacity 是**整组**合成：祖先的 .42 会一路乘到子元素上。\n   羊了个羊的锁定关卡卡是 .level-card:disabled { opacity: .42 }，\n   卡里的文字与徽标都该一起变淡。只在元素自己的盒上乘、不传给子树时，\n   卡的背景看起来一样（单层 alpha 相乘等价），但文字与徽标仍是全亮——\n   实测 typora 的锁定卡文字差 119/255。 */\nbody { margin: 0; background: #0b0f14; }\n.panel {\n  position: absolute; left: 40px; top: 40px; width: 400px; height: 200px;\n  background: rgb(27, 43, 36); padding: 20px;\n}\n.dim { opacity: .42; }\n.box { width: 160px; height: 48px; background: #a6e15c; }\n.label { display: block; margin-top: 12px; color: #e8f5c8; font: 700 20px \"Segoe UI\", sans-serif; }\n",
+        "js": "// conformance case: opacity-group\nglobalThis.__case = \"opacity-group\";\n"
       }
     }
   ]
