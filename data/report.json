@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:46:31.487Z",
+  "updatedAt": "2026-12-08T13:04:02.884Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 78,
-  "total": 78,
+  "passed": 79,
+  "total": 79,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1962,6 +1962,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · absolute-shrink</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <span class=\"badge\">热点</span>\n</div>\n</body>\n</html>\n",
         "css": "/* 绝对定位 + 只给 right 时，宽度是 shrink-to-fit，不是包含块整宽。\n   羊了个羊的关卡卡徽标（.level-card .badge）就是 `top:-8px; right:6px`：\n   按整宽算的话徽标会变成横贯卡片的长条，`right` 也就白写了。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.wrap { position: relative; width: 300px; height: 80px; margin: 40px; background: #1a2430; border-radius: 12px; }\n.badge {\n  position: absolute; top: -8px; right: 6px; padding: 2px 7px; border-radius: 8px;\n  background: #a6e15c; color: #10200f; font-size: 10px; font-weight: 800; line-height: 1.2;\n}\n",
         "js": "// conformance case: absolute-shrink\nglobalThis.__case = \"absolute-shrink\";\n"
+      }
+    },
+    {
+      "id": "emoji-line",
+      "number": 79,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 3,
+      "ink": 0,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/emoji-line/reference.png?v=8b4cb36ad3",
+        "typora": "data/emoji-line/typora.png?v=cd0f2995f7",
+        "typoraDiff": "data/emoji-line/typora-diff.png?v=bb6e032d17"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · emoji-line</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"><small>🔒 未解锁</small></div>\n</body>\n</html>\n",
+        "css": "/* 行文本要按**码点**切，不是 UTF-16 下标：emoji 是代理对，按 JS 下标切会少一个字。\n   羊了个羊的关卡卡副标题是 `🔒 未解锁`，切错就显示成「🔒 未解」。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.card { width: 160px; margin: 40px; padding: 14px; background: #1a2430; border-radius: 12px; text-align: center; }\n.card small { display: block; color: #a8bdb2; font-size: 12px; line-height: 1.4; }\n",
+        "js": "// conformance case: emoji-line\nglobalThis.__case = \"emoji-line\";\n"
       }
     }
   ]
