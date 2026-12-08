@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:04:02.884Z",
+  "updatedAt": "2026-12-08T13:33:12.029Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 79,
-  "total": 79,
+  "passed": 81,
+  "total": 81,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1987,6 +1987,56 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · emoji-line</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"><small>🔒 未解锁</small></div>\n</body>\n</html>\n",
         "css": "/* 行文本要按**码点**切，不是 UTF-16 下标：emoji 是代理对，按 JS 下标切会少一个字。\n   羊了个羊的关卡卡副标题是 `🔒 未解锁`，切错就显示成「🔒 未解」。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.card { width: 160px; margin: 40px; padding: 14px; background: #1a2430; border-radius: 12px; text-align: center; }\n.card small { display: block; color: #a8bdb2; font-size: 12px; line-height: 1.4; }\n",
         "js": "// conformance case: emoji-line\nglobalThis.__case = \"emoji-line\";\n"
+      }
+    },
+    {
+      "id": "margin-auto-center",
+      "number": 80,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/margin-auto-center/reference.png?v=87b62888a2",
+        "typora": "data/margin-auto-center/typora.png?v=79ed56f633",
+        "typoraDiff": "data/margin-auto-center/typora-diff.png?v=1598598530"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · margin-auto-center</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\"><p class=\"lead\">居中的一段说明文字，宽度被 max-width 限制。</p></div>\n</body>\n</html>\n",
+        "css": "/* `margin-left/right: auto` 于定宽/受限宽的块级盒 = 水平居中（CSS 2.1 §10.3.3）。\n   羊了个羊的 .tagline 是 `max-width:540px; margin:0 auto`：不居中就整体贴左。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.wrap { width: 700px; margin: 40px; background: #1a2430; padding: 10px 0; }\n.lead { max-width: 540px; margin: 0 auto; font: 15px/1.6 sans-serif; text-align: center; }\n",
+        "js": "// conformance case: margin-auto-center\nglobalThis.__case = \"margin-auto-center\";\n"
+      }
+    },
+    {
+      "id": "grid-gap",
+      "number": 81,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 3,
+      "ink": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/grid-gap/reference.png?v=2148098344",
+        "typora": "data/grid-gap/typora.png?v=5587542c94",
+        "typoraDiff": "data/grid-gap/typora-diff.png?v=aad452de06"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid-gap</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\"><i>1</i><i>2</i><i>3</i><i>4</i></div>\n</body>\n</html>\n",
+        "css": "/* `gap: 10px` 是 row-gap / column-gap 的简写；不展开，轨道宽度就按「不含间距」分配，\n   四列各宽 7.5px（羊了个羊关卡卡 171 vs 163）。 */\nbody { margin: 0; background: #0b0f14; }\n.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 600px; margin: 20px; }\n.grid i { display: block; height: 40px; background: #2d6cdf; border-radius: 6px; }\n",
+        "js": "// conformance case: grid-gap\nglobalThis.__case = \"grid-gap\";\n"
       }
     }
   ]
