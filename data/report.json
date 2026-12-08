@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-07T19:10:24.366Z",
+  "updatedAt": "2026-12-08T05:12:09.088Z",
   "viewport": {
     "width": 800,
     "height": 600
   },
   "tolerance": 3,
   "maxRatio": 0.02,
-  "passed": 55,
-  "total": 60,
-  "regressions": 0,
+  "passed": 56,
+  "total": 62,
+  "regressions": 1,
   "stale": 0,
   "typora": {
-    "passed": 0,
-    "total": 60,
-    "regressions": 60
+    "passed": 62,
+    "total": 62,
+    "regressions": 0
   },
   "cases": [
     {
@@ -48,16 +48,16 @@
         "js": "// conformance case: absolute inset\nglobalThis.__case = 'absolute-inset';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0292,
-        "glyph": 0.0292,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 6,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 5,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -92,16 +92,16 @@
         "js": "// conformance case: box-sizing\nglobalThis.__case = 'box-sizing';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0075,
-        "glyph": 0.0085,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -136,16 +136,16 @@
         "js": "// conformance case: flex-shrink\nglobalThis.__case = 'flex-shrink';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0225,
-        "glyph": 0.0225,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 3,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -180,16 +180,16 @@
         "js": "// conformance case: grid tracks\nglobalThis.__case = 'grid-tracks';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0216,
-        "glyph": 0.0216,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 6,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -224,16 +224,16 @@
         "js": "// conformance case: inline boxes\nglobalThis.__case = 'inline-boxes';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0001,
-        "glyph": 0.0031,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
-        "maxDelta": 0,
+        "compared": 9,
+        "maxDelta": 0.02,
         "text": 0,
-        "onlyReference": 8,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -268,16 +268,16 @@
         "js": "// conformance case: min/max/clamp\nglobalThis.__case = 'min-max-clamp';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0504,
-        "glyph": 0.0508,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 6,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 5,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -312,16 +312,16 @@
         "js": "// conformance case: percentage height\nglobalThis.__case = 'percentage-height';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0956,
-        "glyph": 0.1011,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -356,16 +356,16 @@
         "js": "// conformance case: radius & shadow\nglobalThis.__case = 'radius-shadow';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0216,
-        "glyph": 0.0216,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 6,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 5,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -400,16 +400,16 @@
         "js": "// conformance case: inline-baseline\nglobalThis.__case = 'inline-baseline';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0044,
-        "glyph": 0.0121,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 9,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 8,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -444,16 +444,16 @@
         "js": "// conformance case: text-indent\nglobalThis.__case = 'text-indent';\n"
       },
       "typora": {
-        "pass": false,
+        "pass": true,
         "paint": 0,
-        "glyph": 0.0064,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 3,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 2,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -488,16 +488,16 @@
         "js": "// conformance case: text mechanics\nglobalThis.__case = 'text-mechanics';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.001,
-        "glyph": 0.0094,
+        "pass": true,
+        "paint": 0.0001,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 6,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 5,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -532,16 +532,16 @@
         "js": "// conformance case: text-overflow\nglobalThis.__case = 'text-overflow';\n"
       },
       "typora": {
-        "pass": false,
+        "pass": true,
         "paint": 0,
-        "glyph": 0.0035,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 4,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 3,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -576,16 +576,16 @@
         "js": "// conformance case: overflow-clip\nglobalThis.__case = 'overflow-clip';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.1004,
-        "glyph": 0.1004,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -620,16 +620,16 @@
         "js": "// conformance case: z-index\nglobalThis.__case = 'z-index';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.059,
-        "glyph": 0.059,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 6,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 5,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -664,16 +664,16 @@
         "js": "// conformance case: background-layers\nglobalThis.__case = 'background-layers';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0656,
-        "glyph": 0.0656,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 3,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 2,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -708,16 +708,16 @@
         "js": "// conformance case: border-sides\nglobalThis.__case = 'border-sides';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.014,
-        "glyph": 0.014,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -752,16 +752,16 @@
         "js": "// conformance case: transform-bounds\nglobalThis.__case = 'transform-bounds';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0437,
-        "glyph": 0.0437,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 7,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 6,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -796,16 +796,16 @@
         "js": "// conformance case: flex-wrap-rows\nglobalThis.__case = 'flex-wrap-rows';\n"
       },
       "typora": {
-        "pass": false,
+        "pass": true,
         "paint": 0,
-        "glyph": 0.0015,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 6,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 3,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -840,16 +840,16 @@
         "js": "// conformance case: inline-flex-trim\nglobalThis.__case = 'inline-flex-trim';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0001,
-        "glyph": 0.0022,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 9,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 8,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -884,16 +884,16 @@
         "js": "// conformance case: line-height-normal\nglobalThis.__case = 'line-height-normal';\n"
       },
       "typora": {
-        "pass": false,
+        "pass": true,
         "paint": 0,
-        "glyph": 0.0051,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 9,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 8,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -928,16 +928,16 @@
         "js": "// conformance case: transform-units\nglobalThis.__case = 'transform-units';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0093,
-        "glyph": 0.0237,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
-        "maxDelta": 0,
+        "compared": 9,
+        "maxDelta": 0.02,
         "text": 0,
-        "onlyReference": 8,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -972,16 +972,16 @@
         "js": "// conformance case: whitespace & align\nglobalThis.__case = 'whitespace-align';\n"
       },
       "typora": {
-        "pass": false,
+        "pass": true,
         "paint": 0,
-        "glyph": 0.0053,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1016,16 +1016,16 @@
         "js": "// conformance case: webgl-context\nglobalThis.__case = 'webgl-context';\n(function draw() {\n  const canvas = document.getElementById('gl');\n  const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');\n  if (!gl) return;\n  // A 2D canvas standing in for a game-generated texture.\n  const source = document.createElement('canvas');\n  source.width = 4;\n  source.height = 4;\n  const sctx = source.getContext('2d');\n  sctx.fillStyle = '#ffb03a';\n  sctx.fillRect(0, 0, 4, 4);\n  sctx.fillStyle = '#48c0e8';\n  sctx.fillRect(0, 0, 2, 2);\n  const texture = gl.createTexture();\n  gl.bindTexture(gl.TEXTURE_2D, texture);\n  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);\n  const vs = gl.createShader(gl.VERTEX_SHADER);\n  gl.shaderSource(vs, 'attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }');\n  gl.compileShader(vs);\n  const fs = gl.createShader(gl.FRAGMENT_SHADER);\n  // dFdx is what broke when the renderer believed it had WebGL1.\n  gl.shaderSource(fs, '#version 300 es\\nprecision mediump float; in vec2 v; out vec4 o; void main(){ float d = dFdx(v.x) + dFdy(v.y); o = vec4(v, 0.6 + d, 1.0); }');\n  gl.compileShader(fs);\n  if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) return;\n  const program = gl.createProgram();\n  gl.attachShader(program, vs);\n  gl.attachShader(program, fs);\n  gl.linkProgram(program);\n  gl.useProgram(program);\n  const buffer = gl.createBuffer();\n  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);\n  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.8, -0.8, 0.8, -0.8, 0.0, 0.8]), gl.STATIC_DRAW);\n  const loc = gl.getAttribLocation(program, 'p');\n  gl.enableVertexAttribArray(loc);\n  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);\n  gl.clearColor(0.04, 0.06, 0.08, 1);\n  gl.clear(gl.COLOR_BUFFER_BIT);\n  gl.drawArrays(gl.TRIANGLES, 0, 3);\n})();\n"
       },
       "typora": {
-        "pass": false,
+        "pass": true,
         "paint": 0,
-        "glyph": 0,
-        "rects": 1,
-        "compared": 1,
-        "maxDelta": 478,
+        "glyph": null,
+        "rects": 0,
+        "compared": 2,
+        "maxDelta": 0,
         "text": 0,
         "onlyReference": 0,
         "onlyAdapted": 0,
-        "reason": "rects"
+        "reason": null
       }
     },
     {
@@ -1060,16 +1060,16 @@
         "js": "// conformance case: background-sizing\nglobalThis.__case = 'background-sizing';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.08,
-        "glyph": 0.08,
+        "pass": true,
+        "paint": 0.0006,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1104,16 +1104,16 @@
         "js": "// conformance case: dom-runtime\nglobalThis.__case = 'dom-runtime';\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  // innerHTML on a runtime node\n  const card = document.createElement('div');\n  card.className = 'card';\n  card.innerHTML = '<i class=\"icon\">a</i><span class=\"label\">运行时构建</span>';\n  host.appendChild(card);\n  // insertAdjacentElement after it\n  const title = document.createElement('div');\n  title.className = 'title';\n  title.textContent = '渐变标题';\n  card.insertAdjacentElement('afterend', title);\n  // insertAdjacentHTML before the card\n  const badge = document.createElement('div');\n  badge.className = 'card';\n  badge.textContent = '前一张卡';\n  title.insertAdjacentElement('afterend', badge);\n  // a color-mix background on a button, then a replaceWith swap\n  const button = document.createElement('button');\n  button.className = 'btn';\n  button.textContent = '开始';\n  badge.after(button);\n  const swap = document.createElement('span');\n  swap.className = 'label';\n  swap.textContent = '换掉';\n  button.replaceWith(Object.assign(document.createElement('button'), { className: 'btn', textContent: '开始' }));\n  host.appendChild(swap);\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0045,
-        "glyph": 0.0103,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 9,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 8,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1148,16 +1148,16 @@
         "js": "// conformance case: aspect-ratio\nglobalThis.__case = \"aspect-ratio\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0708,
-        "glyph": 0.0708,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 4,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 3,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1192,16 +1192,16 @@
         "js": "// conformance case: background-clip\nglobalThis.__case = \"background-clip\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.2651,
-        "glyph": 0.2651,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 4,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 3,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1236,16 +1236,16 @@
         "js": "// conformance case: box-shadow-inset\nglobalThis.__case = \"box-shadow-inset\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.1273,
-        "glyph": 0.1273,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 3,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 2,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1280,16 +1280,16 @@
         "js": "// conformance case: canvas2d-draw\n// 2D 画布的常用绘制面：纯色矩形、线性/径向渐变、状态栈与变换、圆与圆弧、\n// globalAlpha 与遮罩式合成。判定只比像素，没有文字。\nglobalThis.__case = 'canvas2d-draw';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 320, 220);\n  ctx.fillStyle = '#2d6cdf';\n  ctx.fillRect(10, 10, 80, 50);\n  const linear = ctx.createLinearGradient(100, 10, 180, 10);\n  linear.addColorStop(0, '#ff9f43');\n  linear.addColorStop(1, '#2fbf71');\n  ctx.fillStyle = linear;\n  ctx.fillRect(100, 10, 80, 50);\n  const radial = ctx.createRadialGradient(240, 35, 4, 240, 35, 34);\n  radial.addColorStop(0, '#e8eef6');\n  radial.addColorStop(1, '#0f1520');\n  ctx.fillStyle = radial;\n  ctx.fillRect(200, 10, 80, 50);\n  ctx.save();\n  ctx.translate(60, 110);\n  ctx.rotate(Math.PI / 6);\n  ctx.fillStyle = '#b18cff';\n  ctx.fillRect(-34, -12, 68, 24);\n  ctx.restore();\n  ctx.beginPath();\n  ctx.arc(170, 110, 30, 0, Math.PI * 2);\n  ctx.fillStyle = '#ffb03a';\n  ctx.fill();\n  ctx.beginPath();\n  ctx.moveTo(230, 140);\n  ctx.lineTo(280, 80);\n  ctx.lineTo(300, 140);\n  ctx.closePath();\n  ctx.fillStyle = '#7ee081';\n  ctx.fill();\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 3;\n  ctx.beginPath();\n  ctx.moveTo(20, 180);\n  ctx.bezierCurveTo(80, 150, 160, 210, 300, 170);\n  ctx.stroke();\n  ctx.globalAlpha = 0.45;\n  ctx.fillStyle = '#ff6b6b';\n  ctx.fillRect(20, 150, 120, 40);\n  ctx.globalAlpha = 1;\n  ctx.globalCompositeOperation = 'multiply';\n  ctx.fillStyle = '#4f8cff';\n  ctx.fillRect(90, 160, 120, 40);\n  ctx.globalCompositeOperation = 'source-over';\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0423,
-        "glyph": 0.0423,
-        "rects": 1,
-        "compared": 1,
-        "maxDelta": 478,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
+        "rects": 0,
+        "compared": 2,
+        "maxDelta": 0,
         "text": 0,
         "onlyReference": 0,
         "onlyAdapted": 0,
-        "reason": "pixels + rects"
+        "reason": null
       }
     },
     {
@@ -1324,16 +1324,16 @@
         "js": "// conformance case: css-vars\nglobalThis.__case = \"css-vars\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.3289,
-        "glyph": 0.3289,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1368,16 +1368,16 @@
         "js": "// conformance case: dom-semantics\n// 每条断言画一格：语义与 DOM 规范一致才出格，缺格或错位都算差异。\nglobalThis.__case = 'dom-semantics';\nglobalThis.__checks = [\n  'children 只数元素',\n  'childNodes 连文本节点',\n  'querySelectorAll 只收元素且按文档顺序',\n  'classList add/toggle/contains',\n  'dataset 与 data-* 属性同一份存储',\n  'closest 与 matches 走祖先链',\n  'insertBefore 移动已存在的节点',\n  'textContent 赋值清掉子元素'\n];\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  const col = document.createElement('div');\n  col.className = 'col';\n  host.appendChild(col);\n  const cell = (index) => {\n    const box = document.createElement('div');\n    box.className = 'cell c' + index;\n    col.appendChild(box);\n  };\n  // 断言抛错或缺席都只表现为少一格，不会把整页打断。\n  const test = (index, fn) => {\n    try { if (fn()) cell(index); } catch (error) { return; }\n  };\n  const parsed = (html) => { const node = document.createElement('div'); node.innerHTML = html; return node; };\n  test(0, () => parsed('<i></i>文本<b></b>').children.length === 2);\n  test(1, () => parsed('<i></i>文本<b></b>').childNodes.length === 3);\n  test(2, () => {\n    const found = parsed('<i></i>文本<b></b>').querySelectorAll('*');\n    return found.length === 2 && found[0].tagName === 'I' && found[1].tagName === 'B';\n  });\n  test(3, () => {\n    const node = document.createElement('div');\n    node.className = 'on';\n    node.classList.add('extra');\n    node.classList.toggle('on');\n    return node.classList.contains('extra') && !node.classList.contains('on');\n  });\n  test(4, () => {\n    const node = document.createElement('div');\n    node.dataset.kind = 'probe';\n    return node.getAttribute('data-kind') === 'probe';\n  });\n  test(5, () => {\n    const tree = parsed('<section><span class=\"leaf\"></span></section>');\n    const leaf = tree.querySelector('.leaf');\n    return leaf.closest('section') === tree.firstChild && leaf.matches('section .leaf');\n  });\n  test(6, () => {\n    const list = parsed('<b></b><i></i>');\n    list.insertBefore(list.lastChild, list.firstChild);\n    return list.firstElementChild.tagName === 'I' && list.children.length === 2;\n  });\n  test(7, () => {\n    const tree = parsed('<p class=\"p\">a<b></b></p>');\n    const p = tree.querySelector('.p');\n    p.textContent = 'b';\n    // 只检查 textContent 是否把子元素换成一个文本节点；children 是否只含元素\n    // 由第 1 条断言负责，这里不重复踩同一个坑。\n    return p.textContent === 'b' && p.childNodes.length === 1;\n  });\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0587,
-        "glyph": 0.0587,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 11,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 10,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1412,16 +1412,16 @@
         "js": "// conformance case: flex-alignment\nglobalThis.__case = \"flex-alignment\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0222,
-        "glyph": 0.0222,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 13,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 12,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1456,16 +1456,16 @@
         "js": "// conformance case: float-wrap\nglobalThis.__case = \"float-wrap\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0313,
-        "glyph": 0.0313,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1500,16 +1500,16 @@
         "js": "// conformance case: gradient-kinds\nglobalThis.__case = \"gradient-kinds\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0709,
-        "glyph": 0.0709,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 4,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 3,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1544,16 +1544,16 @@
         "js": "// conformance case: grid-placement\nglobalThis.__case = \"grid-placement\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0439,
-        "glyph": 0.0439,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 7,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 6,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1588,16 +1588,16 @@
         "js": "// conformance case: line-clamp\nglobalThis.__case = \"line-clamp\";\n"
       },
       "typora": {
-        "pass": false,
+        "pass": true,
         "paint": 0,
-        "glyph": 0.003,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 2,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 1,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1632,16 +1632,16 @@
         "js": "// conformance case: list-markers\nglobalThis.__case = \"list-markers\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0265,
-        "glyph": 0.0745,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 8,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 7,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1676,16 +1676,16 @@
         "js": "// conformance case: margin-collapse\nglobalThis.__case = \"margin-collapse\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0358,
-        "glyph": 0.0358,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 9,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 8,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1720,16 +1720,16 @@
         "js": "// conformance case: pseudo-content\nglobalThis.__case = \"pseudo-content\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0778,
-        "glyph": 0.0795,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1764,16 +1764,16 @@
         "js": "// conformance case: storage-api\n// Web Storage 的字符串语义：缺 key 返回 null，写入按字符串存，length 与 key()\n// 跟随增删。random-dice 曾因为 getItem 返回空串把存档判成损坏。\nglobalThis.__case = 'storage-api';\nglobalThis.__checks = [\n  '缺失的 key 返回 null',\n  '写入后读回同一个字符串',\n  'JSON 存档能存取往返',\n  'removeItem 之后回到 null',\n  '数字写入被转成字符串',\n  'length 跟随增删',\n  'clear 清空全部',\n  'sessionStorage 与 localStorage 互不干扰'\n];\n(function build() {\n  const host = document.getElementById('host');\n  if (!host) return;\n  const col = document.createElement('div');\n  col.className = 'col';\n  host.appendChild(col);\n  const cell = (index) => {\n    const box = document.createElement('div');\n    box.className = 'cell c' + index;\n    col.appendChild(box);\n  };\n  const test = (index, fn) => {\n    try { if (fn()) cell(index); } catch (error) { return; }\n  };\n  const store = window.localStorage;\n  try { store.clear(); } catch (error) { return; }\n  test(0, () => store.getItem('missing') === null);\n  test(1, () => { store.setItem('k', 'v'); return store.getItem('k') === 'v'; });\n  test(2, () => {\n    store.setItem('save', JSON.stringify({ level: 3, score: 120 }));\n    return JSON.parse(store.getItem('save')).level === 3;\n  });\n  test(3, () => { store.removeItem('k'); return store.getItem('k') === null; });\n  test(4, () => { store.setItem('num', 1); return store.getItem('num') === '1'; });\n  test(5, () => {\n    store.clear();\n    store.setItem('a', '1');\n    store.setItem('b', '2');\n    return store.length === 2 && store.key(0) === 'a' && store.key(1) === 'b';\n  });\n  test(6, () => { store.clear(); return store.length === 0; });\n  test(7, () => {\n    window.sessionStorage.setItem('s', '1');\n    return window.sessionStorage.getItem('s') === '1' && store.getItem('s') === null;\n  });\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0587,
-        "glyph": 0.0587,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 11,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 10,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1808,16 +1808,16 @@
         "js": "// conformance case: table-layout\nglobalThis.__case = \"table-layout\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.045,
-        "glyph": 0.045,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 12,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 11,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1852,16 +1852,16 @@
         "js": "// conformance case: text-align-kinds\nglobalThis.__case = \"text-align-kinds\";\n"
       },
       "typora": {
-        "pass": false,
+        "pass": true,
         "paint": 0,
-        "glyph": 0.0009,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1896,16 +1896,16 @@
         "js": "// conformance case: visibility-display\nglobalThis.__case = \"visibility-display\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.02,
-        "glyph": 0.02,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 7,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1940,16 +1940,16 @@
         "js": "// conformance case: table-cell-align\nglobalThis.__case = \"table-cell-align\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.017,
-        "glyph": 0.017,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 12,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 11,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -1984,16 +1984,16 @@
         "js": "// conformance case: media-query\nglobalThis.__case = \"media-query\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0467,
-        "glyph": 0.0467,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 4,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 3,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2028,16 +2028,16 @@
         "js": "// conformance case: paint-order\nglobalThis.__case = \"paint-order\";\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.105,
-        "glyph": 0.105,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 5,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 4,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2072,16 +2072,16 @@
         "js": "// conformance case: canvas-image\n// 位图相关的 2D 绘制面。全部确定性：源图像由像素逐点写入，没有随机、没有文字。\nglobalThis.__case = 'canvas-image';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n\n  // 4x4 源图：四色象限 + 对角透明缺口，放大后既能看采样也能看 alpha 边缘。\n  const src = document.createElement('canvas');\n  src.width = 4;\n  src.height = 4;\n  const sctx = src.getContext('2d');\n  sctx.fillStyle = '#ff9f43';\n  sctx.fillRect(0, 0, 2, 2);\n  sctx.fillStyle = '#2d6cdf';\n  sctx.fillRect(2, 0, 2, 2);\n  sctx.fillStyle = '#2fbf71';\n  sctx.fillRect(0, 2, 2, 2);\n  sctx.fillStyle = '#b18cff';\n  sctx.fillRect(2, 2, 2, 2);\n  sctx.clearRect(0, 0, 1, 1);\n\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 320, 240);\n\n  // 最近邻放大：8 倍块状，色块边界必须落在整像素上。\n  ctx.imageSmoothingEnabled = false;\n  ctx.drawImage(src, 0, 0, 4, 4, 10, 10, 80, 80);\n\n  // 双线性放大：同样的源画成柔和过渡。\n  ctx.imageSmoothingEnabled = true;\n  ctx.drawImage(src, 0, 0, 4, 4, 110, 10, 80, 80);\n\n  // 裁切 + 状态栈：圆内的图案，圆外保持底色。\n  ctx.save();\n  ctx.beginPath();\n  ctx.arc(260, 50, 38, 0, Math.PI * 2);\n  ctx.clip();\n  const pattern = ctx.createPattern(src, 'repeat');\n  if (pattern) {\n    ctx.fillStyle = pattern;\n    ctx.fillRect(210, 0, 100, 100);\n  }\n  ctx.restore();\n\n  // 合成模式：multiply / destination-out / source-atop。\n  ctx.globalCompositeOperation = 'multiply';\n  ctx.fillStyle = '#ffb03a';\n  ctx.fillRect(10, 110, 90, 50);\n  ctx.fillStyle = '#7ee081';\n  ctx.fillRect(40, 130, 90, 50);\n  ctx.globalCompositeOperation = 'destination-out';\n  ctx.beginPath();\n  ctx.arc(100, 180, 18, 0, Math.PI * 2);\n  ctx.fill();\n  ctx.globalCompositeOperation = 'source-atop';\n  ctx.fillStyle = 'rgba(255, 107, 107, 0.7)';\n  ctx.fillRect(80, 160, 70, 40);\n  ctx.globalCompositeOperation = 'source-over';\n\n  // 阴影：偏移 + 模糊。\n  ctx.save();\n  ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';\n  ctx.shadowBlur = 8;\n  ctx.shadowOffsetX = 6;\n  ctx.shadowOffsetY = 6;\n  ctx.fillStyle = '#e8eef6';\n  ctx.fillRect(200, 120, 70, 40);\n  ctx.restore();\n\n  // 虚线：dash 序列 + 偏移 + 圆头。\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 4;\n  ctx.lineCap = 'round';\n  ctx.setLineDash([12, 8]);\n  ctx.lineDashOffset = 5;\n  ctx.beginPath();\n  ctx.moveTo(10, 220);\n  ctx.lineTo(310, 220);\n  ctx.stroke();\n  ctx.setLineDash([]);\n\n  // 文字度量：条形图的宽度来自 measureText，不用字体盒。\n  const label = 'MEASURE';\n  ctx.font = '600 13px sans-serif';\n  const width = ctx.measureText(label).width;\n  ctx.fillStyle = '#22303d';\n  ctx.fillRect(10, 200, Math.round(width), 8);\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0446,
-        "glyph": 0.0446,
-        "rects": 1,
-        "compared": 1,
-        "maxDelta": 478,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
+        "rects": 0,
+        "compared": 2,
+        "maxDelta": 0,
         "text": 0,
         "onlyReference": 0,
         "onlyAdapted": 0,
-        "reason": "pixels + rects"
+        "reason": null
       }
     },
     {
@@ -2116,16 +2116,16 @@
         "js": "// conformance case: dom-api\n// DOM 接口语义：classList、dataset、属性、textContent/innerHTML、插入与克隆、\n// 选择器。每条断言画成一格：绿=通过，红=不通过，像素差就是判定。\nglobalThis.__case = 'dom-api';\n(function run() {\n  const host = document.getElementById('cells');\n  const target = document.getElementById('target');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1. classList：增删、强制 toggle、replace、长度。\n  target.classList.add('a', 'b');\n  target.classList.remove('b');\n  target.classList.toggle('c', true);\n  target.classList.toggle('a', false);\n  target.classList.replace('c', 'd');\n  check('1 classList', target.classList.length === 1 && target.classList.contains('d') && !target.classList.contains('a'));\n\n  // 2. dataset 写入映射到 data-* 属性。\n  target.dataset.zone = 'north';\n  check('2 dataset-set', target.getAttribute('data-zone') === 'north');\n\n  // 3. 属性写回 dataset（驼峰 ← 连字符）。\n  target.setAttribute('data-level', '3');\n  check('3 dataset-read', target.dataset.level === '3');\n\n  // 4. 属性枚举、hasAttribute、toggleAttribute。\n  const names = target.getAttributeNames();\n  target.toggleAttribute('hidden', true);\n  check('4 attributes', names.indexOf('data-zone') >= 0 && names.indexOf('data-level') >= 0\n    && target.hasAttribute('hidden') && !target.hasAttribute('data-missing'));\n\n  // 5. textContent 替换子节点（不是解析 HTML）。\n  const textHost = document.createElement('div');\n  textHost.innerHTML = '<b>旧</b>';\n  textHost.textContent = '<b>新</b>';\n  check('5 textContent', textHost.children.length === 0 && textHost.textContent === '<b>新</b>');\n\n  // 6. innerHTML 解析出元素与文字。\n  const htmlHost = document.createElement('div');\n  htmlHost.innerHTML = '<span class=\"p\">7</span>';\n  check('6 innerHTML', htmlHost.children.length === 1 && htmlHost.textContent === '7'\n    && htmlHost.firstElementChild.className === 'p');\n\n  // 7. insertAdjacentHTML / insertBefore / removeChild / replaceChildren 的顺序。\n  const list = document.createElement('div');\n  list.innerHTML = '<i>a</i>';\n  list.insertAdjacentHTML('beforeend', '<i>b</i>');\n  const first = document.createElement('i');\n  first.textContent = 'z';\n  list.insertBefore(first, list.firstElementChild);\n  list.removeChild(list.lastElementChild);\n  check('7 nodes', list.children.length === 2 && list.textContent === 'zab');\n\n  // 8. cloneNode(true) 深拷贝 + 选择器命中。\n  const source = document.createElement('div');\n  source.className = 'card';\n  source.dataset.kind = 'card';\n  source.innerHTML = '<em>8</em>';\n  const copy = source.cloneNode(true);\n  const copyHost = document.createElement('div');\n  copyHost.appendChild(copy);\n  check('8 clone', copyHost.querySelector('[data-kind]') === copy\n    && copy.textContent === '8' && copy.firstElementChild.tagName === 'EM');\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    host.appendChild(cell);\n  }\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.2046,
-        "glyph": 0.2119,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 13,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 10,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2160,16 +2160,16 @@
         "js": "// conformance case: event-dispatch\n// 事件语义：构造器参数、冒泡与 currentTarget、stopPropagation、preventDefault、\n// once、removeEventListener、非冒泡事件、CustomEvent.detail。\nglobalThis.__case = 'event-dispatch';\n(function run() {\n  const cells = document.getElementById('cells');\n  const stage = document.getElementById('stage');\n  const host = document.getElementById('host');\n  const leaf = document.getElementById('leaf');\n  const other = document.getElementById('other');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1. MouseEvent 构造参数与 target。\n  let seen = null;\n  const onLeaf = (event) => { seen = event; };\n  leaf.addEventListener('click', onLeaf);\n  const click = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 12, clientY: 34 });\n  leaf.dispatchEvent(click);\n  check('1 MouseEvent', !!seen && seen.target === leaf && seen.clientX === 12 && seen.clientY === 34\n    && seen.type === 'click' && seen.bubbles === true);\n  leaf.removeEventListener('click', onLeaf);\n\n  // 2. 冒泡按 leaf → host → stage 的顺序，各一次。\n  const phases = [];\n  const onHost = (event) => phases.push(event.currentTarget);\n  const onStage = (event) => phases.push(event.currentTarget);\n  host.addEventListener('click', onHost);\n  stage.addEventListener('click', onStage);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  check('2 bubbles', phases.length === 2 && phases[0] === host && phases[1] === stage);\n\n  // 3. target 始终是触发元素，currentTarget 逐层变化。\n  const targetPhases = [];\n  const onLeafTarget = (event) => targetPhases.push(event.target === leaf && event.currentTarget === leaf);\n  leaf.addEventListener('click', onLeafTarget);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  leaf.removeEventListener('click', onLeafTarget);\n  host.removeEventListener('click', onHost);\n  stage.removeEventListener('click', onStage);\n  check('3 target', targetPhases.length === 1 && targetPhases[0] === true);\n\n  // 4. stopPropagation 只打断冒泡。\n  let hostHits = 0;\n  const onStopHost = () => { hostHits++; };\n  const onStopLeaf = (event) => { event.stopPropagation(); };\n  host.addEventListener('click', onStopHost);\n  leaf.addEventListener('click', onStopLeaf);\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\n  leaf.removeEventListener('click', onStopLeaf);\n  host.removeEventListener('click', onStopHost);\n  check('4 stopPropagation', hostHits === 0);\n\n  // 5. preventDefault：dispatchEvent 返回 false，事件对象记 defaultPrevented。\n  const onCancel = (event) => { event.preventDefault(); };\n  leaf.addEventListener('submit', onCancel);\n  const submit = new Event('submit', { bubbles: true, cancelable: true });\n  const notCancelled = leaf.dispatchEvent(submit);\n  leaf.removeEventListener('submit', onCancel);\n  check('5 preventDefault', notCancelled === false && submit.defaultPrevented === true);\n\n  // 6. once 只触发一次。\n  let onceHits = 0;\n  const onOnce = () => { onceHits++; };\n  other.addEventListener('tap', onOnce, { once: true });\n  other.dispatchEvent(new Event('tap'));\n  other.dispatchEvent(new Event('tap'));\n  check('6 once', onceHits === 1);\n\n  // 7. removeEventListener 生效。\n  let removedHits = 0;\n  const onRemoved = () => { removedHits++; };\n  other.addEventListener('press', onRemoved);\n  other.removeEventListener('press', onRemoved);\n  other.dispatchEvent(new Event('press'));\n  check('7 remove', removedHits === 0);\n\n  // 8. 非冒泡事件不上浮 + CustomEvent.detail。\n  let parentHits = 0;\n  const onParent = () => { parentHits++; };\n  let detail = null;\n  const onDetail = (event) => { detail = event.detail; };\n  stage.addEventListener('ping', onParent);\n  leaf.addEventListener('ping', onDetail);\n  leaf.dispatchEvent(new CustomEvent('ping', { detail: 7 }));\n  stage.removeEventListener('ping', onParent);\n  leaf.removeEventListener('ping', onDetail);\n  check('8 detail', parentHits === 0 && detail === 7);\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.2206,
-        "glyph": 0.2279,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 14,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 13,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2204,16 +2204,16 @@
         "js": "// conformance case: canvas-pixels\n// 像素级接口：getImageData 读回、putImageData 写回、createImageData、ImageData 构造、\n// toDataURL。游戏用它做像素级碰撞与取色，读回来的通道顺序/alpha 必须一致。\nglobalThis.__case = 'canvas-pixels';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  const sheet = document.getElementById('sheet');\n  const ctx = sheet.getContext('2d');\n\n  // 四分色 + 一个半透明块，读回的值就是参考。\n  ctx.fillStyle = '#ff0000';\n  ctx.fillRect(0, 0, 40, 40);\n  ctx.fillStyle = '#00ff00';\n  ctx.fillRect(40, 0, 40, 40);\n  ctx.fillStyle = '#0000ff';\n  ctx.fillRect(0, 40, 40, 40);\n  ctx.fillStyle = '#ffffff';\n  ctx.fillRect(40, 40, 40, 40);\n  ctx.fillStyle = 'rgba(255, 0, 255, 0.5)';\n  ctx.fillRect(80, 0, 40, 40);\n\n  const read = ctx.getImageData(20, 20, 1, 1).data;\n  check('1 getImageData', read[0] === 255 && read[1] === 0 && read[2] === 0 && read[3] === 255);\n\n  const block = ctx.getImageData(0, 0, 80, 80);\n  check('2 imagedata', block.width === 80 && block.height === 80 && block.data.length === 80 * 80 * 4);\n  ctx.putImageData(block, 120, 60);\n  const moved = ctx.getImageData(140, 80, 1, 1).data;\n  check('3 putImageData', moved[0] === 255 && moved[1] === 0 && moved[2] === 0 && moved[3] === 255);\n\n  const tile = ctx.createImageData(8, 8);\n  for (let index = 0; index < tile.data.length; index += 4) {\n    tile.data[index] = 40;\n    tile.data[index + 1] = 200;\n    tile.data[index + 2] = 120;\n    tile.data[index + 3] = 255;\n  }\n  ctx.putImageData(tile, 150, 0);\n  const tileRead = ctx.getImageData(152, 2, 1, 1).data;\n  check('4 createImageData', tileRead[0] === 40 && tileRead[1] === 200 && tileRead[2] === 120);\n\n  const url = sheet.toDataURL('image/png');\n  check('5 toDataURL', typeof url === 'string' && url.indexOf('data:image/png;base64,') === 0 && url.length > 100);\n\n  try {\n    const direct = new ImageData(new Uint8ClampedArray(4 * 4 * 4), 4, 4);\n    check('6 ImageData', direct.width === 4 && direct.height === 4 && direct.data.length === 64);\n  } catch (error) {\n    check('6 ImageData', false);\n  }\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.27,
-        "glyph": 0.2784,
-        "rects": 1,
-        "compared": 1,
-        "maxDelta": 598,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
+        "rects": 0,
+        "compared": 9,
+        "maxDelta": 0,
         "text": 0,
-        "onlyReference": 7,
+        "onlyReference": 0,
         "onlyAdapted": 0,
-        "reason": "pixels + rects + structure"
+        "reason": null
       }
     },
     {
@@ -2248,16 +2248,16 @@
         "js": "// conformance case: image-object-fit\n// <img> 的加载与 object-fit：源图用 toDataURL 现场生成，两侧拿到同一份 PNG 字节。\n// fill 拉伸、contain 留边、cover 裁切三种都必须和原版逐像素一致。\nglobalThis.__case = 'image-object-fit';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  const source = document.createElement('canvas');\n  source.width = 40;\n  source.height = 20;\n  const sctx = source.getContext('2d');\n  sctx.fillStyle = '#ff9f43';\n  sctx.fillRect(0, 0, 20, 20);\n  sctx.fillStyle = '#2d6cdf';\n  sctx.fillRect(20, 0, 20, 20);\n  sctx.fillStyle = '#2fbf71';\n  sctx.fillRect(10, 6, 20, 8);\n\n  const image = new Image();\n  image.onload = () => {\n    check('1 natural size', image.naturalWidth === 40 && image.naturalHeight === 20);\n    check('2 complete', image.complete === true);\n    const fits = ['fill', 'contain', 'cover'];\n    for (let index = 0; index < fits.length; index++) {\n      const holder = document.getElementById('s' + (index + 1));\n      const view = document.createElement('img');\n      view.src = image.src;\n      view.style.objectFit = fits[index];\n      holder.appendChild(view);\n    }\n    check('3 appended', document.querySelectorAll('.shot img').length === 3);\n    paint();\n  };\n  image.onerror = () => {\n    check('1 natural size', false);\n    paint();\n  };\n  image.src = source.toDataURL('image/png');\n\n  function paint() {\n  for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.1511,
-        "glyph": 0.1553,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 13,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 12,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2292,16 +2292,16 @@
         "js": "// conformance case: raf-timing\n// 帧循环：同一帧里 rAF 按注册顺序执行、cancelAnimationFrame 不再触发、\n// 回调里再排的一帧不在本帧执行、时间戳与 id 都是数字。\n// 断言全部在第一帧内用微任务收尾——不依赖「第二帧一定会来」，长跑也不抖。\nglobalThis.__case = 'raf-timing';\n(function run() {\n  const cells = document.getElementById('cells');\n  const order = [];\n  const stamps = [];\n  let cancelledRan = false;\n  let nestedRan = false;\n  let finished = false;\n\n  function finish() {\n    if (finished) return;\n    finished = true;\n    const checks = [];\n    const check = (name, pass) => checks.push([name, !!pass]);\n    check('1 order', order.length === 2 && order[0] === 'a' && order[1] === 'b');\n    check('2 cancel', cancelledRan === false);\n    check('3 nested-not-same-frame', nestedRan === false);\n    check('4 timestamp', stamps.length === 2 && stamps.every((value) => typeof value === 'number' && value >= 0));\n    check('5 id', typeof id === 'number' && id > 0);\n    for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n\n  requestAnimationFrame((stamp) => {\n    order.push('a');\n    stamps.push(stamp);\n    requestAnimationFrame(() => { nestedRan = true; });\n  });\n  requestAnimationFrame((stamp) => {\n    order.push('b');\n    stamps.push(stamp);\n    // 本帧的最后一个回调：微任务仍在同一帧内，'a' 与 'b' 都已跑过，\n    // 嵌套排的那一帧还没到。\n    Promise.resolve().then(finish);\n  });\n  const id = requestAnimationFrame(() => { cancelledRan = true; });\n  cancelAnimationFrame(id);\n  // 兜底：万一 rAF 一帧都没来（隐藏页），也要在截图之前给出结论。\n  setTimeout(finish, 300);\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.1999,
-        "glyph": 0.2069,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 8,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 7,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2344,16 +2344,16 @@
         "js": "// conformance case: block-auto-height\n// 只为一件事故障：块级容器的 auto 高度要等于排好的内容高度。\nglobalThis.__case = 'block-auto-height';\n(function run() {\n  globalThis.__ready = true;\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.1329,
-        "glyph": 0.1387,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 12,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 11,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2388,16 +2388,16 @@
         "js": "// conformance case: flex-in-grid\nglobalThis.__case = 'flex-in-grid';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0006,
-        "glyph": 0.0042,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 11,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 10,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2432,16 +2432,16 @@
         "js": "// conformance case: absolute-in-flex\nglobalThis.__case = 'absolute-in-flex';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0034,
-        "glyph": 0.0051,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 9,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 8,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2484,16 +2484,16 @@
         "js": "// conformance case: canvas-in-frame\n// 画布内容本身是确定性的：四色象限 + 对角条 + 中心方块，位置/缩放错了立刻可见。\nglobalThis.__case = 'canvas-in-frame';\n(function draw() {\n  const canvas = document.getElementById('cv');\n  if (!canvas) return;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return;\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(0, 0, 120, 80);\n  ctx.fillStyle = '#ff9f43';\n  ctx.fillRect(0, 0, 60, 40);\n  ctx.fillStyle = '#2d6cdf';\n  ctx.fillRect(60, 0, 60, 40);\n  ctx.fillStyle = '#2fbf71';\n  ctx.fillRect(0, 40, 60, 40);\n  ctx.fillStyle = '#b18cff';\n  ctx.fillRect(60, 40, 60, 40);\n  ctx.strokeStyle = '#e8eef6';\n  ctx.lineWidth = 4;\n  ctx.beginPath();\n  ctx.moveTo(0, 80);\n  ctx.lineTo(120, 0);\n  ctx.stroke();\n  ctx.fillStyle = '#0f1520';\n  ctx.fillRect(48, 32, 24, 16);\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0173,
-        "glyph": 0.0173,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 3,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 2,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2545,16 +2545,16 @@
         "js": "// conformance case: table-cell-flex\nglobalThis.__case = 'table-cell-flex';\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0324,
-        "glyph": 0.0428,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
-        "maxDelta": 0,
+        "compared": 16,
+        "maxDelta": 0.01,
         "text": 0,
-        "onlyReference": 15,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2589,16 +2589,16 @@
         "js": "// conformance case: ui-controls\n// 控件外观靠 CSS（两侧逐像素比），状态语义靠断言画格子：:checked / :disabled 的\n// 属性反射、显式状态类、标签页的 aria 状态。\nglobalThis.__case = 'ui-controls';\n(function run() {\n  const cells = document.getElementById('cells');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n  const c1 = document.getElementById('c1');\n  const c2 = document.getElementById('c2');\n  const disabled = document.querySelector('button[disabled]');\n\n  check('1 checked-attr', c1.hasAttribute('checked') && c1.getAttribute('checked') !== null);\n  check('2 checked-prop', c1.checked === true);\n  check('3 unchecked', c2.checked === false && !c2.hasAttribute('checked'));\n  check('4 disabled', !!disabled && disabled.disabled === true && disabled.hasAttribute('disabled'));\n  check('5 switch-class', !!document.querySelector('.switch.is-on'));\n  check('6 tabs', document.querySelectorAll('.tab').length === 2\n    && document.querySelector('.tab.is-active').textContent === '排行');\n  check('7 progress', Math.round(document.querySelector('.bar .fill').getBoundingClientRect().width) === 149);\n  check('8 toggle', (function () { c2.checked = true; return c2.checked === true && c2.hasAttribute('checked'); })());\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.0104,
-        "glyph": 0.0156,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 29,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 28,
-        "onlyAdapted": 1,
-        "reason": "structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2636,16 +2636,16 @@
         "js": "// conformance case: ui-animation\n// UI 动画的声明与帧：keyframes 用 animation-play-state: paused + 负 delay 钉在 0.5s，\n// 参考会渲染那一帧（pulse 缩到 0.7、slide 位移 60px）。断言同时看「声明」与「渲染结果」，\n// 后者是判定这个机制有没有真的跑起来的唯一办法。\nglobalThis.__case = 'ui-animation';\n(function run() {\n  const cells = document.getElementById('cells');\n  const stage = document.querySelector('.stage');\n  const pulse = document.getElementById('pulse');\n  const slide = document.getElementById('slide');\n  const checks = [];\n  const check = (name, pass) => checks.push([name, !!pass]);\n\n  // 1-3：声明本身（两侧的计算样式应当一致）。\n  const pulseStyle = getComputedStyle(pulse);\n  check('1 animation-name', pulseStyle.animationName === 'pulse');\n  check('2 play-state', pulseStyle.animationPlayState === 'paused');\n  check('3 delay', pulseStyle.animationDelay === '-0.5s');\n\n  // 4-5：帧是否真的应用（这一条才是机制本身）。\n  const stageBox = stage.getBoundingClientRect();\n  const slideBox = slide.getBoundingClientRect();\n  check('4 keyframe-transform', Math.round(slideBox.left - stageBox.left) === 160);\n  check('5 keyframe-scale', Math.round(pulse.getBoundingClientRect().width) === 28);\n\n  for (let index = 0; index < checks.length; index++) {\n    const [name, pass] = checks[index];\n    const cell = document.createElement('div');\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n    cell.textContent = String(index + 1);\n    cell.title = name;\n    cells.appendChild(cell);\n  }\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.1242,
-        "glyph": 0.1299,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 10,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 9,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     },
     {
@@ -2683,16 +2683,117 @@
         "js": "// conformance case: ui-interactive\n// 交互链路：命中判定 → pointerdown/up → click → 监听器 → class → 样式 → 重绘。\n// 判定集点了四次（见 cases.json 的 clicks），结论画成格子，格子由点击处理函数重画。\nglobalThis.__case = 'ui-interactive';\n(function run() {\n  const cells = document.getElementById('cells');\n  const b1 = document.getElementById('b1');\n  const b2 = document.getElementById('b2');\n  const b3 = document.getElementById('b3');\n  const b4 = document.getElementById('b4');\n\n  b1.addEventListener('click', () => { b1.classList.toggle('is-on'); paint(); });\n  b4.addEventListener('click', () => { b4.classList.toggle('is-on'); paint(); });\n\n  function paint() {\n    const checks = [];\n    const check = (name, pass) => checks.push([name, !!pass]);\n    check('1 click', b1.classList.contains('is-on'));\n    check('2 hover', getComputedStyle(b2).backgroundColor === 'rgb(45, 108, 223)');\n    check('3 focus', document.activeElement === b3);\n    check('4 disabled', !b4.classList.contains('is-on'));\n    cells.innerHTML = '';\n    for (let index = 0; index < checks.length; index++) {\n      const [name, pass] = checks[index];\n      const cell = document.createElement('div');\n      cell.className = 'cell ' + (pass ? 'ok' : 'bad');\n      cell.textContent = String(index + 1);\n      cell.title = name;\n      cells.appendChild(cell);\n    }\n  }\n\n  paint();\n  setTimeout(paint, 60);\n  setTimeout(paint, 200);\n})();\n"
       },
       "typora": {
-        "pass": false,
-        "paint": 0.151,
-        "glyph": 0.1583,
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
         "rects": 0,
-        "compared": 0,
+        "compared": 10,
         "maxDelta": 0,
         "text": 0,
-        "onlyReference": 9,
-        "onlyAdapted": 1,
-        "reason": "pixels + structure"
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
+      }
+    },
+    {
+      "number": 61,
+      "id": "inline-linebox",
+      "built": true,
+      "pass": false,
+      "pixels": 0.0005,
+      "glyph": 0.0034,
+      "rects": 3,
+      "compared": 12,
+      "maxDelta": 3.5,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [
+        {
+          "path": "/body/div[4]/span[1]",
+          "delta": 3.5
+        },
+        {
+          "path": "/body/div[4]/span[1]/i[1]",
+          "delta": 3.5
+        },
+        {
+          "path": "/body/div[4]/span[1]/span[1]",
+          "delta": 3.5
+        }
+      ],
+      "reasons": [
+        "rects"
+      ],
+      "reason": "rects",
+      "paint": 0.0005,
+      "images": {
+        "reference": "data/inline-linebox/reference.png",
+        "adapted": "data/inline-linebox/adapted.png",
+        "diff": "data/inline-linebox/diff.png",
+        "diffNoText": "data/inline-linebox/diff-notext.png",
+        "typora": "data/inline-linebox/typora.png",
+        "typoraDiff": "data/inline-linebox/typora-diff.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline line box</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"line\" id=\"l1\">文字<span class=\"tall\" id=\"tall\">大字</span>文字</div>\n<div class=\"line\" id=\"l2\"><span class=\"box\" id=\"box\"></span>文字</div>\n<div class=\"line\" id=\"l3\"><span class=\"flexrow\" id=\"fr1\"><i class=\"dot\" id=\"d1\"></i><span id=\"t1\">标签</span></span>文字</div>\n<div class=\"line\" id=\"l4\"><span class=\"flexauto\" id=\"fr2\"><i class=\"dot\" id=\"d2\"></i><span id=\"t2\">标签</span></span>文字</div>\n</body>\n</html>\n",
+        "css": "/* 行盒的竖直起点到底在哪：行内大字号把行盒顶高、行内块 40px 下沉、\n   inline-flex 有显式高度与自动高度两种基线。全部用固定尺寸盒子，不依赖字体度量。 */\nbody { margin: 0; padding: 20px; background: #0b0f14; color: #e6edf3; font: 16px/22px sans-serif; }\n.line { background: #121a2a; }\n.tall { font-size: 30px; background: #2d6cdf; }\n.box { display: inline-block; width: 40px; height: 40px; background: #2fbf71; vertical-align: baseline; }\n.flexrow { display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0 6px; background: #ff9f43; }\n.flexauto { display: inline-flex; align-items: center; gap: 8px; padding: 0 6px; background: #b18cff; }\n.dot { display: block; width: 8px; height: 8px; background: #0b0f14; }\n",
+        "js": "// conformance case: inline-linebox\nglobalThis.__case = 'inline-linebox';\n"
+      },
+      "typora": {
+        "pass": true,
+        "paint": 0.0002,
+        "glyph": null,
+        "rects": 0,
+        "compared": 13,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
+      }
+    },
+    {
+      "number": 62,
+      "id": "text-wrap",
+      "built": true,
+      "pass": true,
+      "pixels": 0.0001,
+      "glyph": 0.0057,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "worst": [],
+      "reasons": [],
+      "reason": "ok",
+      "paint": 0.0001,
+      "images": {
+        "reference": "data/text-wrap/reference.png",
+        "adapted": "data/text-wrap/adapted.png",
+        "diff": "data/text-wrap/diff.png",
+        "diffNoText": "data/text-wrap/diff-notext.png",
+        "typora": "data/text-wrap/typora.png",
+        "typoraDiff": "data/text-wrap/typora-diff.png"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-wrap</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"a\" id=\"cjk\">自动高度的段落不写死高度，宽度固定之后文字一直排下去，行数由浏览器算出来，盒子的高度必须等于真实行数乘以行高，不能把整段当成一行塞进去。</p>\n<p class=\"b\" id=\"nowrap\">这一段强制不换行，即使宽度不够也保持单行，横向溢出到容器外面去。</p>\n<p class=\"c\" id=\"longword\">前缀 Supercalifragilisticexpialidociousistheword 后缀，超长的英文单词不能从中间断开，只能整词溢出。</p>\n<p class=\"d\" id=\"mixed\">混排一行：<span class=\"big\">大字</span>与小字在同一行，行盒按最高的行内盒撑开，第二行继续排下来看基线对不对。</p>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:16px/28px sans-serif}\np{width:340px;margin:0 0 16px;background:#111a24}\n.b{white-space:nowrap}\n.big{font-size:26px;line-height:34px}\n",
+        "js": "// conformance case: text-wrap\nglobalThis.__case = 'text-wrap';\n"
+      },
+      "typora": {
+        "pass": true,
+        "paint": 0,
+        "glyph": null,
+        "rects": 0,
+        "compared": 6,
+        "maxDelta": 0,
+        "text": 0,
+        "onlyReference": 0,
+        "onlyAdapted": 0,
+        "reason": null
       }
     }
   ]
