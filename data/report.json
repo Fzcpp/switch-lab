@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T11:13:11.950Z",
+  "updatedAt": "2026-12-08T12:04:25.922Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 75,
-  "total": 75,
+  "passed": 76,
+  "total": 76,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1887,6 +1887,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · filter-drop-shadow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"chip one\">3D</div>\n  <div class=\"chip two\">冷却</div>\n</div>\n</body>\n</html>\n",
         "css": "/* filter: drop-shadow 按「可见形状」投影（含圆角，不像 box-shadow 那样投盒子）。\n   羊了个羊的标题与徽标都用了它，不实现就是完全没有立体感。 */\nbody { margin: 0; background: #0b0f14; }\n.row { display: flex; gap: 20px; padding: 24px; }\n.chip { width: 72px; height: 40px; border-radius: 12px; display: grid; place-items: center; font: 700 15px/1 \"Segoe UI\", sans-serif; }\n.one { background: #a6e15c; color: #10200f; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .22)) drop-shadow(0 12px 26px rgba(0, 0, 0, .3)); }\n.two { background: #b18cff; color: #140a26; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }\n",
         "js": "// conformance case: filter-drop-shadow\nglobalThis.__case = \"filter-drop-shadow\";\n"
+      }
+    },
+    {
+      "id": "max-height-vh",
+      "number": 76,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0.01,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/max-height-vh/reference.png?v=d12cd18229",
+        "typora": "data/max-height-vh/typora.png?v=4123c514d7",
+        "typoraDiff": "data/max-height-vh/typora-diff.png?v=e01fec5102"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · max-height-vh</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"panel\">\n    <p class=\"eyebrow\">低多边形游戏厅</p>\n    <h1 class=\"title\">羊了个羊</h1>\n    <p class=\"lead\">把叠成小山的图案搬进卡槽，三张一样就消掉。</p>\n    <div class=\"actions\"><button type=\"button\">开始闯关</button></div>\n  </div>\n</div>\n</body>\n</html>\n",
+        "css": "/* max-height 里的 vh：内核不知道视口高度时必须「当作没有」而不是当成 0。\n   羊了个羊的 .card 是 `max-height: calc(100vh - 40px)`，一旦被解析成 0，\n   卡片高度就被钳成上下内边距（60px），内容全部溢出格子外——底板不画、\n   命中测试落到祖先，按钮点不动。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.stage { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; }\n.panel {\n  width: 320px; max-height: calc(100vh - 40px); overflow-y: auto;\n  padding: 20px; border: 1px solid #3a4552; border-radius: 14px; background: #1a2430;\n  font: 14px/1.5 \"Segoe UI\", sans-serif; text-align: center;\n}\n.eyebrow { margin: 0 0 8px; color: #a6e15c; font-size: 12px; letter-spacing: .08em; }\n.title { margin: 0 0 10px; font-size: 32px; line-height: 1.2; }\n.lead { margin: 0 0 16px; color: #a8bdb2; }\n.actions { display: flex; justify-content: center; }\n.actions button { min-width: 140px; height: 44px; border: 0; border-radius: 12px; background: #a6e15c; color: #10200f; font: 700 15px/1 \"Segoe UI\", sans-serif; }\n",
+        "js": "// conformance case: max-height-vh\nglobalThis.__case = \"max-height-vh\";\n"
       }
     }
   ]
