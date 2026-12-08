@@ -1,8 +1,9 @@
 # switch-lab · 机制判定实验室
 
-switch 适配层的判定集看板：每个用例只考一个 CSS / DOM 机制，同一页面分别由
-**原版浏览器**、**switch 适配层 v1** 与 **typora 引擎 v2** 渲染，并排给出参考、两路适配、差异图与四类结论
-（paint 像素差、glyph 整帧差、矩形偏差、文本与结构差异）。
+判定集看板：每个用例只考一个 CSS / DOM 机制。**指标是 typora 引擎（适配版 v2）**：
+v2 出图与 Chrome 原版比 paint / 连通块 / 墨迹，运行时布局与 Chrome 的盒逐节点对拍；
+switch 适配层（v1）只作参考列，不参与判定。
+
 
 页面本身不跑判定——判定要在 Node 里用 Playwright 跑。这里负责：把结论收进来、
 让它可翻阅、可深链、可贴给别人看。
@@ -10,19 +11,22 @@ switch 适配层的判定集看板：每个用例只考一个 CSS / DOM 机制�
 ## 刷新数据
 
 ```powershell
-# 1) 在 switch 仓库跑判定集（会自己起静态服务器）
-cd ../../switch; $env:CHROME='C:/Program Files/Google/Chrome/Application/chrome.exe'
-node tools/conformance.mjs --tolerance 3
+# 一条命令：跑 typora 判定集（v2）+ 收集结论与截图
+cd games/switch-lab; $env:CHROME='C:/Program Files/Google/Chrome/Application/chrome.exe'
+npm run refresh
 
-# 1b) 跑 typora 通道（独立目录，不覆盖 v1）
-node tools/conformance.mjs --engine=typora --tolerance 3
+# 只重收现有结论（例如刚在 typora 里单独跑过）
+npm run refresh --collect-only
 
-# 2) 回到本仓库收集结论与截图
-cd ../lowpoly-game/games/switch-lab; npm run refresh
+# 顺带重跑 v1（只作参考列）
+npm run refresh --with-v1
 ```
 
-`npm run refresh` 也可以直接跑：它会调用 `../switch/tools/conformance.mjs`，
-把 `verify-output/conformance/` 的结论、截图与用例源码收进 `data/`。
+`npm run refresh` 内部调用 `../../typora/tools/conformance-typora.mjs`，产物落在
+`switch/verify-output/conformance-typora/`（report.json + 每例 adapted/diff 图）；
+v1 的结论与图从 `switch/verify-output/conformance/` 取，缺了就不显示参考列。
+
+判据（v2）：paint ≤0.5%、最大连通块 ≤16px、墨迹剖面位移 ≤0.5px，且盒/文本/结构零差异。
 
 ## 构建
 

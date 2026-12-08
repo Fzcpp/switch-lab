@@ -11,8 +11,8 @@ const site = path.join(root, 'site');
 const dataDir = path.join(root, 'data');
 const report = path.join(dataDir, 'report.json');
 if (!existsSync(report)) {
-  console.error('[switch-lab] 缺少 data/report.json：在 switch 里跑 node tools/conformance.mjs，'
-    + '再在本仓库跑 npm run refresh');
+  console.error('[switch-lab] 缺少 data/report.json：在 typora 里跑 node tools/conformance-typora.mjs，'
+    + '再在本仓库跑 npm run refresh --collect-only');
   process.exit(1);
 }
 
