@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:04:25.922Z",
+  "updatedAt": "2026-12-08T12:28:52.157Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 76,
-  "total": 76,
+  "passed": 77,
+  "total": 77,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1912,6 +1912,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · max-height-vh</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"panel\">\n    <p class=\"eyebrow\">低多边形游戏厅</p>\n    <h1 class=\"title\">羊了个羊</h1>\n    <p class=\"lead\">把叠成小山的图案搬进卡槽，三张一样就消掉。</p>\n    <div class=\"actions\"><button type=\"button\">开始闯关</button></div>\n  </div>\n</div>\n</body>\n</html>\n",
         "css": "/* max-height 里的 vh：内核不知道视口高度时必须「当作没有」而不是当成 0。\n   羊了个羊的 .card 是 `max-height: calc(100vh - 40px)`，一旦被解析成 0，\n   卡片高度就被钳成上下内边距（60px），内容全部溢出格子外——底板不画、\n   命中测试落到祖先，按钮点不动。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.stage { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; }\n.panel {\n  width: 320px; max-height: calc(100vh - 40px); overflow-y: auto;\n  padding: 20px; border: 1px solid #3a4552; border-radius: 14px; background: #1a2430;\n  font: 14px/1.5 \"Segoe UI\", sans-serif; text-align: center;\n}\n.eyebrow { margin: 0 0 8px; color: #a6e15c; font-size: 12px; letter-spacing: .08em; }\n.title { margin: 0 0 10px; font-size: 32px; line-height: 1.2; }\n.lead { margin: 0 0 16px; color: #a8bdb2; }\n.actions { display: flex; justify-content: center; }\n.actions button { min-width: 140px; height: 44px; border: 0; border-radius: 12px; background: #a6e15c; color: #10200f; font: 700 15px/1 \"Segoe UI\", sans-serif; }\n",
         "js": "// conformance case: max-height-vh\nglobalThis.__case = \"max-height-vh\";\n"
+      }
+    },
+    {
+      "id": "grid-center-stretch",
+      "number": 77,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/grid-center-stretch/reference.png?v=8510314402",
+        "typora": "data/grid-center-stretch/typora.png?v=99a615a07b",
+        "typoraDiff": "data/grid-center-stretch/typora-diff.png?v=183d4f3dda"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid-center-stretch</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"card\"><p>居中</p></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 定高的 grid 容器里，单一 auto 轨道要按 align-content:normal（≈stretch）吃满，\n   place-items:center 再把它居中。羊了个羊的 .screen 正是这个结构：\n   少了轨道拉伸，卡片会贴到容器顶部（y=24 而不是居中）。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.stage { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; }\n.card { width: 300px; padding: 20px; background: #1a2430; border-radius: 12px; font: 14px/1.5 sans-serif; text-align: center; }\n.card p { margin: 0; }\n",
+        "js": "// conformance case: grid-center-stretch\nglobalThis.__case = \"grid-center-stretch\";\n"
       }
     }
   ]
