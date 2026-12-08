@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:12:09.088Z",
+  "updatedAt": "2026-12-08T05:48:01.468Z",
   "viewport": {
     "width": 800,
     "height": 600
@@ -489,7 +489,7 @@
       },
       "typora": {
         "pass": true,
-        "paint": 0.0001,
+        "paint": 0,
         "glyph": null,
         "rects": 0,
         "compared": 6,
