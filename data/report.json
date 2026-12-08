@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:01:25.251Z",
+  "updatedAt": "2026-12-08T09:17:37.061Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 65,
-  "total": 66,
+  "passed": 68,
+  "total": 70,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1662,6 +1662,106 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · pointer-button</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"pad\" id=\"pad\"></div>\n</body>\n</html>\n",
         "css": "/* 指针事件要带上主键信息：游戏普遍以 `event.button === 0` 过滤左键。 */\nbody { margin: 0; background: #0b0f14; }\n.pad {\n  margin: 20px; width: 240px; height: 140px; border-radius: 10px;\n  background-color: #1a2430; border: 1px solid #3a4552;\n}\n.pad[data-button=\"0\"] { background-color: #2fbf71; border-color: #2fbf71; }\n.pad[data-button=\"other\"] { background-color: #ff9f43; border-color: #ff9f43; }\n",
         "js": "// conformance case: pointer-button\n// 判定集在 (140,90) 点一次左键（见 cases.json 的 clicks）：命中 → pointerdown →\n// event.button === 0 → data-button=\"0\" → 变绿。缺 button 字段就停在深灰。\nglobalThis.__case = \"pointer-button\";\nconst pad = document.getElementById(\"pad\");\npad.addEventListener(\"pointerdown\", (event) => {\n  pad.dataset.button = event.button === 0 ? \"0\" : \"other\";\n});\n"
+      }
+    },
+    {
+      "id": "current-color",
+      "number": 67,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0.01,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/current-color/reference.png?v=54024e3f4b",
+        "typora": "data/current-color/typora.png?v=d3a7569ad8",
+        "typoraDiff": "data/current-color/typora-diff.png?v=d9b9d8d1f0"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · current-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"eyebrow green\"><span class=\"dot\"></span> LOWPOLY 游戏厅</p>\n<p class=\"eyebrow amber\"><span class=\"dot\"></span> 立体三消</p>\n<div class=\"bar\"></div>\n</body>\n</html>\n",
+        "css": "/* currentColor 取的是**继承来的** color：写在父元素上，子元素只用 currentColor。\n   取不到就是透明底 + 黑色阴影（羊了个羊 eyebrow 前面那个点就是这样变黑的）。 */\nbody { margin: 0; background: #0b0f14; }\n.eyebrow { margin: 0; padding: 12px 16px; font: 800 12px/1.4 \"Segoe UI\", sans-serif; letter-spacing: .16em; }\n.green { color: #a6e15c; }\n.amber { color: #ffb03a; }\n.dot {\n  display: inline-block; width: 9px; height: 9px; margin-right: 8px;\n  border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor;\n  vertical-align: middle;\n}\n.bar { margin: 12px 16px; width: 120px; height: 10px; border-radius: 5px; color: #35e0ff; background: currentColor; }\n",
+        "js": "// conformance case: current-color\nglobalThis.__case = \"current-color\";\n"
+      }
+    },
+    {
+      "id": "css-var",
+      "number": 68,
+      "pass": false,
+      "reason": "blob",
+      "paint": 0.0007,
+      "blob": 104,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/css-var/reference.png?v=f7729094c8",
+        "typora": "data/css-var/typora.png?v=2e1e523be8",
+        "typoraDiff": "data/css-var/typora-diff.png?v=e62d482892"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · css-var</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"box solid\"></div>\n  <div class=\"box ring\"></div>\n  <div class=\"box alpha\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 主题色是运行时 `documentElement.style.setProperty(\"--tone\", …)` 写上去的：\n   自定义属性必须在每次解析时读当前值，只用编译期快照就会整块透明。 */\n:root { --tone: #2d6cdf; --ring: #a6e15c; }\nbody { margin: 0; background: #0b0f14; }\n.row { display: flex; gap: 16px; padding: 16px; }\n.box { width: 120px; height: 72px; border-radius: 10px; border: 2px solid transparent; }\n.solid { background: var(--tone); }\n.ring { border-color: var(--ring); box-shadow: 0 0 0 2px var(--ring) inset; }\n.alpha { background: var(--tone-soft); border-color: var(--tone); }\n",
+        "js": "// conformance case: css-var\nglobalThis.__case = \"css-var\";\n// 与游戏一致：主题变量在脚本里写到根元素上，编译期拿不到这些值。\ndocument.documentElement.style.setProperty(\"--tone\", \"#ff5a6e\");\ndocument.documentElement.style.setProperty(\"--tone-soft\", \"rgba(255, 90, 110, .18)\");\ndocument.documentElement.style.setProperty(\"--ring\", \"#ffb03a\");\n"
+      }
+    },
+    {
+      "id": "shadow-list",
+      "number": 69,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/shadow-list/reference.png?v=a77949baeb",
+        "typora": "data/shadow-list/typora.png?v=a32bfd302f",
+        "typoraDiff": "data/shadow-list/typora-diff.png?v=e66bfd51e9"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · shadow-list</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"glow\"></div>\n  <div class=\"double\"></div>\n  <div class=\"ring\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 多重阴影 + 渐变底（羊了个羊的「开始闯关」就是这种组合）：\n   只解析第一层、丢掉 inset，或者渐变盖住阴影，按钮就没有泛光。 */\nbody { margin: 0; background: #0b0f14; }\n.row { display: flex; gap: 20px; padding: 24px; align-items: center; }\n.glow {\n  width: 131px; height: 52px; border-radius: 14px;\n  background: linear-gradient(135deg, #a6e15c, #d6ff7a);\n  box-shadow: 0 8px 22px rgba(120, 200, 80, .32), inset 0 1px 0 rgba(255, 255, 255, .55);\n}\n.double {\n  width: 80px; height: 52px; border-radius: 10px; background: #1a2430;\n  box-shadow: 0 0 0 2px #2d6cdf, 0 10px 24px rgba(0, 0, 0, .45);\n}\n.ring {\n  width: 80px; height: 52px; border-radius: 10px;\n  background: linear-gradient(170deg, rgba(22, 44, 36, .95), rgba(8, 20, 17, .95));\n  box-shadow: 0 0 0 1px #a6e15c inset, 0 8px 24px rgba(0, 0, 0, .25);\n}\n",
+        "js": "// conformance case: shadow-list\nglobalThis.__case = \"shadow-list\";\n"
+      }
+    },
+    {
+      "id": "em-font-size",
+      "number": 70,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0.01,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/em-font-size/reference.png?v=e5078d214e",
+        "typora": "data/em-font-size/typora.png?v=58de6083a0",
+        "typoraDiff": "data/em-font-size/typora-diff.png?v=c3c10c19f2"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · em-font-size</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"hint\">点亮的牌才能拿 · <kbd>1</kbd> 提示 · <kbd>Esc</kbd> 暂停</p>\n</body>\n</html>\n",
+        "css": "/* kbd 的 font-size: .8em 要按父字号换算：解析不到就是键帽里的字和盒子都偏大。 */\nkbd {\n  display: inline-block; padding: 1px 6px; border: 1px solid #3a4552;\n  border-bottom-width: 2px; border-radius: 6px; background: rgba(255, 255, 255, .06);\n  font-size: .8em; line-height: 1.4; color: #a8bdb2;\n}\nbody { margin: 0; background: #0b0f14; color: #e8eef6; font: 14px/1.6 \"Segoe UI\", sans-serif; }\n.hint { margin: 16px; }\n",
+        "js": "// conformance case: em-font-size\nglobalThis.__case = \"em-font-size\";\n"
       }
     }
   ]
