@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:48:58.099Z",
+  "updatedAt": "2026-12-08T14:00:25.664Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 82,
-  "total": 82,
+  "passed": 83,
+  "total": 83,
   "cases": [
     {
       "id": "absolute-inset",
@@ -2062,6 +2062,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-item-lineheight</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\"><button class=\"btn\">开始闯关</button><button class=\"btn\">玩法说明</button></div>\n</body>\n</html>\n",
         "css": "/* flex 行里的按钮高度由**行盒**决定：font 17px/700 的 normal 行高是 22，\n   加 padding 14×2 + border 1×2 = 52。若把行盒按 20 算，整个按钮矮 2px，\n   卡片高度、按钮基线跟着全错（羊了个羊的 .menu-actions）。\n   这里带上游戏里真实存在的两个条件：letter-spacing: .02em 与 flex-wrap: wrap。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 40px 0; }\n.btn {\n  display: block; padding: 14px 30px; border: 1px solid #3a4552; border-radius: 14px;\n  background: #a6e15c; color: #10200f; font: 700 17px \"Segoe UI\", sans-serif; box-sizing: border-box;\n  letter-spacing: .02em;\n}\n",
         "js": "// conformance case: flex-item-lineheight\nglobalThis.__case = \"flex-item-lineheight\";\n"
+      }
+    },
+    {
+      "id": "border-shorthand-size",
+      "number": 83,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 3,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/border-shorthand-size/reference.png?v=edb47d09c0",
+        "typora": "data/border-shorthand-size/typora.png?v=6c621fb230",
+        "typoraDiff": "data/border-shorthand-size/typora-diff.png?v=633b2efabd"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · border-shorthand-size</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"><p>边框简写</p></div>\n</body>\n</html>\n",
+        "css": "/* `border: 2px solid` 是简写：展开成四条边后，盒子的宽高要把边框算进去。\n   只留简写时布局内核按 borderTopWidth 读不到边框，盒子比 Chrome 小 4px\n   （羊了个羊的按钮 129×50 而非 131×52，卡片高度跟着错）。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.card { margin: 30px; padding: 12px 18px; border: 2px solid #a6e15c; border-radius: 10px; font: 15px/1.5 sans-serif; width: 240px; }\n.card p { margin: 0; }\n",
+        "js": "// conformance case: border-shorthand-size\nglobalThis.__case = \"border-shorthand-size\";\n"
       }
     }
   ]
