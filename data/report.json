@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:17:37.061Z",
+  "updatedAt": "2026-12-08T09:37:28.464Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,7 +11,7 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 68,
+  "passed": 70,
   "total": 70,
   "cases": [
     {
@@ -1592,10 +1592,10 @@
     {
       "id": "background-image-url",
       "number": 64,
-      "pass": false,
-      "reason": "paint+blob",
-      "paint": 0.0481,
-      "blob": 780,
+      "pass": true,
+      "reason": null,
+      "paint": 0.0001,
+      "blob": 6,
       "ink": 0,
       "rects": 0,
       "compared": 5,
@@ -1605,8 +1605,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/background-image-url/reference.png?v=140044b95a",
-        "typora": "data/background-image-url/typora.png?v=7c555a7b69",
-        "typoraDiff": "data/background-image-url/typora-diff.png?v=9486112249"
+        "typora": "data/background-image-url/typora.png?v=5908d45338",
+        "typoraDiff": "data/background-image-url/typora-diff.png?v=b6ec3c9889"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-image-url</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"box cover\"></div>\n  <div class=\"box contain\"></div>\n  <div class=\"box auto\"></div>\n</div>\n</body>\n</html>\n",
@@ -1692,10 +1692,10 @@
     {
       "id": "css-var",
       "number": 68,
-      "pass": false,
-      "reason": "blob",
-      "paint": 0.0007,
-      "blob": 104,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
       "ink": 0,
       "rects": 0,
       "compared": 5,
@@ -1705,8 +1705,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/css-var/reference.png?v=f7729094c8",
-        "typora": "data/css-var/typora.png?v=2e1e523be8",
-        "typoraDiff": "data/css-var/typora-diff.png?v=e62d482892"
+        "typora": "data/css-var/typora.png?v=027598355a",
+        "typoraDiff": "data/css-var/typora-diff.png?v=32b2fdfc44"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · css-var</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"box solid\"></div>\n  <div class=\"box ring\"></div>\n  <div class=\"box alpha\"></div>\n</div>\n</body>\n</html>\n",
