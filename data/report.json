@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:33:12.029Z",
+  "updatedAt": "2026-12-08T13:48:58.099Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 81,
-  "total": 81,
+  "passed": 82,
+  "total": 82,
   "cases": [
     {
       "id": "absolute-inset",
@@ -2037,6 +2037,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid-gap</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\"><i>1</i><i>2</i><i>3</i><i>4</i></div>\n</body>\n</html>\n",
         "css": "/* `gap: 10px` 是 row-gap / column-gap 的简写；不展开，轨道宽度就按「不含间距」分配，\n   四列各宽 7.5px（羊了个羊关卡卡 171 vs 163）。 */\nbody { margin: 0; background: #0b0f14; }\n.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 600px; margin: 20px; }\n.grid i { display: block; height: 40px; background: #2d6cdf; border-radius: 6px; }\n",
         "js": "// conformance case: grid-gap\nglobalThis.__case = \"grid-gap\";\n"
+      }
+    },
+    {
+      "id": "flex-item-lineheight",
+      "number": 82,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/flex-item-lineheight/reference.png?v=b04f6b40f6",
+        "typora": "data/flex-item-lineheight/typora.png?v=07e9175cef",
+        "typoraDiff": "data/flex-item-lineheight/typora-diff.png?v=71ee40c327"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-item-lineheight</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\"><button class=\"btn\">开始闯关</button><button class=\"btn\">玩法说明</button></div>\n</body>\n</html>\n",
+        "css": "/* flex 行里的按钮高度由**行盒**决定：font 17px/700 的 normal 行高是 22，\n   加 padding 14×2 + border 1×2 = 52。若把行盒按 20 算，整个按钮矮 2px，\n   卡片高度、按钮基线跟着全错（羊了个羊的 .menu-actions）。\n   这里带上游戏里真实存在的两个条件：letter-spacing: .02em 与 flex-wrap: wrap。 */\nbody { margin: 0; background: #0b0f14; color: #e8eef6; }\n.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 40px 0; }\n.btn {\n  display: block; padding: 14px 30px; border: 1px solid #3a4552; border-radius: 14px;\n  background: #a6e15c; color: #10200f; font: 700 17px \"Segoe UI\", sans-serif; box-sizing: border-box;\n  letter-spacing: .02em;\n}\n",
+        "js": "// conformance case: flex-item-lineheight\nglobalThis.__case = \"flex-item-lineheight\";\n"
       }
     }
   ]
