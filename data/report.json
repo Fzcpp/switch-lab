@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:21:53.585Z",
+  "updatedAt": "2026-12-08T11:13:11.950Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,7 +11,7 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 72,
+  "passed": 75,
   "total": 75,
   "cases": [
     {
@@ -1817,21 +1817,21 @@
     {
       "id": "button-center",
       "number": 73,
-      "pass": false,
-      "reason": "paint+blob+rects",
-      "paint": 0.0051,
-      "blob": 1500,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 1,
       "ink": 0,
-      "rects": 2,
+      "rects": 0,
       "compared": 4,
-      "maxDelta": 50,
+      "maxDelta": 0,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
         "reference": "data/button-center/reference.png?v=82d3c745a9",
-        "typora": "data/button-center/typora.png?v=ef5d7ff941",
-        "typoraDiff": "data/button-center/typora-diff.png?v=2e6f0ab02c"
+        "typora": "data/button-center/typora.png?v=6687d8c905",
+        "typoraDiff": "data/button-center/typora-diff.png?v=dc05ef95ee"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · button-center</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <button class=\"btn primary\" type=\"button\">开始闯关</button>\n  <button class=\"btn ghost\" type=\"button\">玩法说明</button>\n</div>\n</body>\n</html>\n",
@@ -1842,21 +1842,21 @@
     {
       "id": "gradient-text",
       "number": 74,
-      "pass": false,
-      "reason": "blob+rects",
-      "paint": 0.0001,
-      "blob": 70,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
       "ink": 0,
-      "rects": 1,
+      "rects": 0,
       "compared": 3,
-      "maxDelta": 4.2,
+      "maxDelta": 0.01,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
         "reference": "data/gradient-text/reference.png?v=55d72c70fd",
-        "typora": "data/gradient-text/typora.png?v=27f6781113",
-        "typoraDiff": "data/gradient-text/typora-diff.png?v=377f98d23c"
+        "typora": "data/gradient-text/typora.png?v=40bb23b1fd",
+        "typoraDiff": "data/gradient-text/typora-diff.png?v=8a2525bf09"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · gradient-text</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<h1 class=\"logo\">羊了个羊<span class=\"tag\">3D</span></h1>\n</body>\n</html>\n",
@@ -1866,18 +1866,22 @@
     },
     {
       "id": "filter-drop-shadow",
-      "number": null,
-      "pass": false,
-      "reason": "缺运行时表",
-      "ink": null,
-      "rects": null,
-      "compared": null,
-      "maxDelta": null,
-      "text": null,
+      "number": 75,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/filter-drop-shadow/reference.png?v=37d3334e6c"
+        "reference": "data/filter-drop-shadow/reference.png?v=37d3334e6c",
+        "typora": "data/filter-drop-shadow/typora.png?v=5bfd2fd209",
+        "typoraDiff": "data/filter-drop-shadow/typora-diff.png?v=0af18a7a25"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · filter-drop-shadow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"chip one\">3D</div>\n  <div class=\"chip two\">冷却</div>\n</div>\n</body>\n</html>\n",
