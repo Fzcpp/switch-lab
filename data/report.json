@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:37:28.464Z",
+  "updatedAt": "2026-12-08T10:21:53.585Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 70,
-  "total": 70,
+  "passed": 72,
+  "total": 75,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1762,6 +1762,127 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · em-font-size</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"hint\">点亮的牌才能拿 · <kbd>1</kbd> 提示 · <kbd>Esc</kbd> 暂停</p>\n</body>\n</html>\n",
         "css": "/* kbd 的 font-size: .8em 要按父字号换算：解析不到就是键帽里的字和盒子都偏大。 */\nkbd {\n  display: inline-block; padding: 1px 6px; border: 1px solid #3a4552;\n  border-bottom-width: 2px; border-radius: 6px; background: rgba(255, 255, 255, .06);\n  font-size: .8em; line-height: 1.4; color: #a8bdb2;\n}\nbody { margin: 0; background: #0b0f14; color: #e8eef6; font: 14px/1.6 \"Segoe UI\", sans-serif; }\n.hint { margin: 16px; }\n",
         "js": "// conformance case: em-font-size\nglobalThis.__case = \"em-font-size\";\n"
+      }
+    },
+    {
+      "id": "selector-compound",
+      "number": 71,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/selector-compound/reference.png?v=f317d77d89",
+        "typora": "data/selector-compound/typora.png?v=5a3f47a240",
+        "typoraDiff": "data/selector-compound/typora-diff.png?v=f36fdf7612"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · selector-compound</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"card active\">选中</div>\n  <div class=\"card\">未选</div>\n</div>\n</body>\n</html>\n",
+        "css": "/* 复合类选择器（.card.active）必须同时满足两个类才命中，且优先级高于 .card。\n   羊了个羊的关卡卡就是靠它上色的：匹配不到就整块透明。 */\nbody { margin: 0; background: #0b0f14; }\n.row { display: flex; gap: 16px; padding: 16px; }\n.card { width: 140px; height: 72px; border-radius: 10px; border: 1px solid #3a4552; background: #1a2430; color: #e8eef6; font: 13px/72px \"Segoe UI\", sans-serif; text-align: center; }\n.card.active { background: #2d6cdf; border-color: #a6e15c; box-shadow: 0 0 0 2px #a6e15c inset; color: #fff; }\n",
+        "js": "// conformance case: selector-compound\nglobalThis.__case = \"selector-compound\";\n"
+      }
+    },
+    {
+      "id": "pointer-events",
+      "number": 72,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/pointer-events/reference.png?v=c129c8af5d",
+        "typora": "data/pointer-events/typora.png?v=386cfcba24",
+        "typoraDiff": "data/pointer-events/typora-diff.png?v=af406789d8"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · pointer-events</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"under\" id=\"under\"></div>\n  <div class=\"over\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* pointer-events: none 的覆盖层要让事件落到下面那层（羊了个羊的 vignette 与\n   play-ui 都是这种叠法）。整层吞事件，牌就点不动。 */\nbody { margin: 0; background: #0b0f14; }\n.stage { position: relative; width: 240px; height: 140px; margin: 20px; }\n.under { position: absolute; inset: 0; border-radius: 10px; background: #1a2430; border: 1px solid #3a4552; }\n.under[data-hit=\"1\"] { background: #2fbf71; border-color: #2fbf71; }\n.over { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 0, .45) 100%); }\n",
+        "js": "// conformance case: pointer-events\nglobalThis.__case = \"pointer-events\";\nconst under = document.getElementById(\"under\");\nunder.addEventListener(\"pointerdown\", () => { under.dataset.hit = \"1\"; });\n"
+      }
+    },
+    {
+      "id": "button-center",
+      "number": 73,
+      "pass": false,
+      "reason": "paint+blob+rects",
+      "paint": 0.0051,
+      "blob": 1500,
+      "ink": 0,
+      "rects": 2,
+      "compared": 4,
+      "maxDelta": 50,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/button-center/reference.png?v=82d3c745a9",
+        "typora": "data/button-center/typora.png?v=ef5d7ff941",
+        "typoraDiff": "data/button-center/typora-diff.png?v=2e6f0ab02c"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · button-center</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <button class=\"btn primary\" type=\"button\">开始闯关</button>\n  <button class=\"btn ghost\" type=\"button\">玩法说明</button>\n</div>\n</body>\n</html>\n",
+        "css": "/* 按钮里的文字要垂直、水平居中：按钮默认是 inline-block + text-align:center，\n   我们改 flex 之后必须真的居中（羊了个羊的「玩法说明」原来偏下）。 */\nbody { margin: 0; background: #0b0f14; }\n.row { display: flex; gap: 12px; padding: 16px; }\n.btn {\n  display: inline-flex; align-items: center; justify-content: center;\n  min-width: 131px; height: 52px; padding: 0 24px; border-radius: 14px;\n  border: 1px solid #3a4552; font: 700 17px/1 \"Segoe UI\", sans-serif;\n}\n.primary { background: #a6e15c; color: #10200f; border-color: #a6e15c; }\n.ghost { background: rgba(255, 255, 255, .06); color: #a6e15c; }\n",
+        "js": "// conformance case: button-center\nglobalThis.__case = \"button-center\";\n"
+      }
+    },
+    {
+      "id": "gradient-text",
+      "number": 74,
+      "pass": false,
+      "reason": "blob+rects",
+      "paint": 0.0001,
+      "blob": 70,
+      "ink": 0,
+      "rects": 1,
+      "compared": 3,
+      "maxDelta": 4.2,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/gradient-text/reference.png?v=55d72c70fd",
+        "typora": "data/gradient-text/typora.png?v=27f6781113",
+        "typoraDiff": "data/gradient-text/typora-diff.png?v=377f98d23c"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · gradient-text</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<h1 class=\"logo\">羊了个羊<span class=\"tag\">3D</span></h1>\n</body>\n</html>\n",
+        "css": "/* 渐变文字：背景画在字形里（-webkit-background-clip: text + 透明字色）。\n   不支持就会变成一条渐变块或者透明字（标题完全看不见）。 */\nbody { margin: 0; background: #0b0f14; }\n.logo {\n  margin: 0; padding: 12px 16px; font: 900 48px/1.05 \"Segoe UI\", sans-serif;\n  background: linear-gradient(180deg, #ffffff 0%, #d9eccf 55%, #a6e15c 100%);\n  -webkit-background-clip: text; background-clip: text; color: transparent;\n}\n.tag {\n  margin-left: 8px; padding: 4px 10px; border-radius: 9px; font-size: 16px;\n  background: #7ee081; color: #10200f; -webkit-background-clip: border-box; background-clip: border-box;\n}\n",
+        "js": "// conformance case: gradient-text\nglobalThis.__case = \"gradient-text\";\n"
+      }
+    },
+    {
+      "id": "filter-drop-shadow",
+      "number": null,
+      "pass": false,
+      "reason": "缺运行时表",
+      "ink": null,
+      "rects": null,
+      "compared": null,
+      "maxDelta": null,
+      "text": null,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/filter-drop-shadow/reference.png?v=37d3334e6c"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · filter-drop-shadow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"chip one\">3D</div>\n  <div class=\"chip two\">冷却</div>\n</div>\n</body>\n</html>\n",
+        "css": "/* filter: drop-shadow 按「可见形状」投影（含圆角，不像 box-shadow 那样投盒子）。\n   羊了个羊的标题与徽标都用了它，不实现就是完全没有立体感。 */\nbody { margin: 0; background: #0b0f14; }\n.row { display: flex; gap: 20px; padding: 24px; }\n.chip { width: 72px; height: 40px; border-radius: 12px; display: grid; place-items: center; font: 700 15px/1 \"Segoe UI\", sans-serif; }\n.one { background: #a6e15c; color: #10200f; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .22)) drop-shadow(0 12px 26px rgba(0, 0, 0, .3)); }\n.two { background: #b18cff; color: #140a26; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }\n",
+        "js": "// conformance case: filter-drop-shadow\nglobalThis.__case = \"filter-drop-shadow\";\n"
       }
     }
   ]
