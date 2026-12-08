@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T06:22:41.150Z",
+  "updatedAt": "2026-12-08T06:37:57.736Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,7 +11,7 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 62,
+  "passed": 61,
   "total": 62,
   "v1": {
     "passed": 56,
@@ -1275,10 +1275,10 @@
     {
       "id": "pseudo-content",
       "number": 39,
-      "pass": true,
-      "reason": null,
+      "pass": false,
+      "reason": "blob",
       "paint": 0,
-      "blob": 0,
+      "blob": 19,
       "ink": 0,
       "rects": 0,
       "compared": 5,
@@ -2004,7 +2004,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 14,
+      "blob": 0,
       "ink": 0,
       "rects": 0,
       "compared": 13,
