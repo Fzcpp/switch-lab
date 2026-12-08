@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T07:45:04.210Z",
+  "updatedAt": "2026-12-08T09:01:25.251Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -11,8 +11,8 @@
     "inkMax": 0.5,
     "tolerance": 3
   },
-  "passed": 62,
-  "total": 62,
+  "passed": 65,
+  "total": 66,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1562,6 +1562,106 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-wrap</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"a\" id=\"cjk\">自动高度的段落不写死高度，宽度固定之后文字一直排下去，行数由浏览器算出来，盒子的高度必须等于真实行数乘以行高，不能把整段当成一行塞进去。</p>\n<p class=\"b\" id=\"nowrap\">这一段强制不换行，即使宽度不够也保持单行，横向溢出到容器外面去。</p>\n<p class=\"c\" id=\"longword\">前缀 Supercalifragilisticexpialidociousistheword 后缀，超长的英文单词不能从中间断开，只能整词溢出。</p>\n<p class=\"d\" id=\"mixed\">混排一行：<span class=\"big\">大字</span>与小字在同一行，行盒按最高的行内盒撑开，第二行继续排下来看基线对不对。</p>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:20px;background:#0b0f14;color:#e6edf3;font:16px/28px sans-serif}\np{width:340px;margin:0 0 16px;background:#111a24}\n.b{white-space:nowrap}\n.big{font-size:26px;line-height:34px}\n",
         "js": "// conformance case: text-wrap\nglobalThis.__case = 'text-wrap';\n"
+      }
+    },
+    {
+      "id": "hidden-toggle",
+      "number": 63,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/hidden-toggle/reference.png?v=8d8060cd16",
+        "typora": "data/hidden-toggle/typora.png?v=8d8060cd16",
+        "typoraDiff": "data/hidden-toggle/typora-diff.png?v=1b64f808fe"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · hidden-toggle</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stack\">\n  <div class=\"box a\" id=\"a\" hidden></div>\n  <div class=\"box b\" id=\"b\"></div>\n  <div class=\"box c\" id=\"c\" hidden></div>\n  <div class=\"box d\" id=\"d\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* [hidden] 用作者规则强制 display:none；脚本取消 hidden 后必须重新回到布局。\n   级联结果被缓存住、只标脏布局不清缓存，就会留下一个再也显示不出来的盒子。 */\n[hidden] { display: none !important; }\nbody { margin: 0; background: #0b0f14; }\n/* overflow:hidden 让 .stack 自成 BFC：末尾子元素的下外边距留在盒内，\n   这一例只考 hidden 的开关，不把外边距合并混进来。 */\n.stack { width: 200px; margin: 12px; overflow: hidden; }\n.box { height: 24px; margin-bottom: 8px; background: #2d6cdf; }\n.a { background: #ff9f43; }\n.b { background: #2fbf71; }\n.c { background: #b18cff; }\n.d { background: #e6edf3; }\n",
+        "js": "// conformance case: hidden-toggle\nglobalThis.__case = \"hidden-toggle\";\n// 三条路径各走一次：property 取消隐藏、setAttribute 隐藏、removeAttribute 取消隐藏。\ndocument.getElementById(\"a\").hidden = false;\ndocument.getElementById(\"b\").setAttribute(\"hidden\", \"\");\ndocument.getElementById(\"c\").removeAttribute(\"hidden\");\n"
+      }
+    },
+    {
+      "id": "background-image-url",
+      "number": 64,
+      "pass": false,
+      "reason": "paint+blob",
+      "paint": 0.0481,
+      "blob": 780,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/background-image-url/reference.png?v=140044b95a",
+        "typora": "data/background-image-url/typora.png?v=7c555a7b69",
+        "typoraDiff": "data/background-image-url/typora-diff.png?v=9486112249"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-image-url</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"box cover\"></div>\n  <div class=\"box contain\"></div>\n  <div class=\"box auto\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "/* background-image: url(data:) 必须被解析、解码并平铺；一层没画就是一整块底色。\n   这里只考「url 图层画不画」，所以三块都用固有尺寸平铺，不混 background-size。 */\nbody { margin: 0; background: #0b0f14; }\n.row { display: flex; gap: 12px; padding: 12px; }\n.box {\n  width: 120px; height: 80px; border-radius: 8px;\n  background-color: #1a2430;\n  background-image: url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect width='12' height='12' fill='%232d6cdf'/%3E%3Crect x='12' width='12' height='12' fill='%23ff9f43'/%3E%3C/svg%3E\");\n  background-repeat: repeat;\n}\n.cover { background-position: 0 0; }\n.contain { background-position: 8px 4px; }\n.auto { background-position: center; }\n",
+        "js": "// conformance case: background-image-url\nglobalThis.__case = \"background-image-url\";\n"
+      }
+    },
+    {
+      "id": "attr-reflection",
+      "number": 65,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 2,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0.01,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/attr-reflection/reference.png?v=fadfc27578",
+        "typora": "data/attr-reflection/typora.png?v=21209c7e3b",
+        "typoraDiff": "data/attr-reflection/typora-diff.png?v=d4380a4127"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · attr-reflection</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <button class=\"btn\" id=\"on\" disabled>脚本启用</button>\n  <button class=\"btn\" id=\"off\">脚本禁用</button>\n  <button class=\"btn\" id=\"plain\">原样</button>\n</div>\n</body>\n</html>\n",
+        "css": "/* `[disabled]` 是作者样式里的属性选择器：脚本改 `.disabled` 必须反射回属性，\n   否则取消禁用的按钮永远灰着、禁用的按钮永远亮着。 */\n[disabled] { opacity: .35; background: #2a3340; color: #7d8899; }\nbody { margin: 0; background: #0b0f14; }\n.row { display: flex; gap: 12px; padding: 12px; }\n.btn {\n  padding: 10px 16px; border-radius: 9px; border: 1px solid #3a4552;\n  background: #2d6cdf; color: #eef4fb; font: 14px/1.4 \"Segoe UI\", sans-serif;\n}\n",
+        "js": "// conformance case: attr-reflection\nglobalThis.__case = \"attr-reflection\";\n// 两条方向：取消禁用（应恢复可用样式）、禁用（应急变灰）。\ndocument.getElementById(\"on\").disabled = false;\ndocument.getElementById(\"off\").disabled = true;\n"
+      }
+    },
+    {
+      "id": "pointer-button",
+      "number": 66,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 2,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/pointer-button/reference.png?v=64086f68cd",
+        "typora": "data/pointer-button/typora.png?v=9f306fc502",
+        "typoraDiff": "data/pointer-button/typora-diff.png?v=6740cc81e4"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · pointer-button</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"pad\" id=\"pad\"></div>\n</body>\n</html>\n",
+        "css": "/* 指针事件要带上主键信息：游戏普遍以 `event.button === 0` 过滤左键。 */\nbody { margin: 0; background: #0b0f14; }\n.pad {\n  margin: 20px; width: 240px; height: 140px; border-radius: 10px;\n  background-color: #1a2430; border: 1px solid #3a4552;\n}\n.pad[data-button=\"0\"] { background-color: #2fbf71; border-color: #2fbf71; }\n.pad[data-button=\"other\"] { background-color: #ff9f43; border-color: #ff9f43; }\n",
+        "js": "// conformance case: pointer-button\n// 判定集在 (140,90) 点一次左键（见 cases.json 的 clicks）：命中 → pointerdown →\n// event.button === 0 → data-button=\"0\" → 变绿。缺 button 字段就停在深灰。\nglobalThis.__case = \"pointer-button\";\nconst pad = document.getElementById(\"pad\");\npad.addEventListener(\"pointerdown\", (event) => {\n  pad.dataset.button = event.button === 0 ? \"0\" : \"other\";\n});\n"
       }
     }
   ]
