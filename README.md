@@ -16,8 +16,8 @@ npm run refresh --collect-only
 ```
 
 `npm run refresh` 内部调用 `../../typora/tools/conformance-typora.mjs`，产物落在
-`switch/verify-output/conformance-typora/`（report.json + 每例 adapted/diff 图）；
-原版参考截图从 `switch/verify-output/conformance/<id>/reference.png` 取。
+`typora/verify-output/conformance-typora/`（report.json + 每例 adapted/diff 图）；
+原版参考截图从 `typora/verify-output/conformance/<id>/reference.png` 取。
 
 判据：paint ≤0.5%、最大连通块 ≤16px、墨迹剖面位移 ≤0.5px，且盒（容差 3px）/文本/结构零差异。
 
@@ -33,5 +33,5 @@ npm run build   # 页面 + data/ → site/
 ## 约定
 
 - 全中文界面，与总站一致的深色街机风。
-- 一个用例 = 一个机制 = 一个目录（`switch/conformance/cases/<id>/`），不要在一个用例里混多个机制。
+- 一个用例 = 一个机制 = 一个目录（`typora/conformance/cases/<id>/`），不要在一个用例里混多个机制。
 - 判据不达标的用例在页面上照常显示，不做美化。

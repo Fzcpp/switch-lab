@@ -4,9 +4,9 @@
  *   node tools/refresh.mjs                # 跑 typora 判定集，再收集结论与截图
  *   node tools/refresh.mjs --collect-only # 只收现有结论（不重跑）
  *
- * 数据源：switch/verify-output/conformance-typora/report.json（typora/tools/conformance-typora.mjs 产出）。
- * 原版参考截图取自同一判定集的公共目录 switch/verify-output/conformance/<id>/reference.png。
- * 需要在同级目录有 switch 与 typora 两个仓库并装好依赖，浏览器优先用 CHROME。
+ * 数据源：typora/verify-output/conformance-typora/report.json（typora/tools/conformance-typora.mjs 产出）。
+ * 原版参考截图取自同一判定集的公共目录 typora/verify-output/conformance/<id>/reference.png。
+ * 需要在同级目录有 typora 仓库并装好依赖，浏览器优先用 CHROME。
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -15,7 +15,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const switchDir = path.resolve(process.env.SWITCH_DIR || path.join(root, "..", "..", "switch"));
 const typoraDir = path.resolve(process.env.TYPORA_DIR || path.join(root, "..", "..", "typora"));
 
 const passthrough = process.argv.slice(2);
@@ -40,7 +39,7 @@ if (!collectOnly) {
   run(path.join(typoraDir, "tools", "conformance-typora.mjs"), typoraDir, "typora 判定集（v2）");
 }
 
-const v2Dir = path.join(switchDir, "verify-output", "conformance-typora");
+const v2Dir = path.join(typoraDir, "verify-output", "conformance-typora");
 const v2Path = path.join(v2Dir, "report.json");
 if (!existsSync(v2Path)) {
   console.error("[switch-lab] 没有 v2 结论：" + v2Path + "；先跑 node tools/refresh.mjs（不 collect-only）");
@@ -49,9 +48,9 @@ if (!existsSync(v2Path)) {
 const v2 = JSON.parse(readFileSync(v2Path, "utf8"));
 
 // 原版参考图（Chrome 截图）放在判定集的公共目录里。
-const refDir = path.join(switchDir, "verify-output", "conformance");
+const refDir = path.join(typoraDir, "verify-output", "conformance");
 
-const caseDir = path.join(switchDir, "conformance", "cases");
+const caseDir = path.join(typoraDir, "conformance", "cases");
 const caseCount = existsSync(caseDir)
   ? readdirSync(caseDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_") && !entry.name.startsWith(".")).length
