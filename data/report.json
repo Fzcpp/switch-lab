@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:00:45.685Z",
+  "updatedAt": "2026-12-09T13:30:55.070Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 98,
-  "total": 98,
+  "passed": 99,
+  "total": 99,
   "cases": [
     {
       "id": "absolute-inset",
@@ -2463,6 +2463,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · bottom anchored auto height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\" id=\"wrap\">\n  <div class=\"bottom stack\" id=\"stack\">\n    <div class=\"row\"></div><div class=\"row\"></div><div class=\"row\"></div>\n  </div>\n  <div class=\"bottom tray\" id=\"tray\">卡槽</div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#0b0f14;font:12px sans-serif}\n.wrap{position:relative;width:400px;height:300px;margin:16px;background:#111a24}\n.bottom{position:absolute;bottom:24px}\n.stack{left:20px;display:grid;gap:8px}\n.row{height:30px;width:60px;background:#2d6cdf}\n.tray{right:20px;padding:10px 14px;background:#2fbf71;border-radius:8px}\n",
         "js": "// conformance case: bottom anchored auto height\nglobalThis.__case = 'bottom-anchored-auto-height';\n"
+      }
+    },
+    {
+      "id": "progress-track-radius",
+      "number": 99,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 2,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/progress-track-radius/reference.png?v=d98354bb9a",
+        "typora": "data/progress-track-radius/typora.png?v=d2bda30c64",
+        "typoraDiff": "data/progress-track-radius/typora-diff.png?v=dc5b97a97d"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · progress track radius</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\" id=\"wrap\">\n  <div class=\"track\" id=\"track\"><i class=\"fill\" id=\"fill\"></i></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#b0a06e;font:12px sans-serif}\n.wrap{position:relative;width:360px;margin:16px;padding:5px 10px;border-radius:20px;background:rgba(9,22,19,.75)}\n.track{height:6px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.45)}\n.fill{display:block;height:100%;width:40%;border-radius:6px;background:#a6e15c}\n",
+        "js": "// conformance case: progress track radius\nglobalThis.__case = 'progress-track-radius';\n"
       }
     }
   ]
