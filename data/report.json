@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T18:45:57.780Z",
+  "updatedAt": "2026-12-09T20:00:35.034Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -131,7 +131,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-boxes/reference.png?v=dfabedc0e3",
-        "typora": "data/inline-boxes/typora.png?v=a11dd4bbab",
+        "typora": "data/inline-boxes/typora.png?v=ead579272e",
         "typoraDiff": "data/inline-boxes/typora-diff.png?v=870fb6fb16"
       },
       "source": {
@@ -381,7 +381,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/background-layers/reference.png?v=b122af16cb",
-        "typora": "data/background-layers/typora.png?v=d24582bd47",
+        "typora": "data/background-layers/typora.png?v=ba37b04ebf",
         "typoraDiff": "data/background-layers/typora-diff.png?v=53956812bf"
       },
       "source": {
@@ -406,7 +406,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/border-sides/reference.png?v=24f224930c",
-        "typora": "data/border-sides/typora.png?v=8de74ba577",
+        "typora": "data/border-sides/typora.png?v=b6a3c4dcab",
         "typoraDiff": "data/border-sides/typora-diff.png?v=93cc77b3d5"
       },
       "source": {
@@ -431,7 +431,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/transform-bounds/reference.png?v=027bfb5752",
-        "typora": "data/transform-bounds/typora.png?v=397640ae49",
+        "typora": "data/transform-bounds/typora.png?v=c2a4a7a849",
         "typoraDiff": "data/transform-bounds/typora-diff.png?v=6d0888fedd"
       },
       "source": {
@@ -531,7 +531,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/transform-units/reference.png?v=cca8cadbc7",
-        "typora": "data/transform-units/typora.png?v=66e60fceea",
+        "typora": "data/transform-units/typora.png?v=07b1138cdd",
         "typoraDiff": "data/transform-units/typora-diff.png?v=2533e70851"
       },
       "source": {
@@ -606,7 +606,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/background-sizing/reference.png?v=009d688724",
-        "typora": "data/background-sizing/typora.png?v=bbe2a0d377",
+        "typora": "data/background-sizing/typora.png?v=792c7bfa10",
         "typoraDiff": "data/background-sizing/typora-diff.png?v=b9177a44ca"
       },
       "source": {
@@ -1406,7 +1406,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/canvas-in-frame/reference.png?v=372f5d5f48",
-        "typora": "data/canvas-in-frame/typora.png?v=a7fc0c99b1",
+        "typora": "data/canvas-in-frame/typora.png?v=84ff527362",
         "typoraDiff": "data/canvas-in-frame/typora-diff.png?v=8846a8f504"
       },
       "source": {
@@ -1756,7 +1756,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/em-font-size/reference.png?v=e5078d214e",
-        "typora": "data/em-font-size/typora.png?v=684f7c3301",
+        "typora": "data/em-font-size/typora.png?v=67696a687a",
         "typoraDiff": "data/em-font-size/typora-diff.png?v=c3c10c19f2"
       },
       "source": {
@@ -2506,7 +2506,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/radius-dashed-alpha-border/reference.png?v=7597e97b2d",
-        "typora": "data/radius-dashed-alpha-border/typora.png?v=e91da651f3",
+        "typora": "data/radius-dashed-alpha-border/typora.png?v=e57056425b",
         "typoraDiff": "data/radius-dashed-alpha-border/typora-diff.png?v=7ea35afde5"
       },
       "source": {
@@ -2806,7 +2806,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/transform-origin-rotate/reference.png?v=9af3480f19",
-        "typora": "data/transform-origin-rotate/typora.png?v=1799f437c9",
+        "typora": "data/transform-origin-rotate/typora.png?v=0363507b39",
         "typoraDiff": "data/transform-origin-rotate/typora-diff.png?v=0457628945"
       },
       "source": {
@@ -2881,7 +2881,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/transition-frozen/reference.png?v=99895d4e3b",
-        "typora": "data/transition-frozen/typora.png?v=2ce3680083",
+        "typora": "data/transition-frozen/typora.png?v=bc02306752",
         "typoraDiff": "data/transition-frozen/typora-diff.png?v=ebe89c46d0"
       },
       "source": {
@@ -2906,7 +2906,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/hit-transform-visual/reference.png?v=b61514b6e6",
-        "typora": "data/hit-transform-visual/typora.png?v=6472124d57",
+        "typora": "data/hit-transform-visual/typora.png?v=ac6d136897",
         "typoraDiff": "data/hit-transform-visual/typora-diff.png?v=88b66ad8a4"
       },
       "source": {
