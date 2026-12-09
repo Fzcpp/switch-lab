@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T17:57:32.678Z",
+  "updatedAt": "2026-12-09T08:53:20.351Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -9,10 +9,11 @@
     "paintMax": 0.005,
     "blobMax": 16,
     "inkMax": 0.5,
+    "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 90,
-  "total": 90,
+  "passed": 97,
+  "total": 97,
   "cases": [
     {
       "id": "absolute-inset",
@@ -55,7 +56,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/box-sizing/reference.png?v=c1d0a257e0",
-        "typora": "data/box-sizing/typora.png?v=a20cac52a0",
+        "typora": "data/box-sizing/typora.png?v=589c58e568",
         "typoraDiff": "data/box-sizing/typora-diff.png?v=fc28f1e9e2"
       },
       "source": {
@@ -130,7 +131,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-boxes/reference.png?v=dfabedc0e3",
-        "typora": "data/inline-boxes/typora.png?v=7726a5017a",
+        "typora": "data/inline-boxes/typora.png?v=058cbf51eb",
         "typoraDiff": "data/inline-boxes/typora-diff.png?v=870fb6fb16"
       },
       "source": {
@@ -155,7 +156,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/min-max-clamp/reference.png?v=40b49debc7",
-        "typora": "data/min-max-clamp/typora.png?v=bd83353d6b",
+        "typora": "data/min-max-clamp/typora.png?v=957f3d1bab",
         "typoraDiff": "data/min-max-clamp/typora-diff.png?v=bd2840aee3"
       },
       "source": {
@@ -180,7 +181,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/percentage-height/reference.png?v=fdf1122991",
-        "typora": "data/percentage-height/typora.png?v=31b1ddc5b9",
+        "typora": "data/percentage-height/typora.png?v=3b8f0d4ef8",
         "typoraDiff": "data/percentage-height/typora-diff.png?v=5acac96323"
       },
       "source": {
@@ -205,8 +206,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/radius-shadow/reference.png?v=27d8a095ad",
-        "typora": "data/radius-shadow/typora.png?v=e1814dbc70",
-        "typoraDiff": "data/radius-shadow/typora-diff.png?v=8340802bc2"
+        "typora": "data/radius-shadow/typora.png?v=e165c8895b",
+        "typoraDiff": "data/radius-shadow/typora-diff.png?v=d47ca378b1"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · radius & shadow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"dot\" id=\"dot\"></div><div class=\"pill\" id=\"pill\"></div>\n  <div class=\"ellipse\" id=\"ellipse\"></div><div class=\"hard\" id=\"hard\"></div>\n</div>\n</body>\n</html>\n",
@@ -230,7 +231,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-baseline/reference.png?v=1dfabc6049",
-        "typora": "data/inline-baseline/typora.png?v=0ac9f0558f",
+        "typora": "data/inline-baseline/typora.png?v=ae058faad5",
         "typoraDiff": "data/inline-baseline/typora-diff.png?v=6c68930bbe"
       },
       "source": {
@@ -255,7 +256,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-indent/reference.png?v=52ac83480f",
-        "typora": "data/text-indent/typora.png?v=43d2bae900",
+        "typora": "data/text-indent/typora.png?v=a2efa14780",
         "typoraDiff": "data/text-indent/typora-diff.png?v=08a37f034b"
       },
       "source": {
@@ -280,7 +281,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-mechanics/reference.png?v=19a71c6acb",
-        "typora": "data/text-mechanics/typora.png?v=dd8f3e98dc",
+        "typora": "data/text-mechanics/typora.png?v=498899ba7d",
         "typoraDiff": "data/text-mechanics/typora-diff.png?v=c3635444b6"
       },
       "source": {
@@ -305,7 +306,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-overflow/reference.png?v=2bc6bd6acc",
-        "typora": "data/text-overflow/typora.png?v=09abbccb81",
+        "typora": "data/text-overflow/typora.png?v=c163b4b4b1",
         "typoraDiff": "data/text-overflow/typora-diff.png?v=ae6c157988"
       },
       "source": {
@@ -380,7 +381,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/background-layers/reference.png?v=b122af16cb",
-        "typora": "data/background-layers/typora.png?v=6f58437530",
+        "typora": "data/background-layers/typora.png?v=38157aa55f",
         "typoraDiff": "data/background-layers/typora-diff.png?v=5eb0d035ea"
       },
       "source": {
@@ -405,7 +406,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/border-sides/reference.png?v=24f224930c",
-        "typora": "data/border-sides/typora.png?v=3973b7c61d",
+        "typora": "data/border-sides/typora.png?v=2ba00daf09",
         "typoraDiff": "data/border-sides/typora-diff.png?v=dbcb7f062b"
       },
       "source": {
@@ -430,7 +431,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/transform-bounds/reference.png?v=027bfb5752",
-        "typora": "data/transform-bounds/typora.png?v=c2a4a7a849",
+        "typora": "data/transform-bounds/typora.png?v=08b9b20a46",
         "typoraDiff": "data/transform-bounds/typora-diff.png?v=6d0888fedd"
       },
       "source": {
@@ -455,7 +456,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/flex-wrap-rows/reference.png?v=4080af05e6",
-        "typora": "data/flex-wrap-rows/typora.png?v=ccff16b60f",
+        "typora": "data/flex-wrap-rows/typora.png?v=300072d035",
         "typoraDiff": "data/flex-wrap-rows/typora-diff.png?v=aa64df8fd4"
       },
       "source": {
@@ -480,7 +481,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-flex-trim/reference.png?v=2a023e6e4e",
-        "typora": "data/inline-flex-trim/typora.png?v=ddfe7602c0",
+        "typora": "data/inline-flex-trim/typora.png?v=4dba74e842",
         "typoraDiff": "data/inline-flex-trim/typora-diff.png?v=dc257dcc94"
       },
       "source": {
@@ -505,7 +506,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/line-height-normal/reference.png?v=aaba93e085",
-        "typora": "data/line-height-normal/typora.png?v=cff01616d7",
+        "typora": "data/line-height-normal/typora.png?v=4128baf86e",
         "typoraDiff": "data/line-height-normal/typora-diff.png?v=9e45e118f3"
       },
       "source": {
@@ -530,7 +531,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/transform-units/reference.png?v=cca8cadbc7",
-        "typora": "data/transform-units/typora.png?v=ecd3ac91c9",
+        "typora": "data/transform-units/typora.png?v=6ac62a8110",
         "typoraDiff": "data/transform-units/typora-diff.png?v=2533e70851"
       },
       "source": {
@@ -555,7 +556,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/whitespace-align/reference.png?v=94a5ca8977",
-        "typora": "data/whitespace-align/typora.png?v=03a72c91de",
+        "typora": "data/whitespace-align/typora.png?v=b432b84318",
         "typoraDiff": "data/whitespace-align/typora-diff.png?v=50187d85fe"
       },
       "source": {
@@ -630,7 +631,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/dom-runtime/reference.png?v=af0378af6e",
-        "typora": "data/dom-runtime/typora.png?v=c2b8d80f0e",
+        "typora": "data/dom-runtime/typora.png?v=2590a24f34",
         "typoraDiff": "data/dom-runtime/typora-diff.png?v=2bb04a5793"
       },
       "source": {
@@ -705,8 +706,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/box-shadow-inset/reference.png?v=9808582978",
-        "typora": "data/box-shadow-inset/typora.png?v=3866159b77",
-        "typoraDiff": "data/box-shadow-inset/typora-diff.png?v=3b06ff5d77"
+        "typora": "data/box-shadow-inset/typora.png?v=59b4ef30dc",
+        "typoraDiff": "data/box-shadow-inset/typora-diff.png?v=c13c23ff57"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · box-shadow-inset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"></div>\n<div class=\"ring\"></div>\n</body>\n</html>\n",
@@ -905,7 +906,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/line-clamp/reference.png?v=7a81ed5a82",
-        "typora": "data/line-clamp/typora.png?v=95c1c24ed7",
+        "typora": "data/line-clamp/typora.png?v=83a19afed4",
         "typoraDiff": "data/line-clamp/typora-diff.png?v=1d34989695"
       },
       "source": {
@@ -930,8 +931,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/list-markers/reference.png?v=88db8669db",
-        "typora": "data/list-markers/typora.png?v=88a6e9ee5c",
-        "typoraDiff": "data/list-markers/typora-diff.png?v=e6b80fdd5e"
+        "typora": "data/list-markers/typora.png?v=4147e3c888",
+        "typoraDiff": "data/list-markers/typora-diff.png?v=c9260df913"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · list-markers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<ul class=\"disc\">\n  <li>一</li>\n  <li>二</li>\n  <li>三</li>\n  <li>四</li>\n  <li>五</li>\n  <li>六</li>\n</ul>\n</body>\n</html>\n",
@@ -980,7 +981,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/pseudo-content/reference.png?v=e9f1397beb",
-        "typora": "data/pseudo-content/typora.png?v=7d68853f38",
+        "typora": "data/pseudo-content/typora.png?v=e557ce9587",
         "typoraDiff": "data/pseudo-content/typora-diff.png?v=454489f892"
       },
       "source": {
@@ -1055,7 +1056,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-align-kinds/reference.png?v=7f7ffd00f2",
-        "typora": "data/text-align-kinds/typora.png?v=f868943e06",
+        "typora": "data/text-align-kinds/typora.png?v=d8cfc735ac",
         "typoraDiff": "data/text-align-kinds/typora-diff.png?v=2de549275b"
       },
       "source": {
@@ -1205,7 +1206,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/dom-api/reference.png?v=8280db0f6f",
-        "typora": "data/dom-api/typora.png?v=37c21e580a",
+        "typora": "data/dom-api/typora.png?v=89117c033e",
         "typoraDiff": "data/dom-api/typora-diff.png?v=c5e69f8129"
       },
       "source": {
@@ -1230,7 +1231,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/event-dispatch/reference.png?v=6a4adda82c",
-        "typora": "data/event-dispatch/typora.png?v=b9d61e925e",
+        "typora": "data/event-dispatch/typora.png?v=4198465545",
         "typoraDiff": "data/event-dispatch/typora-diff.png?v=4f90d31e30"
       },
       "source": {
@@ -1255,7 +1256,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/canvas-pixels/reference.png?v=1dfc2048f6",
-        "typora": "data/canvas-pixels/typora.png?v=ead57dd654",
+        "typora": "data/canvas-pixels/typora.png?v=13b00846af",
         "typoraDiff": "data/canvas-pixels/typora-diff.png?v=e8c367ca58"
       },
       "source": {
@@ -1280,7 +1281,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/image-object-fit/reference.png?v=07cb78fa50",
-        "typora": "data/image-object-fit/typora.png?v=9238e70b60",
+        "typora": "data/image-object-fit/typora.png?v=f8ff699ca8",
         "typoraDiff": "data/image-object-fit/typora-diff.png?v=f0114bc72b"
       },
       "source": {
@@ -1305,7 +1306,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/raf-timing/reference.png?v=e10a9dcd79",
-        "typora": "data/raf-timing/typora.png?v=7230ab99fc",
+        "typora": "data/raf-timing/typora.png?v=b9da52607f",
         "typoraDiff": "data/raf-timing/typora-diff.png?v=c55a5b24d0"
       },
       "source": {
@@ -1330,7 +1331,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/block-auto-height/reference.png?v=245fd0bf03",
-        "typora": "data/block-auto-height/typora.png?v=ca9cf3a6f2",
+        "typora": "data/block-auto-height/typora.png?v=71327a4945",
         "typoraDiff": "data/block-auto-height/typora-diff.png?v=4fba0e5e93"
       },
       "source": {
@@ -1355,7 +1356,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/flex-in-grid/reference.png?v=20983ea6ff",
-        "typora": "data/flex-in-grid/typora.png?v=b54746cec2",
+        "typora": "data/flex-in-grid/typora.png?v=9fb861088a",
         "typoraDiff": "data/flex-in-grid/typora-diff.png?v=34ddb2ec5d"
       },
       "source": {
@@ -1380,7 +1381,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/absolute-in-flex/reference.png?v=f9f846847a",
-        "typora": "data/absolute-in-flex/typora.png?v=6d917d15f3",
+        "typora": "data/absolute-in-flex/typora.png?v=86d04418fc",
         "typoraDiff": "data/absolute-in-flex/typora-diff.png?v=e34574ef40"
       },
       "source": {
@@ -1405,7 +1406,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/canvas-in-frame/reference.png?v=372f5d5f48",
-        "typora": "data/canvas-in-frame/typora.png?v=b3e0ba1aea",
+        "typora": "data/canvas-in-frame/typora.png?v=a6b84a8794",
         "typoraDiff": "data/canvas-in-frame/typora-diff.png?v=8846a8f504"
       },
       "source": {
@@ -1430,7 +1431,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/table-cell-flex/reference.png?v=66d094e985",
-        "typora": "data/table-cell-flex/typora.png?v=e3ad54fdd1",
+        "typora": "data/table-cell-flex/typora.png?v=2cd48ddac8",
         "typoraDiff": "data/table-cell-flex/typora-diff.png?v=b0eba713a8"
       },
       "source": {
@@ -1455,7 +1456,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/ui-controls/reference.png?v=e7af93dcc6",
-        "typora": "data/ui-controls/typora.png?v=a2bdf38783",
+        "typora": "data/ui-controls/typora.png?v=5a1656d65a",
         "typoraDiff": "data/ui-controls/typora-diff.png?v=f2efb302a5"
       },
       "source": {
@@ -1480,7 +1481,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/ui-animation/reference.png?v=a4d2703a89",
-        "typora": "data/ui-animation/typora.png?v=0ee5e948a2",
+        "typora": "data/ui-animation/typora.png?v=96b134ea6b",
         "typoraDiff": "data/ui-animation/typora-diff.png?v=53a4c6234b"
       },
       "source": {
@@ -1505,7 +1506,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/ui-interactive/reference.png?v=2280afd2de",
-        "typora": "data/ui-interactive/typora.png?v=04b05e06ec",
+        "typora": "data/ui-interactive/typora.png?v=c6d82ef9da",
         "typoraDiff": "data/ui-interactive/typora-diff.png?v=881cddbb17"
       },
       "source": {
@@ -1530,7 +1531,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-linebox/reference.png?v=4866666ec4",
-        "typora": "data/inline-linebox/typora.png?v=6f6210617a",
+        "typora": "data/inline-linebox/typora.png?v=61a58b4f3b",
         "typoraDiff": "data/inline-linebox/typora-diff.png?v=f8d6fbce4e"
       },
       "source": {
@@ -1555,7 +1556,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-wrap/reference.png?v=1afcaf7d27",
-        "typora": "data/text-wrap/typora.png?v=370061ad6a",
+        "typora": "data/text-wrap/typora.png?v=618da5bbeb",
         "typoraDiff": "data/text-wrap/typora-diff.png?v=71962e58b2"
       },
       "source": {
@@ -1630,8 +1631,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/attr-reflection/reference.png?v=fadfc27578",
-        "typora": "data/attr-reflection/typora.png?v=21209c7e3b",
-        "typoraDiff": "data/attr-reflection/typora-diff.png?v=d4380a4127"
+        "typora": "data/attr-reflection/typora.png?v=facfcdc18a",
+        "typoraDiff": "data/attr-reflection/typora-diff.png?v=ab3d1d2829"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · attr-reflection</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <button class=\"btn\" id=\"on\" disabled>脚本启用</button>\n  <button class=\"btn\" id=\"off\">脚本禁用</button>\n  <button class=\"btn\" id=\"plain\">原样</button>\n</div>\n</body>\n</html>\n",
@@ -1680,8 +1681,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/current-color/reference.png?v=54024e3f4b",
-        "typora": "data/current-color/typora.png?v=3e14bbc83f",
-        "typoraDiff": "data/current-color/typora-diff.png?v=d9b9d8d1f0"
+        "typora": "data/current-color/typora.png?v=a667b1e7e9",
+        "typoraDiff": "data/current-color/typora-diff.png?v=076cce51aa"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · current-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"eyebrow green\"><span class=\"dot\"></span> LOWPOLY 游戏厅</p>\n<p class=\"eyebrow amber\"><span class=\"dot\"></span> 立体三消</p>\n<div class=\"bar\"></div>\n</body>\n</html>\n",
@@ -1730,8 +1731,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/shadow-list/reference.png?v=a77949baeb",
-        "typora": "data/shadow-list/typora.png?v=1f5135c3e3",
-        "typoraDiff": "data/shadow-list/typora-diff.png?v=60f2c12e5a"
+        "typora": "data/shadow-list/typora.png?v=9b334f8b09",
+        "typoraDiff": "data/shadow-list/typora-diff.png?v=32778f4269"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · shadow-list</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"glow\"></div>\n  <div class=\"double\"></div>\n  <div class=\"ring\"></div>\n</div>\n</body>\n</html>\n",
@@ -1755,7 +1756,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/em-font-size/reference.png?v=e5078d214e",
-        "typora": "data/em-font-size/typora.png?v=58de6083a0",
+        "typora": "data/em-font-size/typora.png?v=332c3b0cb4",
         "typoraDiff": "data/em-font-size/typora-diff.png?v=c3c10c19f2"
       },
       "source": {
@@ -1780,7 +1781,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/selector-compound/reference.png?v=f317d77d89",
-        "typora": "data/selector-compound/typora.png?v=5a3f47a240",
+        "typora": "data/selector-compound/typora.png?v=418c5f4899",
         "typoraDiff": "data/selector-compound/typora-diff.png?v=f36fdf7612"
       },
       "source": {
@@ -1820,7 +1821,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 1,
+      "blob": 0,
       "ink": 0,
       "rects": 0,
       "compared": 4,
@@ -1830,8 +1831,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/button-center/reference.png?v=82d3c745a9",
-        "typora": "data/button-center/typora.png?v=6687d8c905",
-        "typoraDiff": "data/button-center/typora-diff.png?v=dc05ef95ee"
+        "typora": "data/button-center/typora.png?v=64cc15d98c",
+        "typoraDiff": "data/button-center/typora-diff.png?v=01d32472c9"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · button-center</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <button class=\"btn primary\" type=\"button\">开始闯关</button>\n  <button class=\"btn ghost\" type=\"button\">玩法说明</button>\n</div>\n</body>\n</html>\n",
@@ -1855,7 +1856,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/gradient-text/reference.png?v=55d72c70fd",
-        "typora": "data/gradient-text/typora.png?v=40bb23b1fd",
+        "typora": "data/gradient-text/typora.png?v=0653194feb",
         "typoraDiff": "data/gradient-text/typora-diff.png?v=8a2525bf09"
       },
       "source": {
@@ -1880,7 +1881,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/filter-drop-shadow/reference.png?v=37d3334e6c",
-        "typora": "data/filter-drop-shadow/typora.png?v=5bfd2fd209",
+        "typora": "data/filter-drop-shadow/typora.png?v=d267d6fcb3",
         "typoraDiff": "data/filter-drop-shadow/typora-diff.png?v=0af18a7a25"
       },
       "source": {
@@ -1905,8 +1906,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/max-height-vh/reference.png?v=d12cd18229",
-        "typora": "data/max-height-vh/typora.png?v=4123c514d7",
-        "typoraDiff": "data/max-height-vh/typora-diff.png?v=e01fec5102"
+        "typora": "data/max-height-vh/typora.png?v=367df84677",
+        "typoraDiff": "data/max-height-vh/typora-diff.png?v=d22438538e"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · max-height-vh</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"panel\">\n    <p class=\"eyebrow\">低多边形游戏厅</p>\n    <h1 class=\"title\">羊了个羊</h1>\n    <p class=\"lead\">把叠成小山的图案搬进卡槽，三张一样就消掉。</p>\n    <div class=\"actions\"><button type=\"button\">开始闯关</button></div>\n  </div>\n</div>\n</body>\n</html>\n",
@@ -1930,7 +1931,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/grid-center-stretch/reference.png?v=8510314402",
-        "typora": "data/grid-center-stretch/typora.png?v=99a615a07b",
+        "typora": "data/grid-center-stretch/typora.png?v=d343a2e34d",
         "typoraDiff": "data/grid-center-stretch/typora-diff.png?v=183d4f3dda"
       },
       "source": {
@@ -1955,7 +1956,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/absolute-shrink/reference.png?v=5f4f0342fb",
-        "typora": "data/absolute-shrink/typora.png?v=157064756a",
+        "typora": "data/absolute-shrink/typora.png?v=90728ae456",
         "typoraDiff": "data/absolute-shrink/typora-diff.png?v=2173ee290d"
       },
       "source": {
@@ -1970,7 +1971,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 3,
+      "blob": 0,
       "ink": 0,
       "rects": 0,
       "compared": 3,
@@ -1980,8 +1981,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/emoji-line/reference.png?v=8b4cb36ad3",
-        "typora": "data/emoji-line/typora.png?v=cd0f2995f7",
-        "typoraDiff": "data/emoji-line/typora-diff.png?v=bb6e032d17"
+        "typora": "data/emoji-line/typora.png?v=2e844e97e5",
+        "typoraDiff": "data/emoji-line/typora-diff.png?v=64cd7101bd"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · emoji-line</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"><small>🔒 未解锁</small></div>\n</body>\n</html>\n",
@@ -2005,7 +2006,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/margin-auto-center/reference.png?v=87b62888a2",
-        "typora": "data/margin-auto-center/typora.png?v=79ed56f633",
+        "typora": "data/margin-auto-center/typora.png?v=74f7533420",
         "typoraDiff": "data/margin-auto-center/typora-diff.png?v=1598598530"
       },
       "source": {
@@ -2030,8 +2031,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/grid-gap/reference.png?v=2148098344",
-        "typora": "data/grid-gap/typora.png?v=5587542c94",
-        "typoraDiff": "data/grid-gap/typora-diff.png?v=aad452de06"
+        "typora": "data/grid-gap/typora.png?v=6fbed9bd7e",
+        "typoraDiff": "data/grid-gap/typora-diff.png?v=ca6d2be7aa"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid-gap</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\"><i>1</i><i>2</i><i>3</i><i>4</i></div>\n</body>\n</html>\n",
@@ -2055,7 +2056,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/flex-item-lineheight/reference.png?v=b04f6b40f6",
-        "typora": "data/flex-item-lineheight/typora.png?v=07e9175cef",
+        "typora": "data/flex-item-lineheight/typora.png?v=99825f1047",
         "typoraDiff": "data/flex-item-lineheight/typora-diff.png?v=71ee40c327"
       },
       "source": {
@@ -2080,7 +2081,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/border-shorthand-size/reference.png?v=edb47d09c0",
-        "typora": "data/border-shorthand-size/typora.png?v=6c621fb230",
+        "typora": "data/border-shorthand-size/typora.png?v=142ddc5e98",
         "typoraDiff": "data/border-shorthand-size/typora-diff.png?v=633b2efabd"
       },
       "source": {
@@ -2130,7 +2131,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/opacity-group/reference.png?v=1482581158",
-        "typora": "data/opacity-group/typora.png?v=692853b4aa",
+        "typora": "data/opacity-group/typora.png?v=4d5705edb0",
         "typoraDiff": "data/opacity-group/typora-diff.png?v=8a332b34ab"
       },
       "source": {
@@ -2155,7 +2156,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/br-line-break/reference.png?v=62f7c0b8f8",
-        "typora": "data/br-line-break/typora.png?v=acc8db5671",
+        "typora": "data/br-line-break/typora.png?v=87f4cf22ee",
         "typoraDiff": "data/br-line-break/typora-diff.png?v=84a636429b"
       },
       "source": {
@@ -2230,8 +2231,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/shadow-clip-inside/reference.png?v=e62727587d",
-        "typora": "data/shadow-clip-inside/typora.png?v=79d8aaae87",
-        "typoraDiff": "data/shadow-clip-inside/typora-diff.png?v=812b24c438"
+        "typora": "data/shadow-clip-inside/typora.png?v=0a90fd6232",
+        "typoraDiff": "data/shadow-clip-inside/typora-diff.png?v=72af57b67f"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · shadow-clip-inside</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"backdrop\">\n  <div class=\"panel\"></div>\n</div>\n</body>\n</html>\n",
@@ -2255,13 +2256,188 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inset-shadow-offset/reference.png?v=39880c0f28",
-        "typora": "data/inset-shadow-offset/typora.png?v=7191af01e0",
-        "typoraDiff": "data/inset-shadow-offset/typora-diff.png?v=e00245034f"
+        "typora": "data/inset-shadow-offset/typora.png?v=383bd31b3d",
+        "typoraDiff": "data/inset-shadow-offset/typora-diff.png?v=4e08539edd"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inset-shadow-offset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"backdrop\">\n  <div class=\"panel faint\"></div>\n  <div class=\"panel strong\"></div>\n</div>\n</body>\n</html>\n",
         "css": "/* 内阴影不带 spread、只带偏移时，阴影形状 = 内边（padding box）平移 (ox, oy)，\n   可见部分 = 内边盒减去平移后的自己 —— 也就是「上沿 1px 一道亮线」。\n   羊了个羊的面板就是 box-shadow: 0 26px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)。\n   原实现遇到 spread <= 0 的内阴影直接 continue，整条白线一条都不画。\n   .faint 用真实值 .07，.strong 放大到 .30 让这个机制在判定里更明确。 */\nbody { margin: 0; background: #0b0f14; }\n.backdrop {\n  position: absolute; left: 40px; top: 40px; width: 420px; height: 260px;\n  background: rgb(27, 43, 36);\n}\n.panel {\n  position: absolute; left: 40px; width: 220px; height: 110px;\n  border: 1px solid rgba(180, 240, 200, .18); border-radius: 14px;\n  background: linear-gradient(160deg, rgba(20, 42, 36, .98), rgba(11, 26, 23, .98));\n}\n.panel.faint { top: 30px; box-shadow: 0 26px 70px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .07); }\n.panel.strong { top: 140px; left: 160px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30); }\n",
         "js": "// conformance case: inset-shadow-offset\nglobalThis.__case = \"inset-shadow-offset\";\n"
+      }
+    },
+    {
+      "id": "text-ink-color",
+      "number": 91,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0.01,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/text-ink-color/reference.png?v=d112d52c4d",
+        "typora": "data/text-ink-color/typora.png?v=3304a5f50e",
+        "typoraDiff": "data/text-ink-color/typora-diff.png?v=a76b14e8fc"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-ink-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"ink red\">把叠成小山的图案搬进卡槽 · Press Esc to pause 123</p>\n<p class=\"ink blue\">羊了个羊 3D · 三消卡牌 · 每日挑战 2026</p>\n<p class=\"ink mint\">点亮的牌才能拿 · 提示 1 · 暂停 Esc</p>\n<p class=\"ink big\">卡槽满了就输了 · GAME OVER</p>\n<p class=\"ink white\">白字对照：文字色即白色时这一行不该偏</p>\n<p class=\"ink dark\">深色字浅底：文字比背景暗时墨迹同样要一致</p>\n</body>\n</html>\n",
+        "css": "/* 文字墨迹的**重量**必须跟文字色走。\n   图集若一律用白字在透明底上光栅化，Skia 的覆盖率会按填充色分档（实测 15px 同一行文字）：\n   白/浅灰 1.000 · 黄/青/绿 1.053 · 薄荷/橙/紫 1.116 · 蓝/灰 1.175 · 红 1.232 · 深绿/近黑 1.296。\n   羊了个羊标语（薄荷 #a8bdb2）因此墨迹偏重 11.6%，与页面实测 +13.4% 吻合。\n   .white 是对照组：文字色即白色时图集与文字色一致，不该有偏差。 */\nbody {\n  margin: 0; background: #000; color: #fff;\n  font: 15px/1.6 \"Segoe UI\", \"Microsoft YaHei\", sans-serif;\n}\n.ink { margin: 14px 16px; }\n.red { color: #ff4d4d; }\n.blue { color: #4d8dff; }\n.mint { color: #a8bdb2; }\n.big { color: #a8bdb2; font-size: 24px; }\n.white { color: #ffffff; }\n/* 块级即可：inline-block 会撞上「原子行内盒与兄弟的外边距不折叠」，那是另一个机制。 */\n.dark { color: #10200f; background: #e8f5e0; padding: 2px 8px; }\n",
+        "js": "// conformance case: text-ink-color\nglobalThis.__case = \"text-ink-color\";\n"
+      }
+    },
+    {
+      "id": "text-stroke",
+      "number": 92,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 11,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0.03,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/text-stroke/reference.png?v=e644fd3b18",
+        "typora": "data/text-stroke/typora.png?v=fca2df2d00",
+        "typoraDiff": "data/text-stroke/typora-diff.png?v=affd7fc092"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-stroke</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<h1 class=\"outline\">水果忍者</h1>\n<h2 class=\"filled\">一刀两断 FRUIT</h2>\n<p class=\"mixed\">描边与填充：空心 6px · 实心 2px · 混排 Esc 3</p>\n</body>\n</html>\n",
+        "css": "/* -webkit-text-stroke：描边字。空心标题（color: transparent）与实心描边都要一致。\n   图集若不支持描边，空心标题会整段消失（水果忍者的「水果」二字就是这么丢的）。\n   Chrome 的描边宽度等于 canvas strokeText 的 lineWidth（实测 15px 覆盖率 5178 对 5183）；\n   而且描边画在**填充之下**（的一半被填充盖住），顺序反了边缘会厚一圈。 */\nbody { margin: 0; background: #0b0f14; color: #f3ead8; font-family: \"Microsoft YaHei\", sans-serif; }\n.outline {\n  margin: 24px 20px 0; font-size: 72px; line-height: 1.1; font-weight: 700;\n  color: transparent; -webkit-text-stroke: 6px rgba(243, 234, 216, .74);\n}\n.filled {\n  margin: 12px 20px 0; font-size: 40px; line-height: 1.2; font-weight: 700;\n  color: #ff5a6e; -webkit-text-stroke: 2px #14181f;\n}\n.mixed {\n  margin: 16px 20px 0; font-size: 22px; line-height: 1.6;\n  color: #9fb0c0; -webkit-text-stroke: 1px #40e0ff;\n}\n",
+        "js": "// conformance case: text-stroke\nglobalThis.__case = \"text-stroke\";\n"
+      }
+    },
+    {
+      "id": "grid-row-span",
+      "number": 93,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 10,
+      "maxDelta": 2,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/grid-row-span/reference.png?v=ba6716bbc0",
+        "typora": "data/grid-row-span/typora.png?v=911252fa73",
+        "typoraDiff": "data/grid-row-span/typora-diff.png?v=4bb51cb1f8"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid-row-span</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <!-- 真实页面里这是 <button>：UA 样式 + overflow:hidden + text-align:left 都参与 -->\n  <button class=\"card\" type=\"button\">\n    <span class=\"glyph\">斩</span>\n    <span class=\"copy\"><b>经典</b><small>3 条命 · 不限时</small></span>\n    <span class=\"best\">最高 <b>0</b></span>\n    <i class=\"mark\"></i>\n  </button>\n</div>\n</body>\n</html>\n",
+        "css": "/* 跨行网格项 + 显式列项 + 自动项混排（水果忍者模式卡的最小化）。\n   三个容易错的地方：\n   1) grid-row: 1 / 3 是**起止线**（跨两行），不是 span 1；\n   2) 只定列的 .best 不能插到它前面的自动项 .copy 之前（CSS Grid §8.5 第 4 步按文档顺序）；\n   3) 行高只按**起始行**累加会把跨行项算进第一行，卡片因此多出一行的高度。 */\nbody { margin: 0; background: #0b0f14; }\n.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 520px; margin: 20px; }\n.card {\n  position: relative; display: grid; overflow: hidden; text-align: left;\n  font: inherit; color: inherit;\n  grid-template-columns: 46px minmax(0, 1fr); grid-template-rows: auto auto;\n  align-items: center; gap: 1px 12px; padding: 14px 15px;\n  border: 1px solid #2a3240; border-radius: 14px; background: #141b27;\n}\n/* 绝对定位的装饰层：不得参与网格项计数（CSS：绝对定位子项脱离网格流）。 */\n.card::before {\n  content: \"\"; position: absolute; inset: 0;\n  background: radial-gradient(circle at 20% 0%, rgba(255, 90, 110, .15), transparent 55%);\n  opacity: 0;\n}\n.glyph {\n  grid-row: 1 / 3; display: grid; place-items: center;\n  width: 46px; height: 46px; border-radius: 11px; background: #0f1520;\n  color: #f3ead8; font-size: 22px; font-weight: 900;\n}\n.copy { display: flex; flex-direction: column; }\n.copy b { font-size: 17px; line-height: 1.25; }\n.copy small { margin-top: 2px; font-size: 10px; line-height: 1.4; color: #8a94a6; }\n.best { grid-column: 2; font-size: 9px; color: #8a94a6; }\n.best b { color: #c8d2e0; }\n.mark { position: absolute; top: 11px; right: 11px; width: 7px; height: 7px; border-radius: 50%; background: #ff5a6e; }\n",
+        "js": "// conformance case: grid-row-span\nglobalThis.__case = \"grid-row-span\";\n"
+      }
+    },
+    {
+      "id": "min-height-border-box",
+      "number": 94,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0.01,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/min-height-border-box/reference.png?v=66d639d205",
+        "typora": "data/min-height-border-box/typora.png?v=6f0b5d1d63",
+        "typoraDiff": "data/min-height-border-box/typora-diff.png?v=0ba421a44d"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · min-height-border-box</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<!-- 真实页面里这是 <button>：UA 样式参与，但机制只是 min-height 的盒尺寸。 -->\n<div class=\"row\">\n  <div class=\"card\">\n    <span class=\"glyph\"></span>\n    <span class=\"copy\"><b>闯关</b><small>2 关 · 三阶段</small></span>\n  </div>\n  <div class=\"plain\">\n    <span class=\"glyph small\"></span>\n  </div>\n</div>\n</body>\n</html>\n",
+        "css": "/* min-height 定的是**边框盒**的高度（box-sizing: border-box 下）。\n   打砖块 / 水果忍者的模式卡：min-height:84px + padding:16px 18px + border:1px，\n   内容只有 46px 高的图标，所以 Chrome 给的卡高是 84 而不是 46+32+2=80，更不是 84+32+2=118。\n   两个容易错的地方：\n   1) 把 min-height 当成内容盒高度 → 卡高 = min-height + padding + border（多出 34px）；\n   2) 只在 flex 容器里对，块级还在按内容盒算 → 第二条 .plain 仍是错的。 */\n* { box-sizing: border-box; }\nbody { margin: 0; background: #0b0f14; color: #e7eef7; font: 15px/1.5 \"Segoe UI\", sans-serif; }\n.row { display: flex; flex-direction: column; gap: 16px; width: 320px; margin: 20px; }\n.card {\n  display: flex; align-items: center; gap: 14px;\n  min-height: 84px; padding: 16px 18px;\n  border: 1px solid #2a3240; border-radius: 14px; background: #141b27;\n}\n.plain {\n  display: block;\n  min-height: 84px; padding: 16px 18px;\n  border: 1px solid #2a3240; border-radius: 14px; background: #1a2230;\n}\n.glyph { display: grid; place-items: center; flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px; background: #ffb03a; }\n.glyph.small { width: 20px; height: 20px; }\n.copy { display: flex; flex-direction: column; }\n.copy b { font-size: 17px; line-height: 1.4; }\n.copy small { font-size: 10px; line-height: 1.4; color: #8a94a6; }\n",
+        "js": "// conformance case: min-height-border-box\nglobalThis.__case = \"min-height-border-box\";\n"
+      }
+    },
+    {
+      "id": "tight-line-height",
+      "number": 95,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0.04,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/tight-line-height/reference.png?v=6f38c45ad6",
+        "typora": "data/tight-line-height/typora.png?v=9b01e494b1",
+        "typoraDiff": "data/tight-line-height/typora-diff.png?v=e80c45bc4f"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · tight-line-height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"tight\">打砖块</p>\n<p class=\"tight-mixed\">打砖<span class=\"solid\">块</span></p>\n<p class=\"tight-inlineblock\"><span class=\"bar\"></span>标题</p>\n</body>\n</html>\n",
+        "css": "/* line-height 小于字体 content area 时的行盒高度。\n   .game-title 是 font-size:96px + line-height:.84：Chrome 的行盒是 96*0.84=80.64，\n   行内盒（span）的 content area 反而是字体的 ascent+descent（约 96*1.128=108.3）。\n   三个容易错的地方：\n   1) 行盒高度取行内盒的 content area → 每条紧凑行高都高出一截（这里 27.7px）；\n   2) 只对纯文本行对、带行内 span 的行仍取 content area → 第二条仍是错的；\n   3) 有行内块（.bar，显式高度）时行盒应由它撑起，不受紧凑行高影响。 */\nbody { margin: 0; background: #0b0f14; color: #e7eef7; font-family: \"Segoe UI\", sans-serif; }\np { margin: 0 0 24px; padding: 0 20px; }\n.tight { font-size: 96px; line-height: .84; font-weight: 900; }\n.tight-mixed { font-size: 96px; line-height: .84; font-weight: 900; }\n.tight-mixed .solid { color: #ffb03a; }\n.tight-inlineblock { font-size: 40px; line-height: .84; }\n.tight-inlineblock .bar { display: inline-block; width: 18px; height: 64px; background: #ffb03a; vertical-align: baseline; }\n",
+        "js": "// conformance case: tight-line-height\nglobalThis.__case = \"tight-line-height\";\n"
+      }
+    },
+    {
+      "id": "flex-auto-margin",
+      "number": 96,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0.02,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/flex-auto-margin/reference.png?v=4e8a8dc863",
+        "typora": "data/flex-auto-margin/typora.png?v=5a1ce94842",
+        "typoraDiff": "data/flex-auto-margin/typora-diff.png?v=8f5e331600"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-auto-margin</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"bar\">\n  <span class=\"label\">通关进度</span>\n  <strong class=\"value\">0 / 6 星</strong>\n  <span class=\"note\">从第一关开始</span>\n</div>\n<div class=\"bar\">\n  <span class=\"label\">难度</span>\n  <span class=\"centered\">居中项</span>\n</div>\n</body>\n</html>\n",
+        "css": "/* 主轴上的 margin:auto（CSS Flexbox §9.5）：auto 外边距先于 justify-content\n   平分这一行的剩余空间。打砖块 / 水果忍者的 .progress-note（margin-left:auto）\n   靠它贴右，内核早前把「块级居中」那条按整行宽减自身宽算的规则套到 flex 项上，\n   结果这个 note 被推出行外 122px。\n   两个容易错的地方：\n   1) 用整行宽算 free（不含前面的兄弟），单项越靠后越偏；\n   2) 分配完 auto 还让 justify-content 再分一次剩余空间。\n   交叉轴故意用 center：baseline 与混合字号的对齐是另一条机制，别混进这一例。 */\n* { box-sizing: border-box; }\nbody { margin: 0; background: #0b0f14; color: #e7eef7; font: 11px/1.6 \"Segoe UI\", sans-serif; }\n.bar {\n  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;\n  width: 420px; margin: 20px 0 0 20px; padding: 10px 14px;\n  border: 1px solid #2a3240; border-radius: 10px; background: rgba(255, 255, 255, .03);\n}\n.label { color: #7c8b9c; letter-spacing: .1em; }\n.value { font-size: 12px; color: #ffb03a; }\n.note { margin-left: auto; font-size: 10px; color: #8a94a6; }\n.centered { margin: 0 auto; color: #c8ff57; }\n",
+        "js": "// conformance case: flex-auto-margin\nglobalThis.__case = \"flex-auto-margin\";\n"
+      }
+    },
+    {
+      "id": "whitespace-line-box",
+      "number": 97,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 10,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0.03,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/whitespace-line-box/reference.png?v=0b0982d369",
+        "typora": "data/whitespace-line-box/typora.png?v=b50928fa88",
+        "typoraDiff": "data/whitespace-line-box/typora-diff.png?v=dcd769c90b"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · whitespace-line-box</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<!-- 真实页面的标题是这么写的：span 之间有换行与缩进。 -->\n<p class=\"tight\"><span class=\"a\">打砖</span>\n      <span class=\"b\">块</span></p>\n<!-- 对照组：同样的盒子，行内只差「没有空白文本段」。 -->\n<p class=\"tight\"><span class=\"a\">打砖</span><span class=\"b\">块</span></p>\n</body>\n</html>\n",
+        "css": "/* 纯空白文本段不能把行盒撑到字体的 content area。\n   .game-title 是 font-size:96px + line-height:.84：Chrome 的行盒 96*0.84=80.64，\n   而字体的 ascent+descent 是 96*1.128=108.3。行内 span 之间只要有换行/缩进，\n   就多出一个纯空白文本段；如果按它自己的字身量行盒，整块标题就高 27.7px，\n   并把页面下方所有内容整体推下 10.6px。\n   两个容易错的地方：\n   1) 空白段宽度为 0 就直接跳过，但它仍然参与了行盒高度；\n   2) 只在段首段尾裁空白，段中间的空白段照样撑高。 */\nbody { margin: 0; background: #0b0f14; color: #e7eef7; font-family: \"Bahnschrift\", \"Segoe UI\", sans-serif; }\np { margin: 0 0 24px; padding: 0 20px; font-size: 96px; line-height: .84; font-weight: 900; }\n.a { color: #ffb03a; }\n.b { color: #7c8b9c; }\n",
+        "js": "// conformance case: whitespace-line-box\nglobalThis.__case = \"whitespace-line-box\";\n"
       }
     }
   ]
