@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:56:25.212Z",
+  "updatedAt": "2026-12-09T15:35:12.830Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 99,
-  "total": 99,
+  "passed": 101,
+  "total": 101,
   "cases": [
     {
       "id": "absolute-inset",
@@ -131,7 +131,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-boxes/reference.png?v=dfabedc0e3",
-        "typora": "data/inline-boxes/typora.png?v=058cbf51eb",
+        "typora": "data/inline-boxes/typora.png?v=4a3d42a90b",
         "typoraDiff": "data/inline-boxes/typora-diff.png?v=870fb6fb16"
       },
       "source": {
@@ -206,7 +206,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/radius-shadow/reference.png?v=27d8a095ad",
-        "typora": "data/radius-shadow/typora.png?v=e165c8895b",
+        "typora": "data/radius-shadow/typora.png?v=d0eb36058f",
         "typoraDiff": "data/radius-shadow/typora-diff.png?v=d47ca378b1"
       },
       "source": {
@@ -231,7 +231,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-baseline/reference.png?v=1dfabc6049",
-        "typora": "data/inline-baseline/typora.png?v=ae058faad5",
+        "typora": "data/inline-baseline/typora.png?v=81feafb245",
         "typoraDiff": "data/inline-baseline/typora-diff.png?v=6c68930bbe"
       },
       "source": {
@@ -281,7 +281,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-mechanics/reference.png?v=19a71c6acb",
-        "typora": "data/text-mechanics/typora.png?v=498899ba7d",
+        "typora": "data/text-mechanics/typora.png?v=ba528a9f31",
         "typoraDiff": "data/text-mechanics/typora-diff.png?v=c3635444b6"
       },
       "source": {
@@ -356,7 +356,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/z-index/reference.png?v=809161072e",
-        "typora": "data/z-index/typora.png?v=ff5197bac4",
+        "typora": "data/z-index/typora.png?v=afa01fd4b5",
         "typoraDiff": "data/z-index/typora-diff.png?v=6b6b081d29"
       },
       "source": {
@@ -381,7 +381,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/background-layers/reference.png?v=b122af16cb",
-        "typora": "data/background-layers/typora.png?v=38157aa55f",
+        "typora": "data/background-layers/typora.png?v=29a7bff479",
         "typoraDiff": "data/background-layers/typora-diff.png?v=5eb0d035ea"
       },
       "source": {
@@ -481,7 +481,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-flex-trim/reference.png?v=2a023e6e4e",
-        "typora": "data/inline-flex-trim/typora.png?v=4dba74e842",
+        "typora": "data/inline-flex-trim/typora.png?v=ddab8b9b08",
         "typoraDiff": "data/inline-flex-trim/typora-diff.png?v=dc257dcc94"
       },
       "source": {
@@ -631,7 +631,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/dom-runtime/reference.png?v=af0378af6e",
-        "typora": "data/dom-runtime/typora.png?v=2590a24f34",
+        "typora": "data/dom-runtime/typora.png?v=3e82df6149",
         "typoraDiff": "data/dom-runtime/typora-diff.png?v=2bb04a5793"
       },
       "source": {
@@ -706,7 +706,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/box-shadow-inset/reference.png?v=9808582978",
-        "typora": "data/box-shadow-inset/typora.png?v=59b4ef30dc",
+        "typora": "data/box-shadow-inset/typora.png?v=307f9c562b",
         "typoraDiff": "data/box-shadow-inset/typora-diff.png?v=c13c23ff57"
       },
       "source": {
@@ -756,7 +756,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/css-vars/reference.png?v=0b66c8fe84",
-        "typora": "data/css-vars/typora.png?v=0a51282132",
+        "typora": "data/css-vars/typora.png?v=79066ace3c",
         "typoraDiff": "data/css-vars/typora-diff.png?v=3f492fc469"
       },
       "source": {
@@ -931,7 +931,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/list-markers/reference.png?v=88db8669db",
-        "typora": "data/list-markers/typora.png?v=4147e3c888",
+        "typora": "data/list-markers/typora.png?v=8c2d061af7",
         "typoraDiff": "data/list-markers/typora-diff.png?v=c9260df913"
       },
       "source": {
@@ -981,7 +981,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/pseudo-content/reference.png?v=e9f1397beb",
-        "typora": "data/pseudo-content/typora.png?v=e557ce9587",
+        "typora": "data/pseudo-content/typora.png?v=3d629c1c65",
         "typoraDiff": "data/pseudo-content/typora-diff.png?v=454489f892"
       },
       "source": {
@@ -1406,7 +1406,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/canvas-in-frame/reference.png?v=372f5d5f48",
-        "typora": "data/canvas-in-frame/typora.png?v=a6b84a8794",
+        "typora": "data/canvas-in-frame/typora.png?v=121099cc9f",
         "typoraDiff": "data/canvas-in-frame/typora-diff.png?v=8846a8f504"
       },
       "source": {
@@ -1456,7 +1456,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/ui-controls/reference.png?v=e7af93dcc6",
-        "typora": "data/ui-controls/typora.png?v=cf11c6bd35",
+        "typora": "data/ui-controls/typora.png?v=b0a221f5db",
         "typoraDiff": "data/ui-controls/typora-diff.png?v=f2efb302a5"
       },
       "source": {
@@ -1606,7 +1606,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/background-image-url/reference.png?v=140044b95a",
-        "typora": "data/background-image-url/typora.png?v=5514ec1075",
+        "typora": "data/background-image-url/typora.png?v=e772b0ef33",
         "typoraDiff": "data/background-image-url/typora-diff.png?v=64c121048f"
       },
       "source": {
@@ -1631,7 +1631,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/attr-reflection/reference.png?v=fadfc27578",
-        "typora": "data/attr-reflection/typora.png?v=facfcdc18a",
+        "typora": "data/attr-reflection/typora.png?v=52b8822c34",
         "typoraDiff": "data/attr-reflection/typora-diff.png?v=ab3d1d2829"
       },
       "source": {
@@ -1681,7 +1681,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/current-color/reference.png?v=54024e3f4b",
-        "typora": "data/current-color/typora.png?v=a667b1e7e9",
+        "typora": "data/current-color/typora.png?v=be65e70167",
         "typoraDiff": "data/current-color/typora-diff.png?v=076cce51aa"
       },
       "source": {
@@ -1731,7 +1731,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/shadow-list/reference.png?v=a77949baeb",
-        "typora": "data/shadow-list/typora.png?v=9b334f8b09",
+        "typora": "data/shadow-list/typora.png?v=c11a36fed9",
         "typoraDiff": "data/shadow-list/typora-diff.png?v=32778f4269"
       },
       "source": {
@@ -1756,7 +1756,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/em-font-size/reference.png?v=e5078d214e",
-        "typora": "data/em-font-size/typora.png?v=332c3b0cb4",
+        "typora": "data/em-font-size/typora.png?v=9db231f998",
         "typoraDiff": "data/em-font-size/typora-diff.png?v=c3c10c19f2"
       },
       "source": {
@@ -1856,7 +1856,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/gradient-text/reference.png?v=55d72c70fd",
-        "typora": "data/gradient-text/typora.png?v=0653194feb",
+        "typora": "data/gradient-text/typora.png?v=47c4a53168",
         "typoraDiff": "data/gradient-text/typora-diff.png?v=8a2525bf09"
       },
       "source": {
@@ -1881,7 +1881,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/filter-drop-shadow/reference.png?v=37d3334e6c",
-        "typora": "data/filter-drop-shadow/typora.png?v=d267d6fcb3",
+        "typora": "data/filter-drop-shadow/typora.png?v=73a93e71dd",
         "typoraDiff": "data/filter-drop-shadow/typora-diff.png?v=0af18a7a25"
       },
       "source": {
@@ -1906,7 +1906,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/max-height-vh/reference.png?v=d12cd18229",
-        "typora": "data/max-height-vh/typora.png?v=367df84677",
+        "typora": "data/max-height-vh/typora.png?v=333e28f0f1",
         "typoraDiff": "data/max-height-vh/typora-diff.png?v=d22438538e"
       },
       "source": {
@@ -1931,7 +1931,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/grid-center-stretch/reference.png?v=8510314402",
-        "typora": "data/grid-center-stretch/typora.png?v=d343a2e34d",
+        "typora": "data/grid-center-stretch/typora.png?v=c46a557d64",
         "typoraDiff": "data/grid-center-stretch/typora-diff.png?v=183d4f3dda"
       },
       "source": {
@@ -1956,7 +1956,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/absolute-shrink/reference.png?v=5f4f0342fb",
-        "typora": "data/absolute-shrink/typora.png?v=90728ae456",
+        "typora": "data/absolute-shrink/typora.png?v=d33fbaea85",
         "typoraDiff": "data/absolute-shrink/typora-diff.png?v=2173ee290d"
       },
       "source": {
@@ -1981,7 +1981,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/emoji-line/reference.png?v=8b4cb36ad3",
-        "typora": "data/emoji-line/typora.png?v=2e844e97e5",
+        "typora": "data/emoji-line/typora.png?v=71ef43eb44",
         "typoraDiff": "data/emoji-line/typora-diff.png?v=64cd7101bd"
       },
       "source": {
@@ -2031,7 +2031,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/grid-gap/reference.png?v=2148098344",
-        "typora": "data/grid-gap/typora.png?v=6fbed9bd7e",
+        "typora": "data/grid-gap/typora.png?v=4f1effb749",
         "typoraDiff": "data/grid-gap/typora-diff.png?v=ca6d2be7aa"
       },
       "source": {
@@ -2056,7 +2056,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/flex-item-lineheight/reference.png?v=b04f6b40f6",
-        "typora": "data/flex-item-lineheight/typora.png?v=99825f1047",
+        "typora": "data/flex-item-lineheight/typora.png?v=d647100f1c",
         "typoraDiff": "data/flex-item-lineheight/typora-diff.png?v=71ee40c327"
       },
       "source": {
@@ -2081,7 +2081,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/border-shorthand-size/reference.png?v=edb47d09c0",
-        "typora": "data/border-shorthand-size/typora.png?v=142ddc5e98",
+        "typora": "data/border-shorthand-size/typora.png?v=0a92f84592",
         "typoraDiff": "data/border-shorthand-size/typora-diff.png?v=633b2efabd"
       },
       "source": {
@@ -2156,7 +2156,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/br-line-break/reference.png?v=62f7c0b8f8",
-        "typora": "data/br-line-break/typora.png?v=87f4cf22ee",
+        "typora": "data/br-line-break/typora.png?v=04b997a8f4",
         "typoraDiff": "data/br-line-break/typora-diff.png?v=84a636429b"
       },
       "source": {
@@ -2231,7 +2231,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/shadow-clip-inside/reference.png?v=e62727587d",
-        "typora": "data/shadow-clip-inside/typora.png?v=0a90fd6232",
+        "typora": "data/shadow-clip-inside/typora.png?v=2dde4307e5",
         "typoraDiff": "data/shadow-clip-inside/typora-diff.png?v=72af57b67f"
       },
       "source": {
@@ -2321,7 +2321,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 0,
+      "blob": 3,
       "ink": 0,
       "rects": 0,
       "compared": 10,
@@ -2331,8 +2331,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/grid-row-span/reference.png?v=ba6716bbc0",
-        "typora": "data/grid-row-span/typora.png?v=911252fa73",
-        "typoraDiff": "data/grid-row-span/typora-diff.png?v=4bb51cb1f8"
+        "typora": "data/grid-row-span/typora.png?v=101ec12d01",
+        "typoraDiff": "data/grid-row-span/typora-diff.png?v=0014166c48"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · grid-row-span</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <!-- 真实页面里这是 <button>：UA 样式 + overflow:hidden + text-align:left 都参与 -->\n  <button class=\"card\" type=\"button\">\n    <span class=\"glyph\">斩</span>\n    <span class=\"copy\"><b>经典</b><small>3 条命 · 不限时</small></span>\n    <span class=\"best\">最高 <b>0</b></span>\n    <i class=\"mark\"></i>\n  </button>\n</div>\n</body>\n</html>\n",
@@ -2356,7 +2356,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/min-height-border-box/reference.png?v=66d639d205",
-        "typora": "data/min-height-border-box/typora.png?v=6f0b5d1d63",
+        "typora": "data/min-height-border-box/typora.png?v=8282ac34f0",
         "typoraDiff": "data/min-height-border-box/typora-diff.png?v=0ba421a44d"
       },
       "source": {
@@ -2406,7 +2406,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/flex-auto-margin/reference.png?v=4e8a8dc863",
-        "typora": "data/flex-auto-margin/typora.png?v=5a1ce94842",
+        "typora": "data/flex-auto-margin/typora.png?v=926c57f37d",
         "typoraDiff": "data/flex-auto-margin/typora-diff.png?v=8f5e331600"
       },
       "source": {
@@ -2456,7 +2456,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/bottom-anchored-auto-height/reference.png?v=f593edf53a",
-        "typora": "data/bottom-anchored-auto-height/typora.png?v=1b15a8f19d",
+        "typora": "data/bottom-anchored-auto-height/typora.png?v=354b873600",
         "typoraDiff": "data/bottom-anchored-auto-height/typora-diff.png?v=2dc89d82e7"
       },
       "source": {
@@ -2481,13 +2481,63 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/progress-track-radius/reference.png?v=71a1721026",
-        "typora": "data/progress-track-radius/typora.png?v=49183eec22",
+        "typora": "data/progress-track-radius/typora.png?v=ddcdf7b48d",
         "typoraDiff": "data/progress-track-radius/typora-diff.png?v=bd168435b8"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · progress track radius</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\" id=\"wrap\">\n  <div class=\"track\" id=\"track\"><i class=\"fill\" id=\"fill\"></i></div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;background:#000;font:12px sans-serif}\n.wrap{position:relative;width:360px;margin:16px;padding:10px;border-radius:30px;background:#111}\n.track{height:30px;border-radius:40px;overflow:hidden;background:#fff}\n.fill{display:block;height:100%;width:40%;border-radius:40px;background:#e33}\n",
         "js": "// conformance case: progress track radius\nglobalThis.__case = 'progress-track-radius';\n"
+      }
+    },
+    {
+      "id": "radius-dashed-alpha-border",
+      "number": 100,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0.01,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/radius-dashed-alpha-border/reference.png?v=7597e97b2d",
+        "typora": "data/radius-dashed-alpha-border/typora.png?v=5a1deab5ef",
+        "typoraDiff": "data/radius-dashed-alpha-border/typora-diff.png?v=5dd1ebe83b"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · radius dashed alpha border</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tray\" id=\"tray\">\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b1a14;font:13px sans-serif}\n.tray{display:flex;gap:10px;padding:16px;background:#11241c}\n.slot{width:110px;height:110px;border-radius:12px;border:8px dashed rgba(255,255,255,.12);background:rgba(0,0,0,.22)}\n",
+        "js": "// conformance case: radius + dashed + rgba border (空槽边框)\n// 修前 renderer 的圆角兜底分支画「实线 / 方角 / 不透明白」，本例用 6 个大槽放大面积。\nglobalThis.__case = 'radius-dashed-alpha-border';\n"
+      }
+    },
+    {
+      "id": "half-pixel-rounded-border",
+      "number": 101,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/half-pixel-rounded-border/reference.png?v=3d02e5c183",
+        "typora": "data/half-pixel-rounded-border/typora.png?v=fe8eac613c",
+        "typoraDiff": "data/half-pixel-rounded-border/typora-diff.png?v=66c79a43fd"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · half-pixel rounded border</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"hud\" id=\"half\"><button class=\"view-btn\" aria-label=\"俯视\"></button></div>\n<div class=\"hud integer\" id=\"integer\"><button class=\"view-btn\" aria-label=\"俯视\"></button></div>\n</body>\n</html>\n",
+        "css": "body{margin:0;background:#0b1a14;font:13px/20px sans-serif}\n.hud{display:flex;align-items:center;height:73px;padding:0 12px;background:#13271d;margin-bottom:8px}\n.hud.integer{height:72px}\n.view-btn{box-sizing:border-box;width:600px;height:38px;padding:0;border:1px solid #a6e15c;border-radius:11px;background:rgba(9,22,19,.74)}\n",
+        "js": "// conformance case: 半像素 y 上的 1px 圆角实线边框（俯视按钮缺上边）\n// 上面 .hud 高 73px，38px 按钮垂直居中落在 y=17.5；下面 72px 是整像素对照。\n// 局限：缺口只有 1px 高，render-golden 的边缘遮罩会把整行盖白，paint/blob 口径\n// 抓不到它；本例的价值在 golden/reference 的逐行像素与盒数据，可给 page-diff 的\n// 定点探针复核。不要用「本例 PASS」证明该缺陷不存在。\nglobalThis.__case = 'half-pixel-rounded-border';\n"
       }
     }
   ]
