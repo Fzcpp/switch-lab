@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T20:00:35.034Z",
+  "updatedAt": "2026-12-10T07:10:17.670Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -130,9 +130,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/inline-boxes/reference.png?v=dfabedc0e3",
-        "typora": "data/inline-boxes/typora.png?v=ead579272e",
-        "typoraDiff": "data/inline-boxes/typora-diff.png?v=870fb6fb16"
+        "reference": "data/inline-boxes/reference.png?v=b706324ae6",
+        "typora": "data/inline-boxes/typora.png?v=0c17dee6e3",
+        "typoraDiff": "data/inline-boxes/typora-diff.png?v=0cef5c9c80"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline boxes</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p id=\"p1\">按 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 释放技能，再按 <kbd>P</kbd> 暂停。</p>\n<p id=\"p2\"><span class=\"mid\">middle 对齐</span><span class=\"tall\">大字</span> 之后的文字</p>\n</body>\n</html>\n",
@@ -205,7 +205,7 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/radius-shadow/reference.png?v=27d8a095ad",
+        "reference": "data/radius-shadow/reference.png?v=23a6042162",
         "typora": "data/radius-shadow/typora.png?v=091cff6e84",
         "typoraDiff": "data/radius-shadow/typora-diff.png?v=d47ca378b1"
       },
@@ -405,9 +405,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/border-sides/reference.png?v=24f224930c",
+        "reference": "data/border-sides/reference.png?v=decc6501d3",
         "typora": "data/border-sides/typora.png?v=b6a3c4dcab",
-        "typoraDiff": "data/border-sides/typora-diff.png?v=93cc77b3d5"
+        "typoraDiff": "data/border-sides/typora-diff.png?v=5dba8facb2"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · border-sides</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"mixed\" id=\"mixed\"></div>\n<div class=\"asym\" id=\"asym\"></div>\n<div class=\"divider\" id=\"divider\"></div>\n<div class=\"box\" id=\"plain\"></div>\n</body>\n</html>\n",
@@ -480,9 +480,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/inline-flex-trim/reference.png?v=2a023e6e4e",
-        "typora": "data/inline-flex-trim/typora.png?v=7a203ba28e",
-        "typoraDiff": "data/inline-flex-trim/typora-diff.png?v=41eb99a7a2"
+        "reference": "data/inline-flex-trim/reference.png?v=d62b8707f1",
+        "typora": "data/inline-flex-trim/typora.png?v=824432271c",
+        "typoraDiff": "data/inline-flex-trim/typora-diff.png?v=46e75b3aab"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline-flex-trim</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\" id=\"r1\"><i id=\"dot1\"></i>\n  LOWPOLY ARCADE · 非官方复刻\n</div>\n<div class=\"row\" id=\"r2\">  前导空格 <b id=\"b2\">加粗</b>\n  尾随空格  </div>\n<div class=\"row\" id=\"r3\"><i id=\"dot3\"></i> <span id=\"s3\">两段</span>\n  <span id=\"s3b\">文本</span></div>\n</body>\n</html>\n",
@@ -505,9 +505,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/line-height-normal/reference.png?v=aaba93e085",
-        "typora": "data/line-height-normal/typora.png?v=e237d4575a",
-        "typoraDiff": "data/line-height-normal/typora-diff.png?v=0959cd3f1d"
+        "reference": "data/line-height-normal/reference.png?v=0f1b389e55",
+        "typora": "data/line-height-normal/typora.png?v=9de0803613",
+        "typoraDiff": "data/line-height-normal/typora-diff.png?v=fec52d23ec"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-height-normal</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"mono\" id=\"m1\">生涯 12 场 · 最高 7 分</p>\n<p class=\"mono tiny\" id=\"m2\">关卡 3 / 12</p>\n<p class=\"mono\" id=\"m3\">LOWPOLY ARCADE</p>\n<p class=\"ui\" id=\"u1\">连击 <b id=\"u1b\">×3</b> 倍率</p>\n<p class=\"big\" id=\"b1\"><span id=\"b1s\">打砖块</span></p>\n<p class=\"fixed\" id=\"f1\">固定行高 20px 的混合 Mix 文本</p>\n</body>\n</html>\n",
@@ -555,9 +555,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/whitespace-align/reference.png?v=94a5ca8977",
-        "typora": "data/whitespace-align/typora.png?v=6b627e226e",
-        "typoraDiff": "data/whitespace-align/typora-diff.png?v=50187d85fe"
+        "reference": "data/whitespace-align/reference.png?v=08270faec2",
+        "typora": "data/whitespace-align/typora.png?v=87ccfb1b0d",
+        "typoraDiff": "data/whitespace-align/typora-diff.png?v=b1f91e0996"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · whitespace &amp; align</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"center\" id=\"center\">这一行居中，第二行也应该居中</p>\n<p class=\"right\" id=\"right\">这一行右对齐，第二行同样右对齐</p>\n<pre class=\"pre\" id=\"pre\">第一行\n  缩进两个空格\n    再缩进四个</pre>\n<div class=\"prewrap\" id=\"prewrap\">保留   连续空格\n并且保留换行</div>\n</body>\n</html>\n",
@@ -705,9 +705,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/box-shadow-inset/reference.png?v=9808582978",
+        "reference": "data/box-shadow-inset/reference.png?v=0ecc1352f5",
         "typora": "data/box-shadow-inset/typora.png?v=5aaccfd7d6",
-        "typoraDiff": "data/box-shadow-inset/typora-diff.png?v=c13c23ff57"
+        "typoraDiff": "data/box-shadow-inset/typora-diff.png?v=a49e8c9634"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · box-shadow-inset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card\"></div>\n<div class=\"ring\"></div>\n</body>\n</html>\n",
@@ -1205,9 +1205,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/dom-api/reference.png?v=8280db0f6f",
-        "typora": "data/dom-api/typora.png?v=89117c033e",
-        "typoraDiff": "data/dom-api/typora-diff.png?v=c5e69f8129"
+        "reference": "data/dom-api/reference.png?v=72efa60244",
+        "typora": "data/dom-api/typora.png?v=3c1229d7f7",
+        "typoraDiff": "data/dom-api/typora-diff.png?v=0912f35dfd"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · dom-api</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"target\"><span id=\"inner\">起点</span></div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
@@ -1230,9 +1230,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/event-dispatch/reference.png?v=6a4adda82c",
-        "typora": "data/event-dispatch/typora.png?v=4198465545",
-        "typoraDiff": "data/event-dispatch/typora-diff.png?v=4f90d31e30"
+        "reference": "data/event-dispatch/reference.png?v=ade0c083d6",
+        "typora": "data/event-dispatch/typora.png?v=f9225b6029",
+        "typoraDiff": "data/event-dispatch/typora-diff.png?v=75ad2890af"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · event-dispatch</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"host\">\n    <div id=\"leaf\"></div>\n    <div id=\"other\"></div>\n  </div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
@@ -1255,9 +1255,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/canvas-pixels/reference.png?v=1dfc2048f6",
-        "typora": "data/canvas-pixels/typora.png?v=13b00846af",
-        "typoraDiff": "data/canvas-pixels/typora-diff.png?v=e8c367ca58"
+        "reference": "data/canvas-pixels/reference.png?v=d527045aed",
+        "typora": "data/canvas-pixels/typora.png?v=3e196010eb",
+        "typoraDiff": "data/canvas-pixels/typora-diff.png?v=b879872ceb"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas-pixels</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"sheet\" width=\"200\" height=\"140\"></canvas>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
@@ -1280,9 +1280,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/image-object-fit/reference.png?v=07cb78fa50",
-        "typora": "data/image-object-fit/typora.png?v=f8ff699ca8",
-        "typoraDiff": "data/image-object-fit/typora-diff.png?v=f0114bc72b"
+        "reference": "data/image-object-fit/reference.png?v=f31d15bfe0",
+        "typora": "data/image-object-fit/typora.png?v=68ffc35883",
+        "typoraDiff": "data/image-object-fit/typora-diff.png?v=b21fcbec86"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · image-object-fit</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div class=\"row\">\n    <div class=\"shot\" id=\"s1\"></div>\n    <div class=\"shot\" id=\"s2\"></div>\n    <div class=\"shot\" id=\"s3\"></div>\n  </div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
@@ -1305,9 +1305,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/raf-timing/reference.png?v=e10a9dcd79",
-        "typora": "data/raf-timing/typora.png?v=b9da52607f",
-        "typoraDiff": "data/raf-timing/typora-diff.png?v=c55a5b24d0"
+        "reference": "data/raf-timing/reference.png?v=efda373b5a",
+        "typora": "data/raf-timing/typora.png?v=8518eee506",
+        "typoraDiff": "data/raf-timing/typora-diff.png?v=01c13301e1"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · raf-timing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\"><div id=\"cells\"></div></div>\n</body>\n</html>\n",
@@ -1330,9 +1330,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/block-auto-height/reference.png?v=245fd0bf03",
-        "typora": "data/block-auto-height/typora.png?v=71327a4945",
-        "typoraDiff": "data/block-auto-height/typora-diff.png?v=4fba0e5e93"
+        "reference": "data/block-auto-height/reference.png?v=780ec94ad3",
+        "typora": "data/block-auto-height/typora.png?v=8a24e1e010",
+        "typoraDiff": "data/block-auto-height/typora-diff.png?v=9ff0f3d3ed"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · block-auto-height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"card\">\n  <div class=\"tag\">上</div>\n  <canvas id=\"cv\" width=\"200\" height=\"140\"></canvas>\n  <div id=\"wrap\">\n    <div class=\"chip\">1</div><div class=\"chip\">2</div><div class=\"chip\">3</div>\n    <div class=\"chip\">4</div><div class=\"chip\">5</div><div class=\"chip\">6</div>\n  </div>\n  <div class=\"tag\">下</div>\n</div>\n</body>\n</html>\n",
@@ -1355,9 +1355,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/flex-in-grid/reference.png?v=20983ea6ff",
-        "typora": "data/flex-in-grid/typora.png?v=9fb861088a",
-        "typoraDiff": "data/flex-in-grid/typora-diff.png?v=34ddb2ec5d"
+        "reference": "data/flex-in-grid/reference.png?v=74ffa40be7",
+        "typora": "data/flex-in-grid/typora.png?v=74ffa40be7",
+        "typoraDiff": "data/flex-in-grid/typora-diff.png?v=7ee1df5c78"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-in-grid</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"grid\">\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">短</span></div>\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">中等长度的说明文字 占两行</span></div>\n  <div class=\"card\"><i class=\"dot\"></i><span class=\"label\">更长一些的说明文字 用来把这一格撑到三行以上看看</span></div>\n</div>\n</body>\n</html>\n",
@@ -1380,9 +1380,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/absolute-in-flex/reference.png?v=f9f846847a",
-        "typora": "data/absolute-in-flex/typora.png?v=86d04418fc",
-        "typoraDiff": "data/absolute-in-flex/typora-diff.png?v=e34574ef40"
+        "reference": "data/absolute-in-flex/reference.png?v=5e76f86ee3",
+        "typora": "data/absolute-in-flex/typora.png?v=5e76f86ee3",
+        "typoraDiff": "data/absolute-in-flex/typora-diff.png?v=ff3c3f3219"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · absolute-in-flex</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"bar\">\n  <span class=\"title\">标题</span>\n  <span class=\"count\">3</span>\n  <i class=\"badge\">8</i>\n  <i class=\"line\"></i>\n</div>\n<div class=\"bar second\">\n  <span class=\"title\">只有左侧</span>\n  <i class=\"badge\">9</i>\n</div>\n</body>\n</html>\n",
@@ -1425,14 +1425,14 @@
       "ink": 0,
       "rects": 0,
       "compared": 16,
-      "maxDelta": 0.01,
+      "maxDelta": 0.02,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/table-cell-flex/reference.png?v=66d094e985",
-        "typora": "data/table-cell-flex/typora.png?v=2cd48ddac8",
-        "typoraDiff": "data/table-cell-flex/typora-diff.png?v=b0eba713a8"
+        "reference": "data/table-cell-flex/reference.png?v=5c91d13276",
+        "typora": "data/table-cell-flex/typora.png?v=5c91d13276",
+        "typoraDiff": "data/table-cell-flex/typora-diff.png?v=0490f1f24c"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-cell-flex</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tbl\">\n  <div class=\"tr\">\n    <div class=\"td\">名字</div>\n    <div class=\"td wide\"><div class=\"row\"><i class=\"ico\"></i><span class=\"txt\">逐帧稳定的说明文字 会折成两行</span></div></div>\n    <div class=\"td num\">12</div>\n  </div>\n  <div class=\"tr\">\n    <div class=\"td\">短</div>\n    <div class=\"td wide\"><div class=\"row\"><i class=\"ico\"></i><span class=\"txt\">短</span></div></div>\n    <div class=\"td num\">7</div>\n  </div>\n</div>\n</body>\n</html>\n",
@@ -1455,9 +1455,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/ui-controls/reference.png?v=e7af93dcc6",
-        "typora": "data/ui-controls/typora.png?v=cf11c6bd35",
-        "typoraDiff": "data/ui-controls/typora-diff.png?v=f2efb302a5"
+        "reference": "data/ui-controls/reference.png?v=bf70158257",
+        "typora": "data/ui-controls/typora.png?v=6325afec25",
+        "typoraDiff": "data/ui-controls/typora-diff.png?v=5abfccd314"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-controls</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"panel\">\n  <div class=\"row\"><button class=\"btn primary\">开始游戏</button><button class=\"btn ghost\">设置</button><button class=\"btn\" disabled>已禁用</button></div>\n  <div class=\"switch is-on\"><i class=\"knob\"></i></div>\n  <div class=\"tabs\"><span class=\"tab is-active\">排行</span><span class=\"tab\">成就</span></div>\n  <div class=\"bar\"><i class=\"fill\"></i></div>\n  <label class=\"check\"><input type=\"checkbox\" id=\"c1\" checked><span>音效</span></label>\n  <label class=\"check\"><input type=\"checkbox\" id=\"c2\"><span>震动</span></label>\n  <div class=\"badge\">7</div>\n</div>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
@@ -1480,9 +1480,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/ui-animation/reference.png?v=a4d2703a89",
-        "typora": "data/ui-animation/typora.png?v=96b134ea6b",
-        "typoraDiff": "data/ui-animation/typora-diff.png?v=53a4c6234b"
+        "reference": "data/ui-animation/reference.png?v=11163409cb",
+        "typora": "data/ui-animation/typora.png?v=80efa9a0b6",
+        "typoraDiff": "data/ui-animation/typora-diff.png?v=1f8857b14e"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-animation</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <i class=\"pulse\" id=\"pulse\"></i>\n  <i class=\"slide\" id=\"slide\"></i>\n</div>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
@@ -1505,9 +1505,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/ui-interactive/reference.png?v=2280afd2de",
-        "typora": "data/ui-interactive/typora.png?v=c6d82ef9da",
-        "typoraDiff": "data/ui-interactive/typora-diff.png?v=881cddbb17"
+        "reference": "data/ui-interactive/reference.png?v=dee6aec356",
+        "typora": "data/ui-interactive/typora.png?v=968beb26cf",
+        "typoraDiff": "data/ui-interactive/typora-diff.png?v=c2c5ba82a8"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · ui-interactive</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<button class=\"b\" id=\"b1\">开关</button>\n<button class=\"b\" id=\"b2\">悬停</button>\n<button class=\"b\" id=\"b3\">聚焦</button>\n<button class=\"b\" id=\"b4\" disabled>禁用</button>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
@@ -1705,9 +1705,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/css-var/reference.png?v=f7729094c8",
+        "reference": "data/css-var/reference.png?v=126078f6bd",
         "typora": "data/css-var/typora.png?v=eba368f119",
-        "typoraDiff": "data/css-var/typora-diff.png?v=32b2fdfc44"
+        "typoraDiff": "data/css-var/typora-diff.png?v=96257c90bf"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · css-var</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"box solid\"></div>\n  <div class=\"box ring\"></div>\n  <div class=\"box alpha\"></div>\n</div>\n</body>\n</html>\n",
@@ -1730,9 +1730,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/shadow-list/reference.png?v=a77949baeb",
+        "reference": "data/shadow-list/reference.png?v=ea25a8058f",
         "typora": "data/shadow-list/typora.png?v=e4261effe2",
-        "typoraDiff": "data/shadow-list/typora-diff.png?v=39b431f722"
+        "typoraDiff": "data/shadow-list/typora-diff.png?v=85aa9d7a5f"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · shadow-list</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"glow\"></div>\n  <div class=\"double\"></div>\n  <div class=\"ring\"></div>\n</div>\n</body>\n</html>\n",
@@ -1755,9 +1755,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/em-font-size/reference.png?v=e5078d214e",
-        "typora": "data/em-font-size/typora.png?v=67696a687a",
-        "typoraDiff": "data/em-font-size/typora-diff.png?v=c3c10c19f2"
+        "reference": "data/em-font-size/reference.png?v=4cf27e02dd",
+        "typora": "data/em-font-size/typora.png?v=f092c082a2",
+        "typoraDiff": "data/em-font-size/typora-diff.png?v=711859fd06"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · em-font-size</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"hint\">点亮的牌才能拿 · <kbd>1</kbd> 提示 · <kbd>Esc</kbd> 暂停</p>\n</body>\n</html>\n",
@@ -1780,9 +1780,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/selector-compound/reference.png?v=f317d77d89",
+        "reference": "data/selector-compound/reference.png?v=552808e4cf",
         "typora": "data/selector-compound/typora.png?v=418c5f4899",
-        "typoraDiff": "data/selector-compound/typora-diff.png?v=f36fdf7612"
+        "typoraDiff": "data/selector-compound/typora-diff.png?v=335a1af69e"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · selector-compound</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"card active\">选中</div>\n  <div class=\"card\">未选</div>\n</div>\n</body>\n</html>\n",
@@ -2230,9 +2230,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/shadow-clip-inside/reference.png?v=e62727587d",
+        "reference": "data/shadow-clip-inside/reference.png?v=701b55d78c",
         "typora": "data/shadow-clip-inside/typora.png?v=dad39a275e",
-        "typoraDiff": "data/shadow-clip-inside/typora-diff.png?v=72af57b67f"
+        "typoraDiff": "data/shadow-clip-inside/typora-diff.png?v=cef921d15f"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · shadow-clip-inside</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"backdrop\">\n  <div class=\"panel\"></div>\n</div>\n</body>\n</html>\n",
@@ -2255,9 +2255,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/inset-shadow-offset/reference.png?v=39880c0f28",
+        "reference": "data/inset-shadow-offset/reference.png?v=a8e0d9f1be",
         "typora": "data/inset-shadow-offset/typora.png?v=42f2143b8a",
-        "typoraDiff": "data/inset-shadow-offset/typora-diff.png?v=96851bdcb7"
+        "typoraDiff": "data/inset-shadow-offset/typora-diff.png?v=d320cd300e"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inset-shadow-offset</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"backdrop\">\n  <div class=\"panel faint\"></div>\n  <div class=\"panel strong\"></div>\n</div>\n</body>\n</html>\n",
@@ -2505,9 +2505,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/radius-dashed-alpha-border/reference.png?v=7597e97b2d",
+        "reference": "data/radius-dashed-alpha-border/reference.png?v=ecc72add78",
         "typora": "data/radius-dashed-alpha-border/typora.png?v=e57056425b",
-        "typoraDiff": "data/radius-dashed-alpha-border/typora-diff.png?v=7ea35afde5"
+        "typoraDiff": "data/radius-dashed-alpha-border/typora-diff.png?v=0f1ab731d5"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · radius dashed alpha border</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tray\" id=\"tray\">\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n  <div class=\"slot\"></div>\n</div>\n</body>\n</html>\n",
@@ -2605,9 +2605,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/box-shadow-multiple/reference.png?v=73221c4d28",
+        "reference": "data/box-shadow-multiple/reference.png?v=de19a3a66e",
         "typora": "data/box-shadow-multiple/typora.png?v=63a734d4af",
-        "typoraDiff": "data/box-shadow-multiple/typora-diff.png?v=73bae22c22"
+        "typoraDiff": "data/box-shadow-multiple/typora-diff.png?v=d288eba925"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · box-shadow-multiple</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"tile a\" id=\"t1\"></div>\n<div class=\"tile b\" id=\"t2\"></div>\n</body>\n</html>\n",
@@ -2830,9 +2830,9 @@
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/opacity-group-ancestor/reference.png?v=45aa8c65f2",
-        "typora": "data/opacity-group-ancestor/typora.png?v=08c6adc1ab",
-        "typoraDiff": "data/opacity-group-ancestor/typora-diff.png?v=f8bee05f54"
+        "reference": "data/opacity-group-ancestor/reference.png?v=22ccbf4372",
+        "typora": "data/opacity-group-ancestor/typora.png?v=0d7a8b09d5",
+        "typoraDiff": "data/opacity-group-ancestor/typora-diff.png?v=1876be4ae1"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · opacity-group-ancestor</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"panel\">\n  <div class=\"dim\">\n    <div class=\"card\">\n      <span class=\"title\">锁定关卡</span>\n      <span class=\"tag\">★ 3</span>\n      <div class=\"stripe\"></div>\n    </div>\n  </div>\n</div>\n</body>\n</html>\n",
