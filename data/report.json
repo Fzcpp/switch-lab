@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T07:10:17.670Z",
+  "updatedAt": "2026-12-11T14:15:00.581Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 116,
-  "total": 116,
+  "passed": 122,
+  "total": 122,
   "cases": [
     {
       "id": "absolute-inset",
@@ -2281,7 +2281,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-ink-color/reference.png?v=d112d52c4d",
-        "typora": "data/text-ink-color/typora.png?v=6266608b83",
+        "typora": "data/text-ink-color/typora.png?v=f39eaf31c6",
         "typoraDiff": "data/text-ink-color/typora-diff.png?v=5ce64393ac"
       },
       "source": {
@@ -2913,6 +2913,152 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · hit-transform-visual</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"target\"></div>\n  <div class=\"pin\"></div>\n  <div class=\"mover\"></div>\n</div>\n</body>\n</html>\n",
         "css": "/* 静态 transform 后的视觉位置：不模拟指针，只用可见布局验证。\n   金色块平移 + 旋转后应压在蓝色目标上，绿色中心小方块始终露在最上层；\n   transform 被忽略或被当成布局位移都会让重叠关系错。 */\nbody { margin: 0; background: #0b0f14; }\n.stage { position: relative; margin: 20px; width: 520px; height: 200px; background: #111a24; }\n.target { position: absolute; left: 300px; top: 50px; width: 160px; height: 100px; background: #2d6cdf; }\n.pin { position: absolute; left: 360px; top: 80px; width: 40px; height: 40px; background: #2fbf71; z-index: 3; }\n.mover { position: absolute; left: 20px; top: 50px; width: 160px; height: 100px;\n  background: #ffb03a; transform: translateX(280px) rotate(18deg); z-index: 2; }\n",
         "js": "// conformance case: hit-transform-visual\nglobalThis.__case = 'hit-transform-visual';\n"
+      }
+    },
+    {
+      "id": "css-wide-keywords",
+      "number": 117,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 13,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/css-wide-keywords/reference.png?v=788520981a",
+        "typora": "data/css-wide-keywords/typora.png?v=13800ad57a",
+        "typoraDiff": "data/css-wide-keywords/typora-diff.png?v=391f45fb14"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · css-wide-keywords</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"root\">\n  <p class=\"intro\">color: <b class=\"inh\">inherit</b> / <b class=\"ini\">initial</b> / <b class=\"uns\">unset</b></p>\n  <button class=\"card\" id=\"card\"><strong>第一关</strong><small>点击选择</small></button>\n  <div class=\"out\"><span class=\"a\">A</span><span class=\"b\">B</span><span class=\"c\">C</span></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:14px/20px sans-serif;color:#f2f7ef}\n.root{color:#f2f7ef}\n.intro{margin:0 0 10px}\n.inh{color:inherit}.ini{color:initial}.uns{color:unset}\nbutton{font:inherit;color:inherit}\n.card{display:block;width:300px;padding:12px;border:1px solid #a6e15c;background:#162820;margin:12px 0}\n.card strong{display:block;font-size:15px}\n.card small{display:block;color:#a8bdb2}\n.card.rebuilt{background:#1d3028}\n.out span{display:inline-block;width:60px;height:30px;line-height:30px;text-align:center;margin-right:8px}\n.a{background:inherit}.b{background:initial}.c{color:#ffb03a;border:2px solid currentColor;background-color:unset}\n",
+        "js": "// 开局后重建关卡卡：旧实现把 `color: inherit` 留成字面量，重绘时\n// canvas fillStyle 被忽略，文字会沿用上一个图形的黑色。\nglobalThis.__case = 'css-wide-keywords';\nglobalThis.__checks = ['inherit / initial / unset', 'button font+color inherit', 'rebuild 后文字仍为浅色'];\nsetTimeout(() => {\n  const card = document.getElementById('card');\n  if (!card) return;\n  const clone = card.cloneNode(false);\n  clone.className = 'card rebuilt';\n  clone.innerHTML = '<strong>第一关</strong><small>点击选择</small>';\n  card.replaceWith(clone);\n}, 220);\n"
+      }
+    },
+    {
+      "id": "background-image-transform",
+      "number": 118,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/background-image-transform/reference.png?v=cf64fc86db",
+        "typora": "data/background-image-transform/typora.png?v=b08a8b134c",
+        "typoraDiff": "data/background-image-transform/typora-diff.png?v=23569b4e32"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-image-transform</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"panel\" id=\"panel\">\n  <div class=\"cell a\"></div>\n  <div class=\"cell b\" id=\"target\"></div>\n  <div class=\"cell c\"></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14}\n.panel{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:390px;height:130px;background:#162820;border:1px solid #a6e15c;display:flex;gap:12px;padding:16px}\n.cell{width:100px;height:96px;background-size:cover;background-position:center;background-repeat:no-repeat;border:2px solid #e6edf3}\n.a{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' rx='12' fill='%23e4572e'/%3E%3C/svg%3E\")}\n.b{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%232d6cdf'/%3E%3C/svg%3E\")}\n.b.on{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 4 76 76H4Z' fill='%23a6e15c'/%3E%3C/svg%3E\")}\n.c{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect x='12' y='12' width='56' height='56' fill='%23ffb03a'/%3E%3C/svg%3E\")}\n",
+        "js": "// 祖先 translateX(-50%) 下的背景图：切图 / stencil 蒙版必须用同一世界矩阵，\n// 否则图片留在布局盒、边框落在视觉盒，换图后整块图案会裁掉或错位。\nglobalThis.__case = 'background-image-transform';\nglobalThis.__checks = ['祖先 transform 下的背景图位置', '运行时换图仍然对齐'];\nsetTimeout(() => {\n  const target = document.getElementById('target');\n  if (target) target.classList.add('on');\n}, 250);\n"
+      }
+    },
+    {
+      "id": "current-color-system",
+      "number": 119,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 1,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/current-color-system/reference.png?v=026afd41f6",
+        "typora": "data/current-color-system/typora.png?v=8bc9c6665b",
+        "typoraDiff": "data/current-color-system/typora-diff.png?v=df090899f6"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · current-color-system</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"t1\">underline dotted</p>\n  <p class=\"t2\">overline double</p>\n  <p class=\"t3\">line-through solid</p>\n  <div class=\"b1\">border currentColor</div>\n  <div class=\"b2\">shadow currentColor</div>\n  <div class=\"b3\">text-shadow currentColor</div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:15px/22px sans-serif;color:#e6edf3}\n.wrap{color:#ffb03a}\np{margin:0 0 8px}\n.b1,.b2,.b3{width:300px;padding:8px 10px;margin:8px 0;background:#162820;border:3px solid currentColor}\n.b2{box-shadow:0 0 0 5px currentColor}\n.b3{border-color:#e6edf3;color:#ffb03a}\n"
+      }
+    },
+    {
+      "id": "flex-gap-basis",
+      "number": 120,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/flex-gap-basis/reference.png?v=2391ebb9b9",
+        "typora": "data/flex-gap-basis/typora.png?v=acbeeccb2b",
+        "typoraDiff": "data/flex-gap-basis/typora-diff.png?v=47630fe186"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-gap-basis</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"item a\">Alpha</div><div class=\"item b\">Beta</div><div class=\"item grow\">Grow area</div><div class=\"item c\">Gamma</div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:13px/20px sans-serif;color:#e6edf3}\n.row{display:flex;gap:12px;justify-content:space-between;background:#162820;padding:14px;margin-bottom:16px}\n.item{padding:10px 6px;text-align:center;border:2px solid #a6e15c;background:#1d3028}\n.a,.b,.c{flex:0 0 70px}\n.grow{flex:1 1 120px;min-width:60px;background:#2d3a52}\n.col{display:flex;flex-direction:column;gap:6px;width:200px}\n.col span{padding:4px 10px}\n"
+      }
+    },
+    {
+      "id": "transform-origin-keywords",
+      "number": 122,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/transform-origin-keywords/reference.png?v=e962c2dd0e",
+        "typora": "data/transform-origin-keywords/typora.png?v=44ffb3313d",
+        "typoraDiff": "data/transform-origin-keywords/typora-diff.png?v=3045cb972d"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · transform-origin-keywords</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"panel\">\n  <div class=\"stage\"><div class=\"box r1\">1</div></div>\n  <div class=\"stage\"><div class=\"box r2\">2</div></div>\n  <div class=\"stage\"><div class=\"box r3\">3</div></div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:13px/18px sans-serif;color:#fff}\n.panel{position:absolute;left:50%;transform:translateX(-50%);width:420px;top:60px}\n.stage{position:relative;width:400px;height:120px;background:#162820;margin-bottom:12px;border:1px solid #a6e15c}\n.box{position:absolute;left:60px;top:24px;width:140px;height:72px;padding:8px;color:#fff}\n.r1{background:#e4572e;transform-origin:top right;transform:rotate(18deg)}\n.r2{background:#2d6cdf;transform-origin:20% 80%;transform:scale(1.2) rotate(-10deg)}\n.r3{background:#2fbf71;transform:translate(30px,10px) rotate(12deg) scale(.8)}\n"
+      }
+    },
+    {
+      "id": "background-gradient-layers",
+      "number": 125,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/background-gradient-layers/reference.png?v=189ae3b0f2",
+        "typora": "data/background-gradient-layers/typora.png?v=c3c19cc886",
+        "typoraDiff": "data/background-gradient-layers/typora-diff.png?v=a4f12b715e"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · background-gradient-layers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"a\"></div>\n<div class=\"b\"></div>\n<div class=\"c\"></div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14}\n.a,.b,.c{width:260px;height:120px;margin-bottom:14px;border:2px solid #e6edf3}\n.a{background-image:linear-gradient(135deg,#e4572e,#2d6cdf);background-size:80px 60px;background-repeat:repeat}\n.b{background-image:linear-gradient(#a6e15c 0 40%,transparent 40%),repeating-linear-gradient(90deg,#ffb03a 0 12px,#162820 12px 24px)}\n.b{border-radius:40px 12px 24px 8px}\n.c{background-image:radial-gradient(circle at 30% 40%,#fff 0 20%,#2d6cdf 20% 60%,#0b0f14 60%);background-position:20px 10px;background-size:180px 90px;background-repeat:no-repeat}\n"
       }
     }
   ]
