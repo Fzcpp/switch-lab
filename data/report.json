@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T17:22:32.039Z",
+  "updatedAt": "2026-12-11T19:13:36.570Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 126,
-  "total": 126,
+  "passed": 127,
+  "total": 127,
   "cases": [
     {
       "id": "absolute-inset",
@@ -56,7 +56,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/box-sizing/reference.png?v=c1d0a257e0",
-        "typora": "data/box-sizing/typora.png?v=a03c2c57ec",
+        "typora": "data/box-sizing/typora.png?v=34a0b55fcf",
         "typoraDiff": "data/box-sizing/typora-diff.png?v=fc28f1e9e2"
       },
       "source": {
@@ -256,8 +256,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-indent/reference.png?v=52ac83480f",
-        "typora": "data/text-indent/typora.png?v=0aed069500",
-        "typoraDiff": "data/text-indent/typora-diff.png?v=6a671a0186"
+        "typora": "data/text-indent/typora.png?v=7f7c8af17a",
+        "typoraDiff": "data/text-indent/typora-diff.png?v=aae406ec57"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-indent</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"p\" id=\"em\">首行缩进三个字，第二行回到左边，这一段用来确认 text-indent 只作用于第一行。</p>\n<p class=\"q\" id=\"percent\">百分比缩进，按包含块宽度计算，第二行同样不缩进。</p>\n</body>\n</html>\n",
@@ -281,7 +281,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-mechanics/reference.png?v=19a71c6acb",
-        "typora": "data/text-mechanics/typora.png?v=173b28a65e",
+        "typora": "data/text-mechanics/typora.png?v=f14e90963a",
         "typoraDiff": "data/text-mechanics/typora-diff.png?v=c3635444b6"
       },
       "source": {
@@ -306,7 +306,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-overflow/reference.png?v=2bc6bd6acc",
-        "typora": "data/text-overflow/typora.png?v=2be6567909",
+        "typora": "data/text-overflow/typora.png?v=255dd798f4",
         "typoraDiff": "data/text-overflow/typora-diff.png?v=ae6c157988"
       },
       "source": {
@@ -456,7 +456,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/flex-wrap-rows/reference.png?v=4080af05e6",
-        "typora": "data/flex-wrap-rows/typora.png?v=f4f81c01b9",
+        "typora": "data/flex-wrap-rows/typora.png?v=5713b4e8aa",
         "typoraDiff": "data/flex-wrap-rows/typora-diff.png?v=aa64df8fd4"
       },
       "source": {
@@ -2281,8 +2281,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-ink-color/reference.png?v=d112d52c4d",
-        "typora": "data/text-ink-color/typora.png?v=f39eaf31c6",
-        "typoraDiff": "data/text-ink-color/typora-diff.png?v=5ce64393ac"
+        "typora": "data/text-ink-color/typora.png?v=d6f625f505",
+        "typoraDiff": "data/text-ink-color/typora-diff.png?v=fa6d8b04c9"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-ink-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"ink red\">把叠成小山的图案搬进卡槽 · Press Esc to pause 123</p>\n<p class=\"ink blue\">羊了个羊 3D · 三消卡牌 · 每日挑战 2026</p>\n<p class=\"ink mint\">点亮的牌才能拿 · 提示 1 · 暂停 Esc</p>\n<p class=\"ink big\">卡槽满了就输了 · GAME OVER</p>\n<p class=\"ink white\">白字对照：文字色即白色时这一行不该偏</p>\n<p class=\"ink dark\">深色字浅底：文字比背景暗时墨迹同样要一致</p>\n</body>\n</html>\n",
@@ -2331,7 +2331,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/grid-row-span/reference.png?v=ba6716bbc0",
-        "typora": "data/grid-row-span/typora.png?v=98bce6aa49",
+        "typora": "data/grid-row-span/typora.png?v=a8257702e7",
         "typoraDiff": "data/grid-row-span/typora-diff.png?v=ad92dc3b35"
       },
       "source": {
@@ -2931,7 +2931,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/css-wide-keywords/reference.png?v=788520981a",
-        "typora": "data/css-wide-keywords/typora.png?v=13800ad57a",
+        "typora": "data/css-wide-keywords/typora.png?v=91b127a552",
         "typoraDiff": "data/css-wide-keywords/typora-diff.png?v=391f45fb14"
       },
       "source": {
@@ -2981,7 +2981,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/current-color-system/reference.png?v=026afd41f6",
-        "typora": "data/current-color-system/typora.png?v=8bc9c6665b",
+        "typora": "data/current-color-system/typora.png?v=4ee2e66544",
         "typoraDiff": "data/current-color-system/typora-diff.png?v=df090899f6"
       },
       "source": {
@@ -3155,6 +3155,30 @@
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline-text-align-element</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"card\"><span class=\"glyph\">✦</span><strong>第一关</strong></div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:24px;background:#0b0f14;font:14px/20px sans-serif;color:#f2f7ef}\n.card{width:300px;padding:12px;border:1px solid #a6e15c;background:#162820;text-align:center}\n.glyph{color:#ffb03a}\nstrong{display:block}\n"
+      }
+    },
+    {
+      "id": "font-variant-numeric",
+      "number": 131,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 18,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/font-variant-numeric/reference.png?v=13358cdf2e",
+        "typora": "data/font-variant-numeric/typora.png?v=04acf0512c",
+        "typoraDiff": "data/font-variant-numeric/typora-diff.png?v=8e8fc9d560"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · font-variant-numeric</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"row\"><span class=\"ib\">111</span><span class=\"ib\">100</span><span class=\"ib\">180</span><span class=\"ib\">888</span></p>\n  <p class=\"row tabular\"><span class=\"ib\">111</span><span class=\"ib\">100</span><span class=\"ib\">180</span><span class=\"ib\">888</span></p>\n  <p class=\"row\">AVAT To</p>\n  <p class=\"row kern-none\">AVAT To</p>\n  <p class=\"row slashed\"><span class=\"ib\">1000</span><span class=\"ib\">2024</span></p>\n  <p class=\"row oldstyle\">1234567890</p>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:28px/36px Arial,sans-serif;color:#e6edf3}\n.wrap{width:640px}\n.row{margin:0 0 12px;background:#162820;padding:6px 10px}\n.ib{display:inline-block;background:#26333f;padding:2px 8px;margin-right:8px}\n.tabular{font-variant-numeric:tabular-nums}\n.kern-none{font-kerning:none}\n.slashed{font-variant-numeric:slashed-zero}\n.oldstyle{font-variant-numeric:oldstyle-nums}\n"
       }
     }
   ]
