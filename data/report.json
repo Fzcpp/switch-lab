@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T07:20:37.949Z",
+  "updatedAt": "2026-12-12T07:53:55.011Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 131,
-  "total": 131,
+  "passed": 132,
+  "total": 132,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3277,6 +3277,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · container-query</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"cq small\"><span class=\"t\">SMALL</span></div>\n<div class=\"cq big\"><span class=\"t\">BIG</span></div>\n<div class=\"cq named\"><span class=\"t\">NAMED</span></div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:24px;background:#0b0f14;font:20px/28px Arial,sans-serif;color:#8a94a6}\n.cq{background:#162820;border:2px solid #a6e15c;padding:12px;margin:0 0 16px;container-type:size}\n.cq.small{width:300px}\n.cq.big{width:500px}\n.cq.named{width:500px;container-name:sidebar}\n.t{display:inline-block;padding:4px 10px}\n@container (min-width: 400px) {\n  .t{font-size:34px;line-height:42px;color:#ff5a6e}\n}\n@container sidebar (min-width: 400px) {\n  .t{background:#26333f}\n}\n",
         "js": "globalThis.__case = 'container-query';\n"
+      }
+    },
+    {
+      "id": "multicol",
+      "number": 137,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0.01,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/multicol/reference.png?v=bd71f7cfc0",
+        "typora": "data/multicol/typora.png?v=8a6925e4e7",
+        "typoraDiff": "data/multicol/typora-diff.png?v=02d4106bb2"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · multicol</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"mc-text\">Alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra</div>\n<div class=\"mc-blocks\">\n  <div class=\"chip\">1</div><div class=\"chip tall\">2</div><div class=\"chip\">3</div>\n  <div class=\"chip\">4</div><div class=\"chip tall\">5</div><div class=\"chip\">6</div>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:20px/28px Arial,sans-serif;color:#e6edf3}\n.mc-text{background:#162820;border:2px solid #a6e15c;padding:12px;margin:0 0 16px;width:560px;columns:2;column-gap:20px}\n.mc-blocks{background:#162820;border:2px solid #a6e15c;padding:12px;width:560px;column-width:170px;column-gap:20px}\n.chip{height:30px;margin-bottom:10px;background:#26333f;border:1px solid #3ec6ff;color:#f2f7ef;padding:4px 8px}\n.chip.tall{height:52px}\n",
+        "js": "globalThis.__case = 'multicol';\n"
       }
     }
   ]
