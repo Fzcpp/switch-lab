@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:21:35.805Z",
+  "updatedAt": "2026-12-12T10:24:03.690Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 133,
-  "total": 133,
+  "passed": 136,
+  "total": 136,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3327,6 +3327,81 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · multicol</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"mc-text\">Alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra</div>\n<div class=\"mc-blocks\">\n  <div class=\"chip\">1</div><div class=\"chip tall\">2</div><div class=\"chip\">3</div>\n  <div class=\"chip\">4</div><div class=\"chip tall\">5</div><div class=\"chip\">6</div>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:24px;background:#0b0f14;font:20px/28px Arial,sans-serif;color:#e6edf3}\n.mc-text{background:#162820;border:2px solid #a6e15c;padding:12px;margin:0 0 16px;width:560px;columns:2;column-gap:20px}\n.mc-blocks{background:#162820;border:2px solid #a6e15c;padding:12px;width:560px;column-width:170px;column-gap:20px}\n.chip{height:30px;margin-bottom:10px;background:#26333f;border:1px solid #3ec6ff;color:#f2f7ef;padding:4px 8px}\n.chip.tall{height:52px}\n",
         "js": "globalThis.__case = 'multicol';\n"
+      }
+    },
+    {
+      "id": "anonymous-inline-block",
+      "number": 138,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 17,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/anonymous-inline-block/reference.png?v=66212877f5",
+        "typora": "data/anonymous-inline-block/typora.png?v=72efcf31ba",
+        "typoraDiff": "data/anonymous-inline-block/typora-diff.png?v=467b5f9fd7"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · anonymous-inline-block</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"brand\"><p class=\"eyebrow\"><i></i> LOWPOLY ARCADE</p><h1 class=\"title\">A</h1></div>\n<div class=\"brand lh1\"><p class=\"eyebrow\"><i></i> LOWPOLY ARCADE</p><h1 class=\"title\">A</h1></div>\n<div class=\"brand lh2\"><p class=\"eyebrow\"><i></i> LOWPOLY ARCADE</p><h1 class=\"title\">A</h1></div>\n<div class=\"brand nobm\"><p class=\"eyebrow\"><i></i> LOWPOLY ARCADE</p><h1 class=\"title\">A</h1></div>\n</body>\n</html>\n",
+        "css": "* { box-sizing: border-box; }\nbody { margin: 20px; font: 15px/1.5 \"Segoe UI\", sans-serif; background: #0b0f14; color: #e7eef7; }\n.brand { width: 420px; margin-bottom: 20px; }\n.lh1 { line-height: 1; }\n.lh2 { line-height: 2; }\n.nobm .eyebrow { margin-bottom: 0; }\n.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 10px; }\n.eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: #ffb03a; }\n.title { margin: 0; font-size: 40px; line-height: 1; }\n",
+        "js": "globalThis.__case = \"anonymous-inline-block\";\n"
+      }
+    },
+    {
+      "id": "mask",
+      "number": 139,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 4,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/mask/reference.png?v=84a8ec4a32",
+        "typora": "data/mask/typora.png?v=f49764c368",
+        "typoraDiff": "data/mask/typora-diff.png?v=6b5b32c44b"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · mask</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"fade\"><div class=\"inner\">MASK</div></div>\n<div class=\"dim\"></div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:20px/28px Arial,sans-serif;color:#e6edf3}\n.fade{width:320px;height:90px;background:#3ec6ff;border:2px solid #a6e15c;margin:0 0 16px;\n  -webkit-mask-image:linear-gradient(to right, black 0%, transparent 100%);\n  mask-image:linear-gradient(to right, black 0%, transparent 100%)}\n.inner{background:#e6edf3;color:#0b0f14;padding:6px 10px;width:120px;margin:14px}\n.dim{width:320px;height:90px;background:#ff5a6e;border:2px solid #a6e15c;opacity:.6;\n  -webkit-mask-image:radial-gradient(circle at center, black 0%, transparent 75%);\n  mask-image:radial-gradient(circle at center, black 0%, transparent 75%)}\n",
+        "js": "globalThis.__case = 'mask';\n"
+      }
+    },
+    {
+      "id": "table-spans",
+      "number": 140,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 1,
+      "ink": 0,
+      "rects": 0,
+      "compared": 47,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/table-spans/reference.png?v=e5c6f5d976",
+        "typora": "data/table-spans/typora.png?v=0d675feafb",
+        "typoraDiff": "data/table-spans/typora-diff.png?v=b29702f579"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-spans</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<table class=\"spaced\"><tr><td>A</td><td>BB</td></tr><tr><td>CCC</td><td>D</td></tr></table>\n<table class=\"collapsed\"><tr><td>A</td><td>BB</td></tr><tr><td>CCC</td><td>D</td></tr></table>\n<table class=\"plain\"><tr><td colspan=\"2\">SPAN</td><td>C</td></tr><tr><td rowspan=\"2\">R</td><td>D</td><td>E</td></tr><tr><td>F</td><td>G</td></tr></table>\n<table class=\"fixed\"><tr><td class=\"w80\">aaaaaaaaaaaaaaaaaaaa</td><td>B</td><td>C</td></tr></table>\n<table class=\"capb\"><caption>CAPB</caption><tr><td>A</td><td>B</td></tr></table>\n<table class=\"capt\"><caption>CAPT</caption><tr><td>A</td><td>B</td></tr></table>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:14px/20px Arial,sans-serif;color:#e6edf3}\ntable{border-collapse:separate;border-spacing:0px;margin:0 0 20px}\ntd{padding:4px 6px;border:1px solid #888;background:#22303c}\n.spaced{border-spacing:6px 4px}\n.collapsed{border-collapse:collapse}\n.collapsed td{border:2px solid #88aa44}\n.fixed{table-layout:fixed;width:300px}\n.w80{width:80px}\n.capb caption{caption-side:bottom}\n",
+        "js": "globalThis.__case = 'table-spans';\n"
       }
     }
   ]
