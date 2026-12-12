@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T04:20:55.118Z",
+  "updatedAt": "2026-12-12T04:59:10.328Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 128,
-  "total": 128,
+  "passed": 129,
+  "total": 129,
   "cases": [
     {
       "id": "absolute-inset",
@@ -631,7 +631,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/dom-runtime/reference.png?v=af0378af6e",
-        "typora": "data/dom-runtime/typora.png?v=2590a24f34",
+        "typora": "data/dom-runtime/typora.png?v=151a2ef98b",
         "typoraDiff": "data/dom-runtime/typora-diff.png?v=2bb04a5793"
       },
       "source": {
@@ -1856,7 +1856,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/gradient-text/reference.png?v=55d72c70fd",
-        "typora": "data/gradient-text/typora.png?v=0653194feb",
+        "typora": "data/gradient-text/typora.png?v=a4a40a8f94",
         "typoraDiff": "data/gradient-text/typora-diff.png?v=8a2525bf09"
       },
       "source": {
@@ -3203,6 +3203,30 @@
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-fill-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"a\">FILL 123</p>\n  <p class=\"b\">PLAIN 123</p>\n  <p class=\"c\">HOLLOW 123</p>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:24px;background:#0b0f14;font:28px/36px Arial,sans-serif;color:#e6edf3}\n.wrap{width:640px}\np{margin:0 0 12px;background:#162820;padding:6px 10px}\n.a{color:#3ec6ff;-webkit-text-fill-color:#ff5a6e}\n.b{color:#3ec6ff}\n.c{color:#ff5a6e;-webkit-text-fill-color:transparent;-webkit-text-stroke:2px #f2f7ef}\n"
+      }
+    },
+    {
+      "id": "text-clip",
+      "number": 133,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/text-clip/reference.png?v=5c074087b1",
+        "typora": "data/text-clip/typora.png?v=ee3e587236",
+        "typoraDiff": "data/text-clip/typora-diff.png?v=a4c52c1b25"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"d\">GRADIENT 123</p>\n  <p class=\"s\">SOLID 456</p>\n  <p class=\"plain\">GRADIENT 123</p>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:28px/36px Arial,sans-serif;color:#e6edf3}\n.wrap{width:640px}\np{margin:0 0 12px;background:#162820;padding:6px 10px}\n.d{background:linear-gradient(90deg,#a6e15c,#3ec6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}\n.s{background:#7fd4a8;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}\n.plain{color:#7fd4a8}\n"
       }
     }
   ]
