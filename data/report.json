@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T04:59:10.328Z",
+  "updatedAt": "2026-12-12T06:34:10.173Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 129,
-  "total": 129,
+  "passed": 130,
+  "total": 130,
   "cases": [
     {
       "id": "absolute-inset",
@@ -2325,7 +2325,7 @@
       "ink": 0,
       "rects": 0,
       "compared": 10,
-      "maxDelta": 2,
+      "maxDelta": 0.4,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
@@ -3227,6 +3227,31 @@
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"d\">GRADIENT 123</p>\n  <p class=\"s\">SOLID 456</p>\n  <p class=\"plain\">GRADIENT 123</p>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:24px;background:#0b0f14;font:28px/36px Arial,sans-serif;color:#e6edf3}\n.wrap{width:640px}\np{margin:0 0 12px;background:#162820;padding:6px 10px}\n.d{background:linear-gradient(90deg,#a6e15c,#3ec6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}\n.s{background:#7fd4a8;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}\n.plain{color:#7fd4a8}\n"
+      }
+    },
+    {
+      "id": "has-selector",
+      "number": 135,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 12,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/has-selector/reference.png?v=180fe0994f",
+        "typora": "data/has-selector/typora.png?v=74ea2ac7bf",
+        "typoraDiff": "data/has-selector/typora-diff.png?v=be81cf26ff"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · has-selector</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"card hasbadge\"><span class=\"badge\">NEW</span><span class=\"title\">Title One</span></div>\n<div class=\"card plain\"><span class=\"title\">Title Two</span></div>\n<div class=\"card nested\"><div class=\"inner\"><span class=\"badge\">NEW</span></div><span class=\"title\">Title Three</span></div>\n<p class=\"sib\">SIB</p><span class=\"marker\">●</span>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:20px/28px Arial,sans-serif}\n.card{background:#162820;padding:10px 14px;margin:0 0 12px;color:#8a94a6}\n.card:has(.badge){color:#ff5a6e;background:#26333f}\n.card:has(> .badge){border:2px solid #a6e15c}\n.sib:has(+ .marker){color:#3ec6ff}\n.badge{background:#a6e15c;color:#10200f;padding:2px 6px;margin-right:10px}\n.marker{color:#ffb03a}\n",
+        "js": "globalThis.__case = 'has-selector';\n"
       }
     }
   ]
