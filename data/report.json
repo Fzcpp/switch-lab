@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T19:13:36.570Z",
+  "updatedAt": "2026-12-12T04:20:55.118Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 127,
-  "total": 127,
+  "passed": 128,
+  "total": 128,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3179,6 +3179,30 @@
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · font-variant-numeric</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"row\"><span class=\"ib\">111</span><span class=\"ib\">100</span><span class=\"ib\">180</span><span class=\"ib\">888</span></p>\n  <p class=\"row tabular\"><span class=\"ib\">111</span><span class=\"ib\">100</span><span class=\"ib\">180</span><span class=\"ib\">888</span></p>\n  <p class=\"row\">AVAT To</p>\n  <p class=\"row kern-none\">AVAT To</p>\n  <p class=\"row slashed\"><span class=\"ib\">1000</span><span class=\"ib\">2024</span></p>\n  <p class=\"row oldstyle\">1234567890</p>\n</div>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:24px;background:#0b0f14;font:28px/36px Arial,sans-serif;color:#e6edf3}\n.wrap{width:640px}\n.row{margin:0 0 12px;background:#162820;padding:6px 10px}\n.ib{display:inline-block;background:#26333f;padding:2px 8px;margin-right:8px}\n.tabular{font-variant-numeric:tabular-nums}\n.kern-none{font-kerning:none}\n.slashed{font-variant-numeric:slashed-zero}\n.oldstyle{font-variant-numeric:oldstyle-nums}\n"
+      }
+    },
+    {
+      "id": "text-fill-color",
+      "number": 132,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/text-fill-color/reference.png?v=ee5aa9de73",
+        "typora": "data/text-fill-color/typora.png?v=5484451bf3",
+        "typoraDiff": "data/text-fill-color/typora-diff.png?v=31840843e9"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-fill-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"a\">FILL 123</p>\n  <p class=\"b\">PLAIN 123</p>\n  <p class=\"c\">HOLLOW 123</p>\n</div>\n</body>\n</html>\n",
+        "css": "body{margin:0;padding:24px;background:#0b0f14;font:28px/36px Arial,sans-serif;color:#e6edf3}\n.wrap{width:640px}\np{margin:0 0 12px;background:#162820;padding:6px 10px}\n.a{color:#3ec6ff;-webkit-text-fill-color:#ff5a6e}\n.b{color:#3ec6ff}\n.c{color:#ff5a6e;-webkit-text-fill-color:transparent;-webkit-text-stroke:2px #f2f7ef}\n"
       }
     }
   ]
