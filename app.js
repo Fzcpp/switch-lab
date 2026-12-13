@@ -188,4 +188,25 @@ async function boot() {
   renderDetail();
 }
 
+// 移动端没有左右键：上一个/下一个按钮复用键盘切换的同一套索引逻辑
+function stepCase(dir) {
+  if (!state.data) return;
+  const ids = state.data.cases.map((entry) => entry.id);
+  const index = ids.indexOf(state.id);
+  const next = index + dir;
+  if (next >= 0 && next < ids.length) select(ids[next]);
+}
+const casePrev = el('case-prev');
+const caseNext = el('case-next');
+if (casePrev) casePrev.addEventListener('click', () => stepCase(-1));
+if (caseNext) caseNext.addEventListener('click', () => stepCase(1));
+
+// 集合大厅约定：子页经 parent 收 lowpoly:exit（typora wx 平台接住后重启回大厅）
+const exitBtn = el('exit-btn');
+if (exitBtn) {
+  exitBtn.addEventListener('click', () => {
+    if (window.parent !== window) window.parent.postMessage({ type: 'lowpoly:exit' }, '*');
+  });
+}
+
 boot();

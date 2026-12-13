@@ -111,3 +111,28 @@ details.source pre {
   .layout { grid-template-columns: 1fr; }
   .list { border-right: 0; border-bottom: 1px solid var(--line); max-height: 34vh; }
 }
+
+.case-nav { display: none; }
+
+/* ================= 微信小游戏竖屏（390×844） =================
+   两栏网格在竖屏会与详情区重叠：改 flex 列堆叠，列表限高、详情独立滚动；
+   chips 允许换行避免横向溢出 */
+@media (max-width: 480px) {
+  html, body { width: 100%; }
+  .bar { padding: 12px 14px; width: 100%; }
+  .meta { width: 100%; }
+  .chip { white-space: normal; }
+  .exit-btn { cursor: pointer; color: var(--text); align-self: flex-start; }
+  .layout { display: flex; flex-direction: column; min-height: 0; width: 100%; }
+  .list { height: 26vh; max-height: 26vh; overflow: hidden; width: 100%; }
+  .detail { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 28px; width: 100%; }
+  .head { width: 100%; }
+  .head h2 { font-size: 17px; }
+  .item { padding: 10px; }
+  .compare { grid-template-columns: 1fr; }
+  .case-nav { display: flex; gap: 8px; padding: 10px 14px; width: 100%; }
+  .case-nav button {
+    flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); font-size: 13px; cursor: pointer;
+  }
+}

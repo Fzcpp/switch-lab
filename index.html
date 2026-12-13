@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>机制判定实验室 · switch</title>
-<link rel="stylesheet" href="app.css?v=dev">
-<script src="app.js?v=dev" defer></script>
+<link rel="stylesheet" href="app.css?v=2a68eafccf">
+<script src="app.js?v=f0e31e0887" defer></script>
 <script src="cover.js" defer></script>
 </head>
 <body>
@@ -18,9 +18,14 @@
     </div>
   </div>
   <div class="meta" id="meta"></div>
+  <button class="chip exit-btn" id="exit-btn" type="button">返回游戏厅</button>
 </header>
 <main class="layout">
   <nav class="list" id="list" aria-label="判定用例"></nav>
+  <div class="case-nav">
+    <button type="button" id="case-prev">← 上一个用例</button>
+    <button type="button" id="case-next">下一个用例 →</button>
+  </div>
   <section class="detail" id="detail">
     <div class="empty" id="empty">正在读取判定数据…</div>
   </section>
