@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T10:24:03.690Z",
+  "updatedAt": "2026-12-15T18:17:05.536Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -206,8 +206,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/radius-shadow/reference.png?v=23a6042162",
-        "typora": "data/radius-shadow/typora.png?v=091cff6e84",
-        "typoraDiff": "data/radius-shadow/typora-diff.png?v=d47ca378b1"
+        "typora": "data/radius-shadow/typora.png?v=c55d25248b",
+        "typoraDiff": "data/radius-shadow/typora-diff.png?v=068c4c854a"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · radius & shadow</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"dot\" id=\"dot\"></div><div class=\"pill\" id=\"pill\"></div>\n  <div class=\"ellipse\" id=\"ellipse\"></div><div class=\"hard\" id=\"hard\"></div>\n</div>\n</body>\n</html>\n",
@@ -706,7 +706,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/box-shadow-inset/reference.png?v=0ecc1352f5",
-        "typora": "data/box-shadow-inset/typora.png?v=5aaccfd7d6",
+        "typora": "data/box-shadow-inset/typora.png?v=bf2784bc5f",
         "typoraDiff": "data/box-shadow-inset/typora-diff.png?v=a49e8c9634"
       },
       "source": {
@@ -1681,8 +1681,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/current-color/reference.png?v=54024e3f4b",
-        "typora": "data/current-color/typora.png?v=ded8dec909",
-        "typoraDiff": "data/current-color/typora-diff.png?v=ddad6b8e54"
+        "typora": "data/current-color/typora.png?v=db5ab23b89",
+        "typoraDiff": "data/current-color/typora-diff.png?v=5ecddb614e"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · current-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"eyebrow green\"><span class=\"dot\"></span> LOWPOLY 游戏厅</p>\n<p class=\"eyebrow amber\"><span class=\"dot\"></span> 立体三消</p>\n<div class=\"bar\"></div>\n</body>\n</html>\n",
@@ -1731,8 +1731,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/shadow-list/reference.png?v=ea25a8058f",
-        "typora": "data/shadow-list/typora.png?v=e4261effe2",
-        "typoraDiff": "data/shadow-list/typora-diff.png?v=85aa9d7a5f"
+        "typora": "data/shadow-list/typora.png?v=4ce1b23313",
+        "typoraDiff": "data/shadow-list/typora-diff.png?v=96c34da412"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · shadow-list</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"glow\"></div>\n  <div class=\"double\"></div>\n  <div class=\"ring\"></div>\n</div>\n</body>\n</html>\n",
