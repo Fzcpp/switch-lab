@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:17:05.536Z",
+  "updatedAt": "2026-12-15T18:57:04.715Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 136,
-  "total": 136,
+  "passed": 137,
+  "total": 137,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3402,6 +3402,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · table-spans</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<table class=\"spaced\"><tr><td>A</td><td>BB</td></tr><tr><td>CCC</td><td>D</td></tr></table>\n<table class=\"collapsed\"><tr><td>A</td><td>BB</td></tr><tr><td>CCC</td><td>D</td></tr></table>\n<table class=\"plain\"><tr><td colspan=\"2\">SPAN</td><td>C</td></tr><tr><td rowspan=\"2\">R</td><td>D</td><td>E</td></tr><tr><td>F</td><td>G</td></tr></table>\n<table class=\"fixed\"><tr><td class=\"w80\">aaaaaaaaaaaaaaaaaaaa</td><td>B</td><td>C</td></tr></table>\n<table class=\"capb\"><caption>CAPB</caption><tr><td>A</td><td>B</td></tr></table>\n<table class=\"capt\"><caption>CAPT</caption><tr><td>A</td><td>B</td></tr></table>\n</body>\n</html>\n",
         "css": "body{margin:0;padding:24px;background:#0b0f14;font:14px/20px Arial,sans-serif;color:#e6edf3}\ntable{border-collapse:separate;border-spacing:0px;margin:0 0 20px}\ntd{padding:4px 6px;border:1px solid #888;background:#22303c}\n.spaced{border-spacing:6px 4px}\n.collapsed{border-collapse:collapse}\n.collapsed td{border:2px solid #88aa44}\n.fixed{table-layout:fixed;width:300px}\n.w80{width:80px}\n.capb caption{caption-side:bottom}\n",
         "js": "globalThis.__case = 'table-spans';\n"
+      }
+    },
+    {
+      "id": "glyph-mixed-tint",
+      "number": 143,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 12,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/glyph-mixed-tint/reference.png?v=53a1fabd65",
+        "typora": "data/glyph-mixed-tint/typora.png?v=1e2aefc858",
+        "typoraDiff": "data/glyph-mixed-tint/typora-diff.png?v=7fc876117b"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · glyph-mixed-tint</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"row tint1\">Glyph Cache 123 中文</div>\n  <div class=\"row tint2\">Glyph Cache 123 中文</div>\n  <div class=\"row tint3\"><span class=\"red\">Glyph</span> <span class=\"green\">Cache</span> <span class=\"blue\">123</span></div>\n  <div class=\"row effects\"><span class=\"stroke\">描边 123</span><span class=\"shadow\">阴影 ABC</span></div>\n  <div class=\"row emoji\">😀 😃 中文 ABC</div>\n</div>\n</body>\n</html>\n",
+        "css": "body { margin: 0; padding: 20px; background: #0b0f14; color: #e6edf3; font: 16px/24px Arial, sans-serif; }\n.stage { width: 600px; }\n.row { box-sizing: border-box; width: 600px; margin: 0 0 10px; padding: 6px 10px; background: #111827; font: 700 30px/42px \"Microsoft YaHei\", Arial, sans-serif; }\n.tint1 { color: #4d8dff; }\n.tint2 { color: #ffb03a; }\n.tint3 { color: #e6edf3; }\n.red { color: #ff5a6e; }\n.green { color: #35e0a0; }\n.blue { color: #38bdf8; }\n.effects { font-size: 28px; line-height: 42px; }\n.stroke { color: #f2f7ef; -webkit-text-stroke: 1.5px #40e0ff; }\n.shadow { color: #ffb03a; text-shadow: 2px 2px 0 #2d6cdf; margin-left: 16px; }\n.emoji { font-family: \"Segoe UI Emoji\", \"Microsoft YaHei\", Arial, sans-serif; font-size: 30px; color: #e6edf3; }\n",
+        "js": "globalThis.__case = 'glyph-mixed-tint';\n"
       }
     }
   ]
