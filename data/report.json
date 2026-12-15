@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:57:04.715Z",
+  "updatedAt": "2026-12-15T20:33:17.289Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 137,
-  "total": 137,
+  "passed": 139,
+  "total": 139,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1750,13 +1750,13 @@
       "ink": 0,
       "rects": 0,
       "compared": 4,
-      "maxDelta": 0.01,
+      "maxDelta": 0.02,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
         "reference": "data/em-font-size/reference.png?v=4cf27e02dd",
-        "typora": "data/em-font-size/typora.png?v=f092c082a2",
+        "typora": "data/em-font-size/typora.png?v=dc6cea38a3",
         "typoraDiff": "data/em-font-size/typora-diff.png?v=711859fd06"
       },
       "source": {
@@ -1850,13 +1850,13 @@
       "ink": 0,
       "rects": 0,
       "compared": 3,
-      "maxDelta": 0.01,
+      "maxDelta": 0.02,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
         "reference": "data/gradient-text/reference.png?v=55d72c70fd",
-        "typora": "data/gradient-text/typora.png?v=a4a40a8f94",
+        "typora": "data/gradient-text/typora.png?v=8120856501",
         "typoraDiff": "data/gradient-text/typora-diff.png?v=8a2525bf09"
       },
       "source": {
@@ -1900,7 +1900,7 @@
       "ink": 0,
       "rects": 0,
       "compared": 8,
-      "maxDelta": 0.01,
+      "maxDelta": 0.02,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
@@ -2275,7 +2275,7 @@
       "ink": 0,
       "rects": 0,
       "compared": 7,
-      "maxDelta": 0.01,
+      "maxDelta": 0.02,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
@@ -3239,7 +3239,7 @@
       "ink": 0,
       "rects": 0,
       "compared": 11,
-      "maxDelta": 0.01,
+      "maxDelta": 0.02,
       "text": 0,
       "onlyReference": 0,
       "onlyAdapted": 0,
@@ -3427,6 +3427,56 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · glyph-mixed-tint</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"row tint1\">Glyph Cache 123 中文</div>\n  <div class=\"row tint2\">Glyph Cache 123 中文</div>\n  <div class=\"row tint3\"><span class=\"red\">Glyph</span> <span class=\"green\">Cache</span> <span class=\"blue\">123</span></div>\n  <div class=\"row effects\"><span class=\"stroke\">描边 123</span><span class=\"shadow\">阴影 ABC</span></div>\n  <div class=\"row emoji\">😀 😃 中文 ABC</div>\n</div>\n</body>\n</html>\n",
         "css": "body { margin: 0; padding: 20px; background: #0b0f14; color: #e6edf3; font: 16px/24px Arial, sans-serif; }\n.stage { width: 600px; }\n.row { box-sizing: border-box; width: 600px; margin: 0 0 10px; padding: 6px 10px; background: #111827; font: 700 30px/42px \"Microsoft YaHei\", Arial, sans-serif; }\n.tint1 { color: #4d8dff; }\n.tint2 { color: #ffb03a; }\n.tint3 { color: #e6edf3; }\n.red { color: #ff5a6e; }\n.green { color: #35e0a0; }\n.blue { color: #38bdf8; }\n.effects { font-size: 28px; line-height: 42px; }\n.stroke { color: #f2f7ef; -webkit-text-stroke: 1.5px #40e0ff; }\n.shadow { color: #ffb03a; text-shadow: 2px 2px 0 #2d6cdf; margin-left: 16px; }\n.emoji { font-family: \"Segoe UI Emoji\", \"Microsoft YaHei\", Arial, sans-serif; font-size: 30px; color: #e6edf3; }\n",
         "js": "globalThis.__case = 'glyph-mixed-tint';\n"
+      }
+    },
+    {
+      "id": "line-height-edge-probe",
+      "number": 144,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 4,
+      "ink": 0,
+      "rects": 0,
+      "compared": 19,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/line-height-edge-probe/reference.png?v=b1326b6f53",
+        "typora": "data/line-height-edge-probe/typora.png?v=5b34bb6f0e",
+        "typoraDiff": "data/line-height-edge-probe/typora-diff.png?v=8669a844eb"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-height-edge-probe</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"row lh0\">0px 中文 ABC</div>\n  <div class=\"row lh1\">1px 中文 ABC</div>\n  <div class=\"row lh8\">8px 中文 ABC</div>\n  <div class=\"row lh-normal\">normal Line <span class=\"small\">small</span> 混合</div>\n  <div class=\"row lh-num\">1.35 unitless 中文 <span class=\"tall\">TALL</span></div>\n  <div class=\"row lh-pct\">150% percent 中文 <span class=\"tiny\">tiny</span></div>\n  <div class=\"row lh-px\">31px line 中文</div>\n  <div class=\"row spacing\">spacing 中文 <span class=\"mono\">Mono</span></div>\n  <div class=\"row lh-pre\">pre  two  spaces 中文</div>\n  <div class=\"row lh-mixed\"><span class=\"tall\">T</span><span class=\"tiny\">t</span><span class=\"emoji\">😀</span> 中文</div>\n</div>\n</body>\n</html>\n",
+        "css": "body { margin: 0; padding: 20px; background: #0b0f14; color: #e6edf3; font: 16px/24px Arial, \"Microsoft YaHei\", sans-serif; }\n.stage { width: 560px; }\n.row { box-sizing: border-box; width: 560px; margin: 0 0 9px; padding: 4px 8px; background: #162820; border: 1px solid #26333f; color: #e6edf3; }\n.lh0 { line-height: 0; }\n.lh1 { line-height: 1px; }\n.lh8 { line-height: 8px; }\n.lh-normal { line-height: normal; }\n.lh-num { line-height: 1.35; }\n.lh-pct { line-height: 150%; }\n.lh-px { line-height: 31px; }\n.lh-pre { line-height: normal; white-space: pre; }\n.lh-mixed { line-height: normal; }\n.spacing { letter-spacing: 0.7px; word-spacing: 3px; text-transform: uppercase; }\n.small { font-family: \"Segoe UI\", Arial, sans-serif; font-size: 11px; }\n.tall { font-family: \"Microsoft YaHei\", sans-serif; font-size: 32px; line-height: normal; }\n.tiny { font-family: \"Segoe UI\", Arial, sans-serif; font-size: 9px; line-height: 1; }\n.mono { font-family: Consolas, \"Courier New\", monospace; }\n.emoji { font-family: \"Segoe UI Emoji\", \"Microsoft YaHei\", sans-serif; }\n",
+        "js": "globalThis.__case = 'line-height-edge-probe';\n\r\n"
+      }
+    },
+    {
+      "id": "mixed-font-linebox",
+      "number": 145,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 16,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/mixed-font-linebox/reference.png?v=cee85e4eb7",
+        "typora": "data/mixed-font-linebox/typora.png?v=90b97d67c6",
+        "typoraDiff": "data/mixed-font-linebox/typora-diff.png?v=cf76431fbd"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · mixed-font-linebox</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"row wrap\">The quick brown fox 跨字体回退 12345</div>\n  <div class=\"row wrap\"><span class=\"mono\">Mono 0123</span> <span class=\"serif\">Serif ABC</span> <span class=\"emoji\">😀😃</span></div>\n  <div class=\"row\"><span class=\"cjk\">中文段</span><span class=\"latin\">Latin段</span><span class=\"mono\">Mono段</span></div>\n  <div class=\"row tight\">Arial 16px <span class=\"yahei\">微软雅黑 18</span> <span class=\"emoji\">😀</span></div>\n  <div class=\"row pre\">Line one 中文<br>Line two ABC</div>\n</div>\n</body>\n</html>\n",
+        "css": "body { margin: 0; padding: 20px; background: #0b0f14; color: #e6edf3; font: 16px/24px Arial, sans-serif; }\n.stage { width: 560px; }\n.row { box-sizing: border-box; width: 560px; margin: 0 0 12px; padding: 5px 8px; background: #162820; border: 1px solid #26333f; }\n.wrap { width: 360px; line-height: normal; }\n.cjk { font-family: \"Microsoft YaHei\", sans-serif; font-size: 20px; }\n.latin { font-family: Georgia, \"Times New Roman\", serif; font-size: 21px; }\n.mono { font-family: Consolas, \"Courier New\", monospace; font-size: 18px; }\n.serif { font-family: Georgia, \"Times New Roman\", serif; font-size: 19px; }\n.emoji { font-family: \"Segoe UI Emoji\", \"Microsoft YaHei\", sans-serif; font-size: 20px; }\n.tight { line-height: 1.1; }\n.yahei { font-family: \"Microsoft YaHei\", sans-serif; font-size: 18px; }\n.pre { white-space: pre-line; line-height: normal; }\n",
+        "js": "globalThis.__case = 'mixed-font-linebox';\n\r\n"
       }
     }
   ]
