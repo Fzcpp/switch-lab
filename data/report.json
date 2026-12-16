@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T04:21:35.602Z",
+  "updatedAt": "2026-12-16T07:42:46.669Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 140,
-  "total": 140,
+  "passed": 141,
+  "total": 141,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3502,6 +3502,31 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · flex-button-zfill</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <button class=\"fbtn\" id=\"direct\">开始对战</button>\n  <button class=\"fbtn\" id=\"nested\"><span class=\"glyph\">★</span><span class=\"label\">反击</span></button>\n  <div class=\"card\" id=\"panel\">卡牌面板</div>\n  <button class=\"ubtn\">普通按钮</button>\n</div>\n</body>\n</html>",
         "css": "/* flex 按钮 / 静态块 + 负 z-index 填充伪元素：\n   伪元素必须画在本元素背景之后、自身直接文本和内联子内容之前；\n   按钮自身的 label 居中由 flex 对齐决定，不能再被 kernel 的 button 行内兜底覆盖。 */\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 14px/20px monospace; }\n.stage { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; width: 400px; }\n.fbtn, .card, .ubtn {\n  position: relative; box-sizing: border-box; width: 260px; height: 52px; padding: 0 18px;\n  border: 1px solid #41556e; border-radius: 10px; background: #16212e; color: #281a05;\n  font: 700 15px/20px monospace;\n  isolation: isolate;\n}\n.fbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }\n.card { display: flex; align-items: center; justify-content: center; color: #281a05; }\n.fbtn::before, .card::before {\n  content: \"\"; position: absolute; inset: 2px; z-index: -1; border-radius: 8px;\n  background: linear-gradient(180deg, #ffe9a3, #d99b2f);\n}\n.fbtn .glyph { display: inline-block; color: #6b3d00; }\n.ubtn { display: block; height: 52px; border: 0; background: #224466; color: #e6edf3; font: 700 15px/20px monospace; }",
         "js": "// conformance case: flex-button-zfill\n// 画面由 CSS 逐像素对拍；这里只登记用例名。\nglobalThis.__case = 'flex-button-zfill';"
+      }
+    },
+    {
+      "id": "elixir-bar-charge",
+      "number": 147,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 14,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/elixir-bar-charge/reference.png?v=233bc7ea35",
+        "typora": "data/elixir-bar-charge/typora.png?v=2f36a08742",
+        "typoraDiff": "data/elixir-bar-charge/typora-diff.png?v=56d4fe7766"
+      },
+      "source": {
+        "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · elixir-bar-charge</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"battle\">\n  <div class=\"elixir-row\">\n    <div class=\"elixir-bar\" id=\"elixir-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"10\" aria-valuenow=\"4.5\">\n      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>\n    </div>\n  </div>\n</div>\n</body>\n</html>",
+        "css": "/* 皇战对局 HUD 的圣水条：每格是一个 ::after 伪元素进度条。\n   两个机制必须同时成立：\n   1) 第一条 ::after 规则声明 content:\"\"/transform；第二条同名规则只覆盖背景，\n      不能把前一条的 content 冲成 none（否则伪元素根本不生成，整条圣水永远是空的）。\n   2) transform: scaleX(var(--p, 0)) 的 --p 只由 JS 运行时 setProperty 写，\n      样式表里没有声明；编译器不能把兜底 0 烘焙死，必须保留 var() 到运行时。 */\nbody { margin: 0; background: #0b0f14; }\n.battle { padding: 24px; }\n.elixir-row { width: 376px; display: flex; align-items: center; }\n.elixir-bar {\n  flex: 1;\n  display: flex;\n  gap: 4px;\n  height: 36px;\n  padding: 4px;\n  border: 1px solid rgba(208, 92, 255, .55);\n  border-radius: 6px;\n  background: rgba(7, 9, 15, .94);\n  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6);\n}\n.elixir-bar i {\n  position: relative;\n  flex: 1;\n  overflow: hidden;\n  border-radius: 2px;\n  background: rgba(120, 70, 150, .25);\n}\n.elixir-bar i::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  transform-origin: left;\n  transform: scaleX(var(--p, 0));\n  background: linear-gradient(180deg, #f0a6ff, #b93cf0 55%, #7d1fc4);\n}\n.elixir-bar i::after {\n  background: linear-gradient(180deg, #f6c0ff, #cf5bff 48%, #8e1ecf);\n}",
+        "js": "// conformance case: elixir-bar-charge\n// 圣水条充能值只存在于 JS 写入的 --p 自定义属性里（与皇战 updateHud 一致）。\nglobalThis.__case = 'elixir-bar-charge';\nconst values = [1, 1, 0.75, 0.5, 0.25, 0, 0, 0, 0, 0];\nconst segments = document.querySelectorAll('#elixir-bar i');\nsegments.forEach((segment, index) => {\n  segment.style.setProperty('--p', String(values[index] || 0));\n});"
       }
     }
   ]
