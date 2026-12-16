@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T14:10:58.236Z",
+  "updatedAt": "2026-12-16T18:57:42.828Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 143,
-  "total": 143,
+  "passed": 144,
+  "total": 147,
   "cases": [
     {
       "id": "absolute-inset",
@@ -131,7 +131,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-boxes/reference.png?v=b706324ae6",
-        "typora": "data/inline-boxes/typora.png?v=0c17dee6e3",
+        "typora": "data/inline-boxes/typora.png?v=a018443255",
         "typoraDiff": "data/inline-boxes/typora-diff.png?v=0cef5c9c80"
       },
       "source": {
@@ -231,8 +231,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-baseline/reference.png?v=1dfabc6049",
-        "typora": "data/inline-baseline/typora.png?v=0fd8aa7cc5",
-        "typoraDiff": "data/inline-baseline/typora-diff.png?v=6c68930bbe"
+        "typora": "data/inline-baseline/typora.png?v=2da4e9e1a0",
+        "typoraDiff": "data/inline-baseline/typora-diff.png?v=f50d861ab5"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline-baseline</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\" id=\"r1\"><span class=\"badge\" id=\"b1\">middle</span> 与文字垂直居中</div>\n<div class=\"row\" id=\"r2\"><span class=\"badge top\" id=\"b2\">top</span> 顶对齐</div>\n<div class=\"row\" id=\"r3\"><span class=\"badge bottom\" id=\"b3\">bottom</span> 底对齐</div>\n<div class=\"row\" id=\"r4\">小字<span class=\"big\" id=\"big\">大字</span>小字</div>\n</body>\n</html>\n",
@@ -506,8 +506,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/line-height-normal/reference.png?v=0f1b389e55",
-        "typora": "data/line-height-normal/typora.png?v=572cc5c9e3",
-        "typoraDiff": "data/line-height-normal/typora-diff.png?v=12188bdd8e"
+        "typora": "data/line-height-normal/typora.png?v=d185ec0625",
+        "typoraDiff": "data/line-height-normal/typora-diff.png?v=944257e830"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-height-normal</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"mono\" id=\"m1\">生涯 12 场 · 最高 7 分</p>\n<p class=\"mono tiny\" id=\"m2\">关卡 3 / 12</p>\n<p class=\"mono\" id=\"m3\">LOWPOLY ARCADE</p>\n<p class=\"ui\" id=\"u1\">连击 <b id=\"u1b\">×3</b> 倍率</p>\n<p class=\"big\" id=\"b1\"><span id=\"b1s\">打砖块</span></p>\n<p class=\"fixed\" id=\"f1\">固定行高 20px 的混合 Mix 文本</p>\n</body>\n</html>\n",
@@ -531,7 +531,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/transform-units/reference.png?v=cca8cadbc7",
-        "typora": "data/transform-units/typora.png?v=07b1138cdd",
+        "typora": "data/transform-units/typora.png?v=faaaa169f4",
         "typoraDiff": "data/transform-units/typora-diff.png?v=2533e70851"
       },
       "source": {
@@ -931,8 +931,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/list-markers/reference.png?v=88db8669db",
-        "typora": "data/list-markers/typora.png?v=4147e3c888",
-        "typoraDiff": "data/list-markers/typora-diff.png?v=c9260df913"
+        "typora": "data/list-markers/typora.png?v=071f5a5c13",
+        "typoraDiff": "data/list-markers/typora-diff.png?v=07bf8d02da"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · list-markers</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<ul class=\"disc\">\n  <li>一</li>\n  <li>二</li>\n  <li>三</li>\n  <li>四</li>\n  <li>五</li>\n  <li>六</li>\n</ul>\n</body>\n</html>\n",
@@ -1243,8 +1243,8 @@
     {
       "id": "canvas-pixels",
       "number": 50,
-      "pass": true,
-      "reason": null,
+      "pass": false,
+      "reason": "ink-mass",
       "paint": 0,
       "blob": 0,
       "ink": 0,
@@ -1256,8 +1256,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/canvas-pixels/reference.png?v=d527045aed",
-        "typora": "data/canvas-pixels/typora.png?v=3e196010eb",
-        "typoraDiff": "data/canvas-pixels/typora-diff.png?v=b879872ceb"
+        "typora": "data/canvas-pixels/typora.png?v=4325d402f2",
+        "typoraDiff": "data/canvas-pixels/typora-diff.png?v=124621e999"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · canvas-pixels</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<canvas id=\"sheet\" width=\"200\" height=\"140\"></canvas>\n<div id=\"cells\"></div>\n</body>\n</html>\n",
@@ -1268,8 +1268,8 @@
     {
       "id": "image-object-fit",
       "number": 51,
-      "pass": true,
-      "reason": null,
+      "pass": false,
+      "reason": "ink-mass",
       "paint": 0,
       "blob": 0,
       "ink": 0,
@@ -1281,8 +1281,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/image-object-fit/reference.png?v=f31d15bfe0",
-        "typora": "data/image-object-fit/typora.png?v=68ffc35883",
-        "typoraDiff": "data/image-object-fit/typora-diff.png?v=b21fcbec86"
+        "typora": "data/image-object-fit/typora.png?v=ce691b22d7",
+        "typoraDiff": "data/image-object-fit/typora-diff.png?v=6671577a56"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · image-object-fit</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\">\n  <div class=\"row\">\n    <div class=\"shot\" id=\"s1\"></div>\n    <div class=\"shot\" id=\"s2\"></div>\n    <div class=\"shot\" id=\"s3\"></div>\n  </div>\n  <div id=\"cells\"></div>\n</div>\n</body>\n</html>\n",
@@ -1293,8 +1293,8 @@
     {
       "id": "raf-timing",
       "number": 52,
-      "pass": true,
-      "reason": null,
+      "pass": false,
+      "reason": "ink-mass",
       "paint": 0,
       "blob": 0,
       "ink": 0,
@@ -1306,8 +1306,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/raf-timing/reference.png?v=efda373b5a",
-        "typora": "data/raf-timing/typora.png?v=8518eee506",
-        "typoraDiff": "data/raf-timing/typora-diff.png?v=01c13301e1"
+        "typora": "data/raf-timing/typora.png?v=c0e7e231b5",
+        "typoraDiff": "data/raf-timing/typora-diff.png?v=b6fb7aa0c5"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · raf-timing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div id=\"stage\"><div id=\"cells\"></div></div>\n</body>\n</html>\n",
@@ -1531,8 +1531,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/inline-linebox/reference.png?v=4866666ec4",
-        "typora": "data/inline-linebox/typora.png?v=61a58b4f3b",
-        "typoraDiff": "data/inline-linebox/typora-diff.png?v=f8d6fbce4e"
+        "typora": "data/inline-linebox/typora.png?v=f61fbdaf20",
+        "typoraDiff": "data/inline-linebox/typora-diff.png?v=69598f0a3b"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · inline line box</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"line\" id=\"l1\">文字<span class=\"tall\" id=\"tall\">大字</span>文字</div>\n<div class=\"line\" id=\"l2\"><span class=\"box\" id=\"box\"></span>文字</div>\n<div class=\"line\" id=\"l3\"><span class=\"flexrow\" id=\"fr1\"><i class=\"dot\" id=\"d1\"></i><span id=\"t1\">标签</span></span>文字</div>\n<div class=\"line\" id=\"l4\"><span class=\"flexauto\" id=\"fr2\"><i class=\"dot\" id=\"d2\"></i><span id=\"t2\">标签</span></span>文字</div>\n</body>\n</html>\n",
@@ -1556,8 +1556,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-wrap/reference.png?v=1afcaf7d27",
-        "typora": "data/text-wrap/typora.png?v=3ccbe0a3da",
-        "typoraDiff": "data/text-wrap/typora-diff.png?v=71962e58b2"
+        "typora": "data/text-wrap/typora.png?v=425e996157",
+        "typoraDiff": "data/text-wrap/typora-diff.png?v=2c4dcc264f"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-wrap</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"a\" id=\"cjk\">自动高度的段落不写死高度，宽度固定之后文字一直排下去，行数由浏览器算出来，盒子的高度必须等于真实行数乘以行高，不能把整段当成一行塞进去。</p>\n<p class=\"b\" id=\"nowrap\">这一段强制不换行，即使宽度不够也保持单行，横向溢出到容器外面去。</p>\n<p class=\"c\" id=\"longword\">前缀 Supercalifragilisticexpialidociousistheword 后缀，超长的英文单词不能从中间断开，只能整词溢出。</p>\n<p class=\"d\" id=\"mixed\">混排一行：<span class=\"big\">大字</span>与小字在同一行，行盒按最高的行内盒撑开，第二行继续排下来看基线对不对。</p>\n</body>\n</html>\n",
@@ -1906,7 +1906,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/max-height-vh/reference.png?v=d12cd18229",
-        "typora": "data/max-height-vh/typora.png?v=a6e545d55d",
+        "typora": "data/max-height-vh/typora.png?v=841f28ae54",
         "typoraDiff": "data/max-height-vh/typora-diff.png?v=d22438538e"
       },
       "source": {
@@ -2281,8 +2281,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-ink-color/reference.png?v=d112d52c4d",
-        "typora": "data/text-ink-color/typora.png?v=a70179c549",
-        "typoraDiff": "data/text-ink-color/typora-diff.png?v=a76b14e8fc"
+        "typora": "data/text-ink-color/typora.png?v=34d302fb2e",
+        "typoraDiff": "data/text-ink-color/typora-diff.png?v=bb7c69a99a"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-ink-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"ink red\">把叠成小山的图案搬进卡槽 · Press Esc to pause 123</p>\n<p class=\"ink blue\">羊了个羊 3D · 三消卡牌 · 每日挑战 2026</p>\n<p class=\"ink mint\">点亮的牌才能拿 · 提示 1 · 暂停 Esc</p>\n<p class=\"ink big\">卡槽满了就输了 · GAME OVER</p>\n<p class=\"ink white\">白字对照：文字色即白色时这一行不该偏</p>\n<p class=\"ink dark\">深色字浅底：文字比背景暗时墨迹同样要一致</p>\n</body>\n</html>\n",
@@ -2381,8 +2381,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/tight-line-height/reference.png?v=6f38c45ad6",
-        "typora": "data/tight-line-height/typora.png?v=9b01e494b1",
-        "typoraDiff": "data/tight-line-height/typora-diff.png?v=e80c45bc4f"
+        "typora": "data/tight-line-height/typora.png?v=739e1e7ca8",
+        "typoraDiff": "data/tight-line-height/typora-diff.png?v=f6a5b45790"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · tight-line-height</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"tight\">打砖块</p>\n<p class=\"tight-mixed\">打砖<span class=\"solid\">块</span></p>\n<p class=\"tight-inlineblock\"><span class=\"bar\"></span>标题</p>\n</body>\n</html>\n",
@@ -2421,7 +2421,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 0,
+      "blob": 1,
       "ink": 0,
       "rects": 0,
       "compared": 7,
@@ -2431,8 +2431,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/whitespace-line-box/reference.png?v=0b0982d369",
-        "typora": "data/whitespace-line-box/typora.png?v=4c242ecc6d",
-        "typoraDiff": "data/whitespace-line-box/typora-diff.png?v=3ab7c8ed79"
+        "typora": "data/whitespace-line-box/typora.png?v=af6929d730",
+        "typoraDiff": "data/whitespace-line-box/typora-diff.png?v=cc154c06f8"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · whitespace-line-box</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<!-- 真实页面的标题是这么写的：span 之间有换行与缩进。 -->\n<p class=\"tight\"><span class=\"a\">打砖</span>\n      <span class=\"b\">块</span></p>\n<!-- 对照组：同样的盒子，行内只差「没有空白文本段」。 -->\n<p class=\"tight\"><span class=\"a\">打砖</span><span class=\"b\">块</span></p>\n</body>\n</html>\n",
@@ -2671,7 +2671,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 2,
+      "blob": 3,
       "ink": 0,
       "rects": 0,
       "compared": 3,
@@ -2681,8 +2681,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-transform-letter-spacing/reference.png?v=294441e7df",
-        "typora": "data/text-transform-letter-spacing/typora.png?v=46629d4476",
-        "typoraDiff": "data/text-transform-letter-spacing/typora-diff.png?v=b851e99f32"
+        "typora": "data/text-transform-letter-spacing/typora.png?v=07320a7809",
+        "typoraDiff": "data/text-transform-letter-spacing/typora-diff.png?v=9b88eaf3ca"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-transform-letter-spacing</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"label\" id=\"label\">speed run level clear</div>\n<div class=\"label spaced\" id=\"spaced\">press esc to pause</div>\n</body>\n</html>\n",
@@ -2831,7 +2831,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/opacity-group-ancestor/reference.png?v=22ccbf4372",
-        "typora": "data/opacity-group-ancestor/typora.png?v=0d7a8b09d5",
+        "typora": "data/opacity-group-ancestor/typora.png?v=ce967a6e8e",
         "typoraDiff": "data/opacity-group-ancestor/typora-diff.png?v=1876be4ae1"
       },
       "source": {
@@ -3029,7 +3029,7 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/transform-origin-keywords/reference.png?v=e962c2dd0e",
-        "typora": "data/transform-origin-keywords/typora.png?v=44ffb3313d",
+        "typora": "data/transform-origin-keywords/typora.png?v=39a508c753",
         "typoraDiff": "data/transform-origin-keywords/typora-diff.png?v=3045cb972d"
       },
       "source": {
@@ -3163,7 +3163,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 0,
+      "blob": 1,
       "ink": 0,
       "rects": 0,
       "compared": 18,
@@ -3173,8 +3173,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/font-variant-numeric/reference.png?v=13358cdf2e",
-        "typora": "data/font-variant-numeric/typora.png?v=c8ac407f1e",
-        "typoraDiff": "data/font-variant-numeric/typora-diff.png?v=3d80789206"
+        "typora": "data/font-variant-numeric/typora.png?v=cfc5436db2",
+        "typoraDiff": "data/font-variant-numeric/typora-diff.png?v=c7a2fc8caf"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · font-variant-numeric</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"row\"><span class=\"ib\">111</span><span class=\"ib\">100</span><span class=\"ib\">180</span><span class=\"ib\">888</span></p>\n  <p class=\"row tabular\"><span class=\"ib\">111</span><span class=\"ib\">100</span><span class=\"ib\">180</span><span class=\"ib\">888</span></p>\n  <p class=\"row\">AVAT To</p>\n  <p class=\"row kern-none\">AVAT To</p>\n  <p class=\"row slashed\"><span class=\"ib\">1000</span><span class=\"ib\">2024</span></p>\n  <p class=\"row oldstyle\">1234567890</p>\n</div>\n</body>\n</html>\n",
@@ -3187,7 +3187,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 0,
+      "blob": 1,
       "ink": 0,
       "rects": 0,
       "compared": 5,
@@ -3197,8 +3197,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-fill-color/reference.png?v=ee5aa9de73",
-        "typora": "data/text-fill-color/typora.png?v=46c1525dd1",
-        "typoraDiff": "data/text-fill-color/typora-diff.png?v=31840843e9"
+        "typora": "data/text-fill-color/typora.png?v=87d16755a3",
+        "typoraDiff": "data/text-fill-color/typora-diff.png?v=070d7ee244"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-fill-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"a\">FILL 123</p>\n  <p class=\"b\">PLAIN 123</p>\n  <p class=\"c\">HOLLOW 123</p>\n</div>\n</body>\n</html>\n",
@@ -3221,8 +3221,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/text-clip/reference.png?v=5c074087b1",
-        "typora": "data/text-clip/typora.png?v=fd88922ce1",
-        "typoraDiff": "data/text-clip/typora-diff.png?v=a4c52c1b25"
+        "typora": "data/text-clip/typora.png?v=7762b0242a",
+        "typoraDiff": "data/text-clip/typora-diff.png?v=7a7e59ecf0"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · text-clip</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<div class=\"wrap\">\n  <p class=\"d\">GRADIENT 123</p>\n  <p class=\"s\">SOLID 456</p>\n  <p class=\"plain\">GRADIENT 123</p>\n</div>\n</body>\n</html>\n",
@@ -3245,8 +3245,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/opacity-group-clip-first/reference.png?v=16498c4cc8",
-        "typora": "data/opacity-group-clip-first/typora.png?v=4ce08b3b60",
-        "typoraDiff": "data/opacity-group-clip-first/typora-diff.png?v=05dea1711a"
+        "typora": "data/opacity-group-clip-first/typora.png?v=aaa33a8176",
+        "typoraDiff": "data/opacity-group-clip-first/typora-diff.png?v=6d8618de8e"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · opacity-group-clip-first</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"card\"><span class=\"label\">第一卡 · 透明度 1</span><span class=\"badge\">★</span></div>\n  <div class=\"card dim\"><span class=\"label\">第二卡 · 组内首元素</span><span class=\"badge\">★</span></div>\n  <div class=\"card dim\"><span class=\"label\">第三卡 · 组内后续元素</span><span class=\"badge\">★</span></div>\n</div>\n</body>\n</html>\n",
@@ -3295,8 +3295,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/container-query/reference.png?v=3799dfcfbc",
-        "typora": "data/container-query/typora.png?v=c9ff0cb6a5",
-        "typoraDiff": "data/container-query/typora-diff.png?v=0643f20fc8"
+        "typora": "data/container-query/typora.png?v=5f94eb765f",
+        "typoraDiff": "data/container-query/typora-diff.png?v=f5fb3d0e49"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · container-query</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"cq small\"><span class=\"t\">SMALL</span></div>\n<div class=\"cq big\"><span class=\"t\">BIG</span></div>\n<div class=\"cq named\"><span class=\"t\">NAMED</span></div>\n</body>\n</html>\n",
@@ -3335,7 +3335,7 @@
       "pass": true,
       "reason": null,
       "paint": 0,
-      "blob": 0,
+      "blob": 1,
       "ink": 0,
       "rects": 0,
       "compared": 17,
@@ -3345,8 +3345,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/anonymous-inline-block/reference.png?v=66212877f5",
-        "typora": "data/anonymous-inline-block/typora.png?v=72efcf31ba",
-        "typoraDiff": "data/anonymous-inline-block/typora-diff.png?v=467b5f9fd7"
+        "typora": "data/anonymous-inline-block/typora.png?v=b7e9b5bec9",
+        "typoraDiff": "data/anonymous-inline-block/typora-diff.png?v=d2d1604417"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · anonymous-inline-block</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"brand\"><p class=\"eyebrow\"><i></i> LOWPOLY ARCADE</p><h1 class=\"title\">A</h1></div>\n<div class=\"brand lh1\"><p class=\"eyebrow\"><i></i> LOWPOLY ARCADE</p><h1 class=\"title\">A</h1></div>\n<div class=\"brand lh2\"><p class=\"eyebrow\"><i></i> LOWPOLY ARCADE</p><h1 class=\"title\">A</h1></div>\n<div class=\"brand nobm\"><p class=\"eyebrow\"><i></i> LOWPOLY ARCADE</p><h1 class=\"title\">A</h1></div>\n</body>\n</html>\n",
@@ -3420,8 +3420,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/glyph-mixed-tint/reference.png?v=53a1fabd65",
-        "typora": "data/glyph-mixed-tint/typora.png?v=1e2aefc858",
-        "typoraDiff": "data/glyph-mixed-tint/typora-diff.png?v=7fc876117b"
+        "typora": "data/glyph-mixed-tint/typora.png?v=1fba92eff1",
+        "typoraDiff": "data/glyph-mixed-tint/typora-diff.png?v=927bee004f"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · glyph-mixed-tint</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"row tint1\">Glyph Cache 123 中文</div>\n  <div class=\"row tint2\">Glyph Cache 123 中文</div>\n  <div class=\"row tint3\"><span class=\"red\">Glyph</span> <span class=\"green\">Cache</span> <span class=\"blue\">123</span></div>\n  <div class=\"row effects\"><span class=\"stroke\">描边 123</span><span class=\"shadow\">阴影 ABC</span></div>\n  <div class=\"row emoji\">😀 😃 中文 ABC</div>\n</div>\n</body>\n</html>\n",
@@ -3445,8 +3445,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/line-height-edge-probe/reference.png?v=b1326b6f53",
-        "typora": "data/line-height-edge-probe/typora.png?v=5b34bb6f0e",
-        "typoraDiff": "data/line-height-edge-probe/typora-diff.png?v=8669a844eb"
+        "typora": "data/line-height-edge-probe/typora.png?v=27ba3c23e6",
+        "typoraDiff": "data/line-height-edge-probe/typora-diff.png?v=8b1c6d0147"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · line-height-edge-probe</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"stage\">\n  <div class=\"row lh0\">0px 中文 ABC</div>\n  <div class=\"row lh1\">1px 中文 ABC</div>\n  <div class=\"row lh8\">8px 中文 ABC</div>\n  <div class=\"row lh-normal\">normal Line <span class=\"small\">small</span> 混合</div>\n  <div class=\"row lh-num\">1.35 unitless 中文 <span class=\"tall\">TALL</span></div>\n  <div class=\"row lh-pct\">150% percent 中文 <span class=\"tiny\">tiny</span></div>\n  <div class=\"row lh-px\">31px line 中文</div>\n  <div class=\"row spacing\">spacing 中文 <span class=\"mono\">Mono</span></div>\n  <div class=\"row lh-pre\">pre  two  spaces 中文</div>\n  <div class=\"row lh-mixed\"><span class=\"tall\">T</span><span class=\"tiny\">t</span><span class=\"emoji\">😀</span> 中文</div>\n</div>\n</body>\n</html>\n",
@@ -3545,8 +3545,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/float-inline-wrap/reference.png?v=533596bfc6",
-        "typora": "data/float-inline-wrap/typora.png?v=2d578e6c32",
-        "typoraDiff": "data/float-inline-wrap/typora-diff.png?v=75bbc16dec"
+        "typora": "data/float-inline-wrap/typora.png?v=983e0482e6",
+        "typoraDiff": "data/float-inline-wrap/typora-diff.png?v=5d41251315"
       },
       "source": {
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · float-inline-wrap</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"wrap\">\r\n  <div class=\"thumb\"></div>\r\n  <p class=\"copy\">浮动元素旁边的文本行盒必须逐行缩短来避让左侧的方块直到行盒整体越过方块底边以后再恢复成整行宽度这段文字故意写得足够长用来检查每一行的断行位置是否正确绕开浮动盒并让后面的橙色色条停留在段落真正的底边下面</p>\r\n  <div class=\"tail\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
@@ -3570,13 +3570,113 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/line-clamp-full-ellipsis/reference.png?v=0bc5870ba9",
-        "typora": "data/line-clamp-full-ellipsis/typora.png?v=b0df1148b8",
-        "typoraDiff": "data/line-clamp-full-ellipsis/typora-diff.png?v=f132f8b7d2"
+        "typora": "data/line-clamp-full-ellipsis/typora.png?v=1e22adf04c",
+        "typoraDiff": "data/line-clamp-full-ellipsis/typora-diff.png?v=af8d69d4b4"
       },
       "source": {
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · line-clamp-full-ellipsis</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"stack\">\r\n  <p class=\"clamp\">这个故事的开头一丁点儿心里藏着不想说出口的小秘密</p>\r\n  <p class=\"clamp\">第二段同样写满两行并且最后一行没有多余空位检查省略号是否会挤掉最后一个字</p>\r\n  <p class=\"clamp\">第三段文字稍长一些用于确认截断后保留的字符数量与位置在不同文本下都保持稳定</p>\r\n  <p class=\"clamp\">第四段继续测试中文连续排满整行时多行截断与省略号的交互行为是否一致</p>\r\n  <p class=\"clamp\">第五段内容再换一种长度让第二行末尾落在不同的字符位置上以覆盖更多断行情形</p>\r\n  <p class=\"clamp\">第六段文字用来复核省略号宽度是否参与末行排满判断以及被丢弃字符的数量</p>\r\n  <p class=\"clamp\">第七段最后一条检查所有段落高度保持一致且被截掉的后续文字没有溢出来</p>\r\n</div>\r\n</body>\r\n</html>\r\n",
         "css": "/* 宽 180px、24px/32px 的段落，-webkit-line-clamp: 2；连续中文每行排满 7 个字（168px，余 12px），\r\n   两行截断时末行也是排满的：Chrome 必须丢掉末尾字符给省略号腾位置再画 …，\r\n   不能把全部字符保留、只把省略号补到 content 边之外（会被 overflow: hidden 裁掉）。\r\n   第一段第二行排满「一丁点儿心里藏」：前半笔画轻、末字「藏」重，若退回不删字符直接补省略号，\r\n   该行的墨重比会被推到 ~1.25×（>15% 门），保证旧行为一定判红。 */\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 24px/32px sans-serif; }\r\n.stack { width: 180px; margin: 12px 0 0 16px; }\r\n.clamp { width: 180px; margin: 0 0 12px; display: -webkit-box; -webkit-box-orient: vertical;\r\n  -webkit-line-clamp: 2; overflow: hidden; }\r\n",
         "js": "// conformance case: line-clamp-full-ellipsis\r\nglobalThis.__case = \"line-clamp-full-ellipsis\";\r\n"
+      }
+    },
+    {
+      "id": "clip-path-filter-chain",
+      "number": 150,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/clip-path-filter-chain/reference.png?v=2a6c017c74",
+        "typora": "data/clip-path-filter-chain/typora.png?v=b27002c29f",
+        "typoraDiff": "data/clip-path-filter-chain/typora-diff.png?v=966c13abc7"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · clip-path-filter-chain</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\">\r\n  <div class=\"tile clip-circle\"></div>\r\n  <div class=\"tile clip-inset\"></div>\r\n  <div class=\"tile filter-chain\"></div>\r\n  <div class=\"tile clip-filter\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* clip-path 形状裁剪与 CSS filter 函数链：① circle 裁掉四角；② inset(... round) 裁出圆角内框；\r\n   ③ filter 链改色（grayscale + brightness）；④ 同元素叠 clip-path + filter。纯色块/渐变块，不依赖文字度量。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.row { display: flex; gap: 12px; padding: 16px; }\r\n.tile { width: 176px; height: 180px; }\r\n.clip-circle { background: linear-gradient(135deg, #2d6cdf, #56ccf2); clip-path: circle(50% at 50% 50%); }\r\n.clip-inset { background: linear-gradient(135deg, #ff9f43, #e04343); clip-path: inset(20px 28px round 36px); }\r\n.filter-chain { background: #ff9f43; filter: grayscale(1) brightness(1.25); }\r\n.clip-filter { background: #2fbf71; clip-path: circle(42% at 50% 50%); filter: hue-rotate(120deg) saturate(1.5); }\r\n",
+        "js": "// conformance case: clip-path-filter-chain\r\nglobalThis.__case = \"clip-path-filter-chain\";\r\n"
+      }
+    },
+    {
+      "id": "pseudo-first-line",
+      "number": 151,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 2,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/pseudo-first-line/reference.png?v=81dff4a9cc",
+        "typora": "data/pseudo-first-line/typora.png?v=44b9272803",
+        "typoraDiff": "data/pseudo-first-line/typora-diff.png?v=b28c858905"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · pseudo-first-line</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<p class=\"lead\">低多边形游戏厅的每一款小游戏都值得认真对待，这段文字用来检查首行样式是否真的作用在第一行上并且影响后续断行与行盒高度。</p>\r\n</body>\r\n</html>\r\n",
+        "css": "/* ::first-line 只改写段落第一行（字号/行高/字重/颜色）：首行字号变大既改断行点也改行盒高度，\r\n   后续行位置随之变化。单一面板只考 ::first-line，不混 marker。 */\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 22px/32px sans-serif; }\r\n.lead { width: 640px; margin: 24px; font: 22px/32px sans-serif; color: #8fa3b8; }\r\n.lead::first-line { color: #ff9f43; font-size: 36px; line-height: 46px; font-weight: 700; }\r\n",
+        "js": "// conformance case: pseudo-first-line\r\nglobalThis.__case = \"pseudo-first-line\";\r\n"
+      }
+    },
+    {
+      "id": "fixed-in-transformed",
+      "number": 152,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/fixed-in-transformed/reference.png?v=34cc750e90",
+        "typora": "data/fixed-in-transformed/typora.png?v=34cc750e90",
+        "typoraDiff": "data/fixed-in-transformed/typora-diff.png?v=6746c9df43"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · fixed-in-transformed</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"card-a\">\r\n  <div class=\"pin-a\"></div>\r\n</div>\r\n<div class=\"card-b\">\r\n  <div class=\"pin-b\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* fixed 包含块语义两面板：\r\n   a) fixed 在 position:relative 祖先内，应相对视口定位（紫块贴视口右下）；\r\n   b) fixed 在 static + transform:translate 祖先内，应以祖先 padding box 为包含块并随变换平移\r\n      （蓝块贴在已平移的内框右下，内框原位在 body 流里）。两枚 120×64 纯色块，无文字依赖。\r\n   每个面板带青色边框/底色锚（card-b 内底 #f2f7ef），让包含块位置可肉眼核对。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.card-a { position: relative; margin: 24px; width: 300px; height: 160px; background: #123a3a; }\r\n.pin-a { position: fixed; right: 20px; bottom: 20px; width: 120px; height: 64px; background: #b18cff; }\r\n.card-b { position: static; margin: 24px; width: 360px; height: 200px; background: #162820; transform: translate(60px, 40px); }\r\n.pin-b { position: fixed; right: 24px; bottom: 24px; width: 120px; height: 64px; background: #2d6cdf; }\r\n",
+        "js": "// conformance case: fixed-in-transformed\r\nglobalThis.__case = \"fixed-in-transformed\";\r\n"
+      }
+    },
+    {
+      "id": "filter-chain-clip",
+      "number": 154,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 6,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/filter-chain-clip/reference.png?v=9924c25810",
+        "typora": "data/filter-chain-clip/typora.png?v=66a01e448c",
+        "typoraDiff": "data/filter-chain-clip/typora-diff.png?v=78dee49621"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · filter-chain-clip</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\">\r\n  <div class=\"tile bright\"></div>\r\n  <div class=\"tile contrast\"></div>\r\n  <div class=\"tile hue\"></div>\r\n  <div class=\"tile clipfilter\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* filter 函数链与 clip-path 同元素叠加（纯色/渐变，不带图片）：四个 176×180 方块\r\n   ① filter: brightness(1.8) 纯蓝 #2d6cdf；② filter: contrast(1.8) 纯绿 #2fbf71；\r\n   ③ filter: hue-rotate(120deg) 纯红 #e04343；④ clip-path: circle(42% at 50% 50%) +\r\n   filter: saturate(2.2) brightness(0.65) 纯绿 #2fbf71。考裁剪形状与改色是否都生效。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.row { display: flex; gap: 12px; padding: 16px; }\r\n.tile { width: 176px; height: 180px; }\r\n.bright { background: #2d6cdf; filter: brightness(1.8); }\r\n.contrast { background: #2fbf71; filter: contrast(1.8); }\r\n.hue { background: #e04343; filter: hue-rotate(120deg); }\r\n.clipfilter { background: #2fbf71; clip-path: circle(42% at 50% 50%); filter: saturate(2.2) brightness(0.65); }\r\n",
+        "js": "// conformance case: filter-chain-clip\r\nglobalThis.__case = \"filter-chain-clip\";\r\n"
       }
     }
   ]
