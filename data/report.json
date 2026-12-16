@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:32:45.095Z",
+  "updatedAt": "2026-12-16T21:34:37.922Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 152,
-  "total": 155,
+  "passed": 153,
+  "total": 156,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3777,6 +3777,31 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · box-shadow-color-mix-var</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\">\r\n  <div class=\"die\"></div>\r\n  <div class=\"dot\"></div>\r\n  <div class=\"ctl\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
         "css": "/* box-shadow 颜色含 color-mix(var(--c))：① .die 176×176 亮青块 + 大模糊光晕；\r\n   ② .dot 14×10 小圆角点（brick 图鉴形态）+ 45% 混色光晕；③ .ctl 纯色对照（同阴影形状 rgba 直写）。\r\n   试点 diff 约 1.32%，实跑确认阈值。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.row { display: flex; gap: 48px; padding: 32px; align-items: flex-start; }\r\n.die { --c: #22d3ee; width: 176px; height: 176px; background: var(--c); box-shadow: 0 0 32px color-mix(in srgb, var(--c) 45%, transparent); }\r\n.dot { --c: #ff9f43; width: 14px; height: 10px; background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 45%, transparent); }\r\n.ctl { width: 176px; height: 176px; background: #22d3ee; box-shadow: 0 0 32px rgba(34,211,238,.45); }\r\n",
         "js": "// conformance case: box-shadow-color-mix-var\r\nglobalThis.__case = \"box-shadow-color-mix-var\";\r\n"
+      }
+    },
+    {
+      "id": "grid-align-content-center",
+      "number": 161,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/grid-align-content-center/reference.png?v=0c013f6870",
+        "typora": "data/grid-align-content-center/typora.png?v=3643c326a6",
+        "typoraDiff": "data/grid-align-content-center/typora-diff.png?v=280cd7ac02"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · grid-align-content-center</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"shell\">\r\n  <div class=\"row-a\">A</div>\r\n  <div class=\"row-b\">B</div>\r\n  <div class=\"row-c\">C</div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* #161 PAT-22: fixed-height grid, three auto rows, align-content:center.\r\n   Original Chrome packs the auto tracks and centers the whole group;\r\n   the adapted layout stretched the auto rows to fill the container,\r\n   so the first row stuck to the top (clash .title-shell @390x844:\r\n   lobby-badge y=18 vs original y=175). Distinct from grid-center-stretch\r\n   (single auto track + align-content:normal stretch). */\r\nbody { margin: 0; background: #0b0f14; color: #e8eef6; font: 700 16px/1.4 sans-serif; }\r\n.shell {\r\n  position: fixed; inset: 0;\r\n  display: grid; grid-template-columns: 1fr; grid-template-rows: auto auto auto;\r\n  align-content: center; row-gap: 8px; padding: 18px;\r\n  box-sizing: border-box;\r\n}\r\n.row-a, .row-b, .row-c { display: grid; place-items: center; border-radius: 8px; }\r\n.row-a { height: 60px; background: #24406b; }\r\n.row-b { height: 150px; background: #1a2430; }\r\n.row-c { height: 220px; background: #2d5a3d; }\r\n",
+        "js": "// conformance case: grid-align-content-center\r\nglobalThis.__case = \"grid-align-content-center\";\r\n"
       }
     },
     {
