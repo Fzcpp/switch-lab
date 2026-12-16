@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T19:23:17.379Z",
+  "updatedAt": "2026-12-16T20:46:32.470Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 146,
-  "total": 149,
+  "passed": 150,
+  "total": 153,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3680,6 +3680,31 @@
       }
     },
     {
+      "id": "clip-overflow-radius",
+      "number": 156,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/clip-overflow-radius/reference.png?v=9d8f2abf89",
+        "typora": "data/clip-overflow-radius/typora.png?v=33544148ce",
+        "typoraDiff": "data/clip-overflow-radius/typora-diff.png?v=c76163f16b"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · clip-overflow-radius</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\">\r\n  <div class=\"frame both\">\r\n    <div class=\"kid\"></div>\r\n    <div class=\"note\">文字</div>\r\n  </div>\r\n  <div class=\"frame cliponly\">\r\n    <div class=\"kid\"></div>\r\n  </div>\r\n  <div class=\"frame radiusonly\">\r\n    <div class=\"kid\"></div>\r\n  </div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* clip-path 与 overflow+border-radius 复合裁剪：frame 320×220，子块 360×240 溢出。\r\n   ① both：clip-path: inset(24px 32px round 40px) + overflow:hidden + border-radius:48px；\r\n   ② cliponly：仅 clip-path；③ radiusonly：仅 overflow+圆角。双裁剪是否叠加生效。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.row { display: flex; gap: 16px; padding: 16px; }\r\n.frame { box-sizing: border-box; width: 320px; height: 220px; margin: 0; background: #123a3a; }\r\n.kid { width: 360px; height: 240px; background: linear-gradient(135deg, #2d6cdf, #ff9f43); }\r\n.note { margin-top: -120px; padding-left: 16px; font: 700 28px sans-serif; color: #ffffff; }\r\n.both { clip-path: inset(24px 32px round 40px); overflow: hidden; border-radius: 48px; }\r\n.cliponly { clip-path: inset(24px 32px round 40px); }\r\n.radiusonly { overflow: hidden; border-radius: 48px; }\r\n",
+        "js": "// conformance case: clip-overflow-radius\r\nglobalThis.__case = \"clip-overflow-radius\";\r\n"
+      }
+    },
+    {
       "id": "var-background-layer",
       "number": 159,
       "pass": true,
@@ -3727,6 +3752,81 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · box-shadow-color-mix-var</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\">\r\n  <div class=\"die\"></div>\r\n  <div class=\"dot\"></div>\r\n  <div class=\"ctl\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
         "css": "/* box-shadow 颜色含 color-mix(var(--c))：① .die 176×176 亮青块 + 大模糊光晕；\r\n   ② .dot 14×10 小圆角点（brick 图鉴形态）+ 45% 混色光晕；③ .ctl 纯色对照（同阴影形状 rgba 直写）。\r\n   试点 diff 约 1.32%，实跑确认阈值。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.row { display: flex; gap: 48px; padding: 32px; align-items: flex-start; }\r\n.die { --c: #22d3ee; width: 176px; height: 176px; background: var(--c); box-shadow: 0 0 32px color-mix(in srgb, var(--c) 45%, transparent); }\r\n.dot { --c: #ff9f43; width: 14px; height: 10px; background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 45%, transparent); }\r\n.ctl { width: 176px; height: 176px; background: #22d3ee; box-shadow: 0 0 32px rgba(34,211,238,.45); }\r\n",
         "js": "// conformance case: box-shadow-color-mix-var\r\nglobalThis.__case = \"box-shadow-color-mix-var\";\r\n"
+      }
+    },
+    {
+      "id": "inline-block-strut-align",
+      "number": 163,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/inline-block-strut-align/reference.png?v=70bd967b78",
+        "typora": "data/inline-block-strut-align/typora.png?v=92fbda6caf",
+        "typoraDiff": "data/inline-block-strut-align/typora-diff.png?v=cdda6ffc37"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · inline-block-strut-align</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"board\">\r\n  <div class=\"center\"><span class=\"ib\">中</span></div>\r\n  <div class=\"center tall\"><span class=\"ib\">中</span>尾</div>\r\n  <div class=\"left\"><span class=\"ib\">中</span></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* 块流 text-align:center 内 inline-block + margin-bottom/字号 strut。\r\n   ① .center：容器字号 16px/24px，inline-block 120×64 带 margin-bottom:12px（line-height 64）；\r\n   ② .tall：容器字号 32px/40px 再叠 inline-block（句柄 strut 更高）；\r\n   ③ .left 左对齐对照。考居中对齐与行盒 strut 是否同时生效（原版居中且多 4px 行盒，Typora 贴左矮 4px）。 */\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 16px/24px sans-serif; }\r\n.board { padding: 16px; }\r\n.center { text-align: center; width: 480px; height: 96px; margin-bottom: 16px; background: #123a3a; }\r\n.center.tall { font-size: 32px; line-height: 40px; height: 112px; }\r\n.left { width: 480px; height: 96px; background: #162820; }\r\n.ib { display: inline-block; width: 120px; height: 64px; line-height: 64px; text-align: center; margin-bottom: 12px; background: #2d6cdf; color: #fff; font-size: 24px; }\r\n",
+        "js": "// conformance case: inline-block-strut-align\r\nglobalThis.__case = \"inline-block-strut-align\";\r\n"
+      }
+    },
+    {
+      "id": "grid-auto-col-rowheight",
+      "number": 164,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 13,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/grid-auto-col-rowheight/reference.png?v=f3a8ec8737",
+        "typora": "data/grid-auto-col-rowheight/typora.png?v=258db78297",
+        "typoraDiff": "data/grid-auto-col-rowheight/typora-diff.png?v=a84e873463"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · grid-auto-col-rowheight</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"board\">\r\n  <div class=\"card\">\r\n    <div class=\"menu-row\">\r\n      <button class=\"btn\">继续游戏</button><button class=\"btn\">返回大厅</button>\r\n    </div>\r\n  </div>\r\n  <div class=\"card steps-card\">\r\n    <div class=\"step\"><span>1</span><p>滑动屏幕移动小鸡，躲开车辆与障碍物。</p></div>\r\n    <div class=\"step\"><span>2</span><p>收集金币提升分数，坚持得越久越高。</p></div>\r\n  </div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* 单一 auto 列：先按 max-content 窄宽预量行高、子项最终单行/单排的幻影行高。\r\n   卡 A（menu-row 形态）：.card 单列 grid（auto 列），.menu-row 为 flex wrap，按钮 flex:1 1 130px；\r\n   卡 B（tutorial-step 形态）：单列 grid，.step 为 flex 行（序号圆 + 两行说明文字）。\r\n   考 auto 列宽在预量时是否被 max-content 压窄、行高是否被幻影两行抬高。 */\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 16px/24px sans-serif; }\r\n.board { display: flex; gap: 16px; padding: 16px; align-items: flex-start; }\r\n.card { display: grid; width: 510px; padding: 20px 24px; background: #123a3a; }\r\n.menu-row { display: flex; flex-wrap: wrap; gap: 8px; }\r\n.menu-row > .btn { flex: 1 1 130px; padding: 10px; font-size: 13px; background: #2d6cdf; color: #fff; border: 0; }\r\n.steps-card { width: 600px; }\r\n.step { display: flex; align-items: flex-start; gap: 12px; padding: 11px 12px; margin-bottom: 9px; background: #162820; }\r\n.step span { width: 28px; height: 28px; border-radius: 50%; background: #ff9f43; color: #111; display: grid; place-items: center; font-weight: 700; }\r\n.step p { margin: 0; }\r\n",
+        "js": "// conformance case: grid-auto-col-rowheight\r\nglobalThis.__case = \"grid-auto-col-rowheight\";\r\n"
+      }
+    },
+    {
+      "id": "flex-shrink-default",
+      "number": 165,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/flex-shrink-default/reference.png?v=3d6f08725c",
+        "typora": "data/flex-shrink-default/typora.png?v=9bae8780ea",
+        "typoraDiff": "data/flex-shrink-default/typora-diff.png?v=c59bed7344"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · flex-shrink-default</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"panel\">\r\n  <div class=\"inner\">内容</div>\r\n</div>\r\n<div class=\"panel\">\r\n  <div class=\"inner shrink0\">内容</div>\r\n</div>\r\n<div class=\"panel ctl\">\r\n  <div class=\"inner ctl-inner\">内容</div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* flex 容器 padding 内定宽子项不写 flex-shrink（默认 1）：panel 640 宽、padding 34、border 4，\r\n   内容盒 564；子项 width:960 不写 flex-shrink。Chrome 收缩到内容盒 564，Typora 若保持 960 则溢出。\r\n   第二张 shrink:0 对照（两边都应保持 960）；第三张 auto 对照（按内容宽）。 */\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 16px/24px sans-serif; }\r\n.panel { display: flex; box-sizing: border-box; width: 640px; margin: 16px; padding: 34px; border: 4px solid #e6edf3; background: #123a3a; }\r\n.inner { width: 960px; height: 64px; background: #2d6cdf; }\r\n.inner.shrink0 { flex-shrink: 0; background: #ff9f43; }\r\n.panel.ctl .inner { width: auto; }\r\n",
+        "js": "// conformance case: flex-shrink-default\r\nglobalThis.__case = \"flex-shrink-default\";\r\n"
       }
     }
   ]
