@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:34:37.922Z",
+  "updatedAt": "2026-12-16T22:12:56.911Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 153,
-  "total": 156,
+  "passed": 154,
+  "total": 157,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3727,6 +3727,31 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · keyboard-event-fields</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"cells\"></div>\r\n<div id=\"stage\"><div id=\"host\"><div id=\"leaf\">leaf</div></div></div>\r\n</body>\r\n</html>\r\n",
         "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 16px/1.4 sans-serif; }\r\n#cells { display: flex; gap: 12px; padding: 12px; }\r\n.cell { width: 80px; height: 160px; display: grid; place-items: center; font: 700 32px sans-serif; color: #0b0f14; }\r\n.cell.ok { background: #2fbf71; }\r\n.cell.bad { background: #e04343; }\r\n#stage { margin: 12px; padding: 12px; background: #121a2a; }\r\n#host { padding: 12px; background: #1b2a44; }\r\n#leaf { width: 120px; height: 48px; display: grid; place-items: center; background: #2d6cdf; color: #fff; }\r\n",
         "js": "// conformance case: keyboard-event-fields (patrol U-01)\r\n// KeyboardEvent 字段：构造器与叶子 handler 收到的 key/code/keyCode/which。注意：平台真实按键路径（browser.js emit -> shim normalizeKeyEvent 的 {...raw} 展开）另见 README 动态复现，本静态夹具只钉构造器/派发字段。\r\nglobalThis.__case = 'keyboard-event-fields';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  const leaf = document.getElementById('leaf');\r\n  const checks = [];\r\n  const check = (name, pass) => checks.push([name, !!pass]);\r\n  const space = new KeyboardEvent('keydown', { key: ' ', code: 'Space', keyCode: 32, bubbles: true });\r\n  check('1 ctor Space', space.key === ' ' && space.code === 'Space' && space.keyCode === 32 && space.which === 32);\r\n  const up = new KeyboardEvent('keydown', { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38, bubbles: true });\r\n  check('2 ctor ArrowUp', up.key === 'ArrowUp' && up.code === 'ArrowUp' && up.keyCode === 38 && up.which === 38);\r\n  let seen = null;\r\n  const onLeaf = (e) => { seen = e; };\r\n  leaf.addEventListener('keydown', onLeaf);\r\n  leaf.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', keyCode: 32, bubbles: true }));\r\n  leaf.removeEventListener('keydown', onLeaf);\r\n  check('3 leaf handler fields', !!seen && seen.key === ' ' && seen.code === 'Space' && seen.keyCode === 32 && seen.which === 32);\r\n  for (let i = 0; i < checks.length; i++) { const [name, pass] = checks[i]; const cell = document.createElement('div'); cell.className = 'cell ' + (pass ? 'ok' : 'bad'); cell.textContent = String(i + 1); cell.title = name; cells.appendChild(cell); }\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "document-delegation",
+      "number": 158,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/document-delegation/reference.png?v=6e0f1fea91",
+        "typora": "data/document-delegation/typora.png?v=22e16c77e8",
+        "typoraDiff": "data/document-delegation/typora-diff.png?v=0bfb343675"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · document-delegation</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"cells\"></div>\r\n<div id=\"stage\"><div id=\"host\"><div id=\"leaf\">leaf</div></div></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin: 0; background: #0b0f14; color: #e6edf3; font: 16px/1.4 sans-serif; }\r\n#cells { display: flex; gap: 12px; padding: 12px; }\r\n.cell { width: 80px; height: 160px; display: grid; place-items: center; font: 700 32px sans-serif; color: #0b0f14; }\r\n.cell.ok { background: #2fbf71; }\r\n.cell.bad { background: #e04343; }\r\n#stage { margin: 12px; padding: 12px; background: #121a2a; }\r\n#host { padding: 12px; background: #1b2a44; }\r\n#leaf { width: 120px; height: 48px; display: grid; place-items: center; background: #2d6cdf; color: #fff; }\r\n",
+        "js": "// conformance case: document-delegation (patrol U-02)\r\n// 委托冒泡：子元素 click 应冒泡到 document 与 window 的委托监听（[data-close] 模式）。\r\nglobalThis.__case = 'document-delegation';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  const leaf = document.getElementById('leaf');\r\n  const host = document.getElementById('host');\r\n  const checks = [];\r\n  const check = (name, pass) => checks.push([name, !!pass]);\r\n  let docHit = null;\r\n  const onDoc = (e) => { docHit = e.target && e.target.id; };\r\n  document.addEventListener('click', onDoc);\r\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\r\n  document.removeEventListener('click', onDoc);\r\n  check('1 document delegation', docHit === 'leaf');\r\n  let winHit = null;\r\n  const onWin = (e) => { winHit = e.target && e.target.id; };\r\n  window.addEventListener('click', onWin);\r\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\r\n  window.removeEventListener('click', onWin);\r\n  check('2 window delegation', winHit === 'leaf');\r\n  let hostHit = 0;\r\n  const onHost = () => { hostHit++; };\r\n  host.addEventListener('click', onHost);\r\n  leaf.dispatchEvent(new MouseEvent('click', { bubbles: true }));\r\n  host.removeEventListener('click', onHost);\r\n  check('3 host bubble (control)', hostHit === 1);\r\n  for (let i = 0; i < checks.length; i++) { const [name, pass] = checks[i]; const cell = document.createElement('div'); cell.className = 'cell ' + (pass ? 'ok' : 'bad'); cell.textContent = String(i + 1); cell.title = name; cells.appendChild(cell); }\r\n})();\r\n"
       }
     },
     {
