@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T07:42:46.669Z",
+  "updatedAt": "2026-12-16T14:10:58.236Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 141,
-  "total": 141,
+  "passed": 143,
+  "total": 143,
   "cases": [
     {
       "id": "absolute-inset",
@@ -1681,8 +1681,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/current-color/reference.png?v=54024e3f4b",
-        "typora": "data/current-color/typora.png?v=db5ab23b89",
-        "typoraDiff": "data/current-color/typora-diff.png?v=5ecddb614e"
+        "typora": "data/current-color/typora.png?v=a152558414",
+        "typoraDiff": "data/current-color/typora-diff.png?v=bcc0b7f830"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · current-color</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<p class=\"eyebrow green\"><span class=\"dot\"></span> LOWPOLY 游戏厅</p>\n<p class=\"eyebrow amber\"><span class=\"dot\"></span> 立体三消</p>\n<div class=\"bar\"></div>\n</body>\n</html>\n",
@@ -1731,8 +1731,8 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/shadow-list/reference.png?v=ea25a8058f",
-        "typora": "data/shadow-list/typora.png?v=4ce1b23313",
-        "typoraDiff": "data/shadow-list/typora-diff.png?v=96c34da412"
+        "typora": "data/shadow-list/typora.png?v=7bd80f2342",
+        "typoraDiff": "data/shadow-list/typora-diff.png?v=e74dc55624"
       },
       "source": {
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · shadow-list</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"row\">\n  <div class=\"glow\"></div>\n  <div class=\"double\"></div>\n  <div class=\"ring\"></div>\n</div>\n</body>\n</html>\n",
@@ -3527,6 +3527,56 @@
         "html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>conformance · elixir-bar-charge</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"case.js\" defer></script>\n</head>\n<body>\n<div class=\"battle\">\n  <div class=\"elixir-row\">\n    <div class=\"elixir-bar\" id=\"elixir-bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"10\" aria-valuenow=\"4.5\">\n      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>\n    </div>\n  </div>\n</div>\n</body>\n</html>",
         "css": "/* 皇战对局 HUD 的圣水条：每格是一个 ::after 伪元素进度条。\n   两个机制必须同时成立：\n   1) 第一条 ::after 规则声明 content:\"\"/transform；第二条同名规则只覆盖背景，\n      不能把前一条的 content 冲成 none（否则伪元素根本不生成，整条圣水永远是空的）。\n   2) transform: scaleX(var(--p, 0)) 的 --p 只由 JS 运行时 setProperty 写，\n      样式表里没有声明；编译器不能把兜底 0 烘焙死，必须保留 var() 到运行时。 */\nbody { margin: 0; background: #0b0f14; }\n.battle { padding: 24px; }\n.elixir-row { width: 376px; display: flex; align-items: center; }\n.elixir-bar {\n  flex: 1;\n  display: flex;\n  gap: 4px;\n  height: 36px;\n  padding: 4px;\n  border: 1px solid rgba(208, 92, 255, .55);\n  border-radius: 6px;\n  background: rgba(7, 9, 15, .94);\n  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6);\n}\n.elixir-bar i {\n  position: relative;\n  flex: 1;\n  overflow: hidden;\n  border-radius: 2px;\n  background: rgba(120, 70, 150, .25);\n}\n.elixir-bar i::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  transform-origin: left;\n  transform: scaleX(var(--p, 0));\n  background: linear-gradient(180deg, #f0a6ff, #b93cf0 55%, #7d1fc4);\n}\n.elixir-bar i::after {\n  background: linear-gradient(180deg, #f6c0ff, #cf5bff 48%, #8e1ecf);\n}",
         "js": "// conformance case: elixir-bar-charge\n// 圣水条充能值只存在于 JS 写入的 --p 自定义属性里（与皇战 updateHud 一致）。\nglobalThis.__case = 'elixir-bar-charge';\nconst values = [1, 1, 0.75, 0.5, 0.25, 0, 0, 0, 0, 0];\nconst segments = document.querySelectorAll('#elixir-bar i');\nsegments.forEach((segment, index) => {\n  segment.style.setProperty('--p', String(values[index] || 0));\n});"
+      }
+    },
+    {
+      "id": "float-inline-wrap",
+      "number": 148,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/float-inline-wrap/reference.png?v=533596bfc6",
+        "typora": "data/float-inline-wrap/typora.png?v=2d578e6c32",
+        "typoraDiff": "data/float-inline-wrap/typora-diff.png?v=75bbc16dec"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · float-inline-wrap</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"wrap\">\r\n  <div class=\"thumb\"></div>\r\n  <p class=\"copy\">浮动元素旁边的文本行盒必须逐行缩短来避让左侧的方块直到行盒整体越过方块底边以后再恢复成整行宽度这段文字故意写得足够长用来检查每一行的断行位置是否正确绕开浮动盒并让后面的橙色色条停留在段落真正的底边下面</p>\r\n  <div class=\"tail\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* 左侧 float 140×140（margin-right/bottom 16 → 外盒 156×156）旁边放 24px/32px 大字段落：\r\n   行盒必须避让浮动盒（前 5 行缩短到 324px），行盒完全越过浮动盒底边后恢复整宽 480px；\r\n   段落后的色条停在段落真正的底边，段落高度变化会把它整体推移。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.wrap { width: 480px; margin: 16px; }\r\n.thumb { float: left; width: 140px; height: 140px; margin: 0 16px 16px 0; background: #2d6cdf; }\r\n.copy { margin: 0; font: 24px/32px sans-serif; color: #e6edf3; }\r\n.tail { height: 20px; background: #ff9f43; }\r\n",
+        "js": "// conformance case: float-inline-wrap\r\nglobalThis.__case = \"float-inline-wrap\";\r\n"
+      }
+    },
+    {
+      "id": "line-clamp-full-ellipsis",
+      "number": 149,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/line-clamp-full-ellipsis/reference.png?v=0bc5870ba9",
+        "typora": "data/line-clamp-full-ellipsis/typora.png?v=b0df1148b8",
+        "typoraDiff": "data/line-clamp-full-ellipsis/typora-diff.png?v=f132f8b7d2"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · line-clamp-full-ellipsis</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"stack\">\r\n  <p class=\"clamp\">这个故事的开头一丁点儿心里藏着不想说出口的小秘密</p>\r\n  <p class=\"clamp\">第二段同样写满两行并且最后一行没有多余空位检查省略号是否会挤掉最后一个字</p>\r\n  <p class=\"clamp\">第三段文字稍长一些用于确认截断后保留的字符数量与位置在不同文本下都保持稳定</p>\r\n  <p class=\"clamp\">第四段继续测试中文连续排满整行时多行截断与省略号的交互行为是否一致</p>\r\n  <p class=\"clamp\">第五段内容再换一种长度让第二行末尾落在不同的字符位置上以覆盖更多断行情形</p>\r\n  <p class=\"clamp\">第六段文字用来复核省略号宽度是否参与末行排满判断以及被丢弃字符的数量</p>\r\n  <p class=\"clamp\">第七段最后一条检查所有段落高度保持一致且被截掉的后续文字没有溢出来</p>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* 宽 180px、24px/32px 的段落，-webkit-line-clamp: 2；连续中文每行排满 7 个字（168px，余 12px），\r\n   两行截断时末行也是排满的：Chrome 必须丢掉末尾字符给省略号腾位置再画 …，\r\n   不能把全部字符保留、只把省略号补到 content 边之外（会被 overflow: hidden 裁掉）。\r\n   第一段第二行排满「一丁点儿心里藏」：前半笔画轻、末字「藏」重，若退回不删字符直接补省略号，\r\n   该行的墨重比会被推到 ~1.25×（>15% 门），保证旧行为一定判红。 */\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 24px/32px sans-serif; }\r\n.stack { width: 180px; margin: 12px 0 0 16px; }\r\n.clamp { width: 180px; margin: 0 0 12px; display: -webkit-box; -webkit-box-orient: vertical;\r\n  -webkit-line-clamp: 2; overflow: hidden; }\r\n",
+        "js": "// conformance case: line-clamp-full-ellipsis\r\nglobalThis.__case = \"line-clamp-full-ellipsis\";\r\n"
       }
     }
   ]
