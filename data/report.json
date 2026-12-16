@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T18:57:42.828Z",
+  "updatedAt": "2026-12-16T19:23:17.379Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 144,
-  "total": 147,
+  "passed": 146,
+  "total": 149,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3677,6 +3677,56 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · filter-chain-clip</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\">\r\n  <div class=\"tile bright\"></div>\r\n  <div class=\"tile contrast\"></div>\r\n  <div class=\"tile hue\"></div>\r\n  <div class=\"tile clipfilter\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
         "css": "/* filter 函数链与 clip-path 同元素叠加（纯色/渐变，不带图片）：四个 176×180 方块\r\n   ① filter: brightness(1.8) 纯蓝 #2d6cdf；② filter: contrast(1.8) 纯绿 #2fbf71；\r\n   ③ filter: hue-rotate(120deg) 纯红 #e04343；④ clip-path: circle(42% at 50% 50%) +\r\n   filter: saturate(2.2) brightness(0.65) 纯绿 #2fbf71。考裁剪形状与改色是否都生效。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.row { display: flex; gap: 12px; padding: 16px; }\r\n.tile { width: 176px; height: 180px; }\r\n.bright { background: #2d6cdf; filter: brightness(1.8); }\r\n.contrast { background: #2fbf71; filter: contrast(1.8); }\r\n.hue { background: #e04343; filter: hue-rotate(120deg); }\r\n.clipfilter { background: #2fbf71; clip-path: circle(42% at 50% 50%); filter: saturate(2.2) brightness(0.65); }\r\n",
         "js": "// conformance case: filter-chain-clip\r\nglobalThis.__case = \"filter-chain-clip\";\r\n"
+      }
+    },
+    {
+      "id": "var-background-layer",
+      "number": 159,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/var-background-layer/reference.png?v=ff2914f2ac",
+        "typora": "data/var-background-layer/typora.png?v=ef6736e1cf",
+        "typoraDiff": "data/var-background-layer/typora-diff.png?v=472d409090"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · var-background-layer</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"stack\">\r\n  <div class=\"card-a\"></div>\r\n  <div class=\"card-b\"></div>\r\n  <div class=\"plain\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* 多层 background 含 var() 底色：① radial(100% 80% at 0 0, rgba(255,255,255,.75)→transparent) + var(--cream)；\r\n   ② radial(110% 80% at 8% 0%, rgba(255,255,255,.9)→transparent) + linear-gradient(160deg,#fffaf0,#ffefd1)；\r\n   ③ 对照：同尺寸 var(--cream) 纯色（无渐变层）。测 var 底色层与渐变层是否都恢复绘制。\r\n   注意 E3b 残差（径向 at 0 0/显式椭圆尺寸）——见 pending README。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n:root { --cream: #f2e7c9; }\r\n.stack { padding: 16px; }\r\n.card-a, .card-b, .plain { width: 280px; height: 140px; margin-bottom: 16px; }\r\n.card-a { background: radial-gradient(100% 80% at 0 0, rgba(255,255,255,.75), transparent 55%), var(--cream); }\r\n.card-b { background: radial-gradient(110% 80% at 8% 0%, rgba(255,255,255,.9), transparent 55%), linear-gradient(160deg, #fffaf0, #ffefd1); }\r\n.plain { background: var(--cream); }\r\n",
+        "js": "// conformance case: var-background-layer\r\nglobalThis.__case = \"var-background-layer\";\r\n"
+      }
+    },
+    {
+      "id": "box-shadow-color-mix-var",
+      "number": 160,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 5,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/box-shadow-color-mix-var/reference.png?v=8d93c44786",
+        "typora": "data/box-shadow-color-mix-var/typora.png?v=4b3b8e90a2",
+        "typoraDiff": "data/box-shadow-color-mix-var/typora-diff.png?v=69b9af689a"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · box-shadow-color-mix-var</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\">\r\n  <div class=\"die\"></div>\r\n  <div class=\"dot\"></div>\r\n  <div class=\"ctl\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* box-shadow 颜色含 color-mix(var(--c))：① .die 176×176 亮青块 + 大模糊光晕；\r\n   ② .dot 14×10 小圆角点（brick 图鉴形态）+ 45% 混色光晕；③ .ctl 纯色对照（同阴影形状 rgba 直写）。\r\n   试点 diff 约 1.32%，实跑确认阈值。 */\r\nbody { margin: 0; background: #0b0f14; }\r\n.row { display: flex; gap: 48px; padding: 32px; align-items: flex-start; }\r\n.die { --c: #22d3ee; width: 176px; height: 176px; background: var(--c); box-shadow: 0 0 32px color-mix(in srgb, var(--c) 45%, transparent); }\r\n.dot { --c: #ff9f43; width: 14px; height: 10px; background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 45%, transparent); }\r\n.ctl { width: 176px; height: 176px; background: #22d3ee; box-shadow: 0 0 32px rgba(34,211,238,.45); }\r\n",
+        "js": "// conformance case: box-shadow-color-mix-var\r\nglobalThis.__case = \"box-shadow-color-mix-var\";\r\n"
       }
     }
   ]
