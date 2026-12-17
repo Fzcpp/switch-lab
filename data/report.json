@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T22:37:58.948Z",
+  "updatedAt": "2026-12-17T02:14:03.400Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 155,
-  "total": 158,
+  "passed": 156,
+  "total": 159,
   "cases": [
     {
       "id": "absolute-inset",
@@ -3952,6 +3952,31 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · flex-one-auto-height</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"modal\">\r\n  <div class=\"sheet\">\r\n    <div class=\"sheet-head\">SETTINGS</div>\r\n    <div class=\"sheet-body\">\r\n      <div class=\"set-row\">Volume</div>\r\n      <div class=\"set-row\">Difficulty</div>\r\n      <div class=\"set-row\">Controls</div>\r\n      <div class=\"set-row\">Display</div>\r\n    </div>\r\n    <div class=\"sheet-foot\">Close</div>\r\n  </div>\r\n  <div class=\"panel\">\r\n    <div class=\"panel-actions\">\r\n      <div class=\"btn\">Resume</div>\r\n      <div class=\"btn\">Restart</div>\r\n      <div class=\"btn\">Quit</div>\r\n    </div>\r\n  </div>\r\n</div>\r\n</body>\r\n</html>\r\n",
         "css": "* { box-sizing: border-box; }\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 14px/20px Arial, sans-serif; }\r\n.modal { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; gap: 40px; }\r\n.sheet { display: flex; flex-direction: column; width: 360px; max-height: 90vh; background: #e8eef5; border: 1px solid #334155; }\r\n.sheet-head { padding: 14px 18px 10px; border-bottom: 1px solid #8899aa; color: #12324a; font: 700 16px/24px Arial, sans-serif; }\r\n.sheet-body { flex: 1; min-height: 0; padding: 12px 18px 16px; overflow: auto; background: #d6e2ee; }\r\n.set-row { height: 32px; padding-left: 10px; background: #f5f8fb; color: #12324a; font: 13px/32px Arial, sans-serif; }\r\n.set-row + .set-row { margin-top: 8px; }\r\n.sheet-foot { padding: 10px 18px 12px; border-top: 1px solid #8899aa; color: #12324a; font: 13px/20px Arial, sans-serif; }\r\n.panel { display: flex; flex-direction: column; width: 200px; background: #1d2733; }\r\n.panel-actions { display: flex; flex-direction: column; gap: 8px; }\r\n.btn { flex: 1; min-width: 130px; padding: 10px 14px; border-radius: 8px; background: #3b82f6; color: #fff; font: 700 14px/20px Arial, sans-serif; text-align: center; }\r\n",
         "js": "globalThis.__case = 'flex-one-auto-height';\r\n"
+      }
+    },
+    {
+      "id": "flex-column-cross-width",
+      "number": 167,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 44,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/flex-column-cross-width/reference.png?v=53dcd7114a",
+        "typora": "data/flex-column-cross-width/typora.png?v=8b5ca92e30",
+        "typoraDiff": "data/flex-column-cross-width/typora-diff.png?v=64e9bbc7bd"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · flex-column-cross-width</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"panel\">\r\n  <h2>选择难度</h2>\r\n  <p class=\"hint\">对手使用与你相同的规则与 SP 经济；难度差别在卡组、决策频率与决策质量。</p>\r\n  <div class=\"diff-grid\">\r\n    <div class=\"diff-card easy\">\r\n      <h3>学徒</h3>\r\n      <p>学徒卡组：反应慢、偶尔失误、强化偏晚。适合熟悉规则。</p>\r\n      <div class=\"diff-meta\"><span>对手卡组「学徒卡组」</span><span>决策间隔 2.2 秒</span><span>决策质量 45%</span></div>\r\n      <div class=\"diff-deck\"><span class=\"chip\">火</span><span class=\"chip\">水</span><span class=\"chip\">木</span><span class=\"chip\">光</span></div>\r\n      <div class=\"btn\">出战</div>\r\n    </div>\r\n    <div class=\"diff-card normal\">\r\n      <h3>游击</h3>\r\n      <p>游击卡组：节奏正常，会铺场、合成并及时强化主输出。</p>\r\n      <div class=\"diff-meta\"><span>对手卡组「游击卡组」</span><span>决策间隔 1.6 秒</span><span>决策质量 60%</span></div>\r\n      <div class=\"diff-deck\"><span class=\"chip\">火</span><span class=\"chip\">水</span><span class=\"chip\">木</span><span class=\"chip\">光</span></div>\r\n      <div class=\"btn\">出战</div>\r\n    </div>\r\n    <div class=\"diff-card hard\">\r\n      <h3>齿轮</h3>\r\n      <p>齿轮成长卡组：决策又快又准，首领池最大。</p>\r\n      <div class=\"diff-meta\"><span>对手卡组「齿轮成长」</span><span>决策间隔 1.1 秒</span><span>决策质量 75%</span></div>\r\n      <div class=\"diff-deck\"><span class=\"chip\">火</span><span class=\"chip\">水</span><span class=\"chip\">木</span><span class=\"chip\">光</span></div>\r\n      <div class=\"btn\">出战</div>\r\n    </div>\r\n  </div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "* { box-sizing: border-box; }\r\nbody { margin: 0; background: #0d1117; color: #e6edf3; font: 16px/24px Arial, sans-serif; }\r\n.panel { display: flex; flex-direction: column; gap: 14px; width: 940px; margin: 24px auto; padding: 22px 24px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; }\r\n.panel h2 { margin: 0; font-size: 26px; line-height: 32px; }\r\n.hint { margin: 0; color: #8b949e; font-size: 14px; line-height: 24px; }\r\n.diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }\r\n.diff-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; }\r\n.diff-card h3 { margin: 0; font-size: 21px; line-height: 31.5px; }\r\n.diff-card p { min-height: 44px; margin: 0; color: #c9d1d9; font-size: 14px; line-height: 22.4px; }\r\n.diff-meta { display: flex; flex-direction: column; color: #8b949e; font-size: 14px; line-height: 21px; }\r\n.diff-deck { display: flex; flex-wrap: wrap; gap: 4px; }\r\n.chip { padding: 3px 8px; background: #21262d; border: 1px solid #30363d; border-radius: 6px; font-size: 12px; line-height: 18px; }\r\n.btn { height: 36px; padding: 0 16px; background: #1f6feb; color: #fff; font-weight: 700; line-height: 36px; text-align: center; border-radius: 8px; }\r\n",
+        "js": "globalThis.__case = 'flex-column-cross-width';\r\n"
       }
     }
   ]
