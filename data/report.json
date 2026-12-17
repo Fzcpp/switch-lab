@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T08:07:56.217Z",
+  "updatedAt": "2026-12-17T10:03:23.064Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 158,
-  "total": 161,
+  "passed": 160,
+  "total": 163,
   "cases": [
     {
       "id": "absolute-inset",
@@ -4027,6 +4027,56 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · hud-topbar-row (#169 PAT-34)</title>\r\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"hud\" id=\"hud\">\r\n  <div class=\"hud-stats\">\r\n    <div class=\"stat stat-main\">\r\n      <span>得分</span>\r\n      <strong id=\"score\">0</strong>\r\n      <small id=\"distance\">0 m</small>\r\n    </div>\r\n    <div class=\"stat\">\r\n      <span>金币</span>\r\n      <strong class=\"gold\" id=\"coins\">0</strong>\r\n    </div>\r\n    <div class=\"stat stat-best\">\r\n      <span>最高</span>\r\n      <strong id=\"best\">0</strong>\r\n    </div>\r\n  </div>\r\n  <div class=\"hud-actions\">\r\n    <span class=\"icon-btn\" id=\"sound-btn\">♪</span>\r\n    <span class=\"icon-btn pause-btn\" id=\"pause-btn\">Ⅱ</span>\r\n  </div>\r\n</div>\r\n<div id=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
         "css": "/* #169 PAT-34: metro-dash HUD top bar, minimal 1:1 form.\r\n   .hud fixed top row (space-between) > .hud-stats (flex, gap 8, wrap)\r\n   > .stat x2 (min-width 122/88) + .stat-best display:none.\r\n   Original lays the two cards side by side; adapted stacked them\r\n   vertically and dropped the 34px score number. Distinct candidates:\r\n   row-flex line-cross (PAT-09), shrink (PAT-25), column-flex (PAT-22). */\r\nbody { margin: 0; background: #10131c; color: #e6edf3; font: 16px/1.4 sans-serif; }\r\n.hud {\r\n  position: fixed; z-index: 12; inset: 0 0 auto;\r\n  display: flex; align-items: flex-start; justify-content: space-between;\r\n  gap: 16px; padding: 18px 22px; pointer-events: none;\r\n}\r\n.hud-stats { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }\r\n.stat {\r\n  min-width: 88px; padding: 9px 13px 10px;\r\n  border: 1px solid #2b3a52; border-radius: 12px;\r\n  background: linear-gradient(180deg, rgba(12, 20, 37, .8), rgba(8, 13, 25, .64));\r\n}\r\n.stat span { display: block; color: #8b949e; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }\r\n.stat strong { display: block; margin-top: 2px; font-size: 25px; line-height: 1; font-variant-numeric: tabular-nums; }\r\n.stat small { color: #6e7f95; font-size: 10px; font-variant-numeric: tabular-nums; }\r\n.stat-main { min-width: 122px; }\r\n.stat-main strong { font-size: 34px; }\r\n.stat .gold { color: #ff8c42; }\r\n.stat-best strong { color: #5fd4ff; }\r\n.stat-best { display: none; }\r\n.hud-actions { display: flex; gap: 6px; }\r\n.icon-btn { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #2b3a52; border-radius: 10px; background: #16222f; }\r\n#cells { display: flex; gap: 12px; padding: 120px 12px 12px; }\r\n.cell { width: 80px; height: 120px; display: grid; place-items: center; font: 700 32px sans-serif; color: #0b0f14; }\r\n.cell.ok { background: #2fbf71; }\r\n.cell.bad { background: #e04343; }\r\n",
         "js": "// conformance case: hud-topbar-row (#169 PAT-34)\r\n// Minimal metro-dash HUD: fixed top bar, space-between, hud-stats row of\r\n// two cards (122px main + 88px coins) with stat-best hidden. Cells assert:\r\n// 1 = main card on the left row (its left edge at the bar's left padding),\r\n// 2 = coins card beside main (same row, right of main),\r\n// 3 = score strong visible (non-zero box), 4 = distance small present.\r\nglobalThis.__case = 'hud-topbar-row';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  const hud = document.getElementById('hud');\r\n  const stats = hud.querySelector('.hud-stats');\r\n  const main = hud.querySelector('.stat-main');\r\n  const coinsEl = hud.querySelectorAll('.stat')[1];\r\n  const score = document.getElementById('score');\r\n  const dist = document.getElementById('distance');\r\n  const checks = [];\r\n  const check = (name, pass) => checks.push([name, !!pass]);\r\n  const hr = hud.getBoundingClientRect();\r\n  const mr = main.getBoundingClientRect();\r\n  const cr = coinsEl.getBoundingClientRect();\r\n  const sr = score.getBoundingClientRect();\r\n  const dr = dist.getBoundingClientRect();\r\n  check('1 main at left pad', Math.abs(mr.left - (hr.left + 22)) < 2 && mr.top >= hr.top);\r\n  check('2 coins beside main', cr.left >= mr.right - 1 && Math.abs(cr.top - mr.top) < 2);\r\n  check('3 score visible', sr.width > 0 && sr.height > 0);\r\n  check('4 distance present', dr.width > 0 && dr.height > 0 && dist.textContent.length > 0);\r\n  for (let i = 0; i < checks.length; i++) {\r\n    const [name, pass] = checks[i];\r\n    const cell = document.createElement('div');\r\n    cell.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n    cell.textContent = String(i + 1);\r\n    cell.title = name;\r\n    cells.appendChild(cell);\r\n  }\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "escape-immediate-stop",
+      "number": 173,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 11,
+      "maxDelta": 0.02,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/escape-immediate-stop/reference.png?v=47e0a2f290",
+        "typora": "data/escape-immediate-stop/typora.png?v=4dff97cd7a",
+        "typoraDiff": "data/escape-immediate-stop/typora-diff.png?v=db66053450"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · escape-immediate-stop (#173 PAT-35)</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"cells\"></div>\r\n<div id=\"stage\">\r\n  <div id=\"panel\">PAUSED</div>\r\n  <div id=\"btns\"><span id=\"resume\">resume</span><span id=\"noop\">noop</span></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* #173 PAT-35: same-target listeners, first resumes and calls\r\n   stopImmediatePropagation; later listeners must NOT run. Original\r\n   Chrome honors it; adapted dispatchTo loops without checking the\r\n   immediate-stop flag, so a later toggle listener flips back to paused. */\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 16px/1.4 sans-serif; }\r\n#cells { display: flex; gap: 12px; padding: 12px; }\r\n.cell { width: 80px; height: 120px; display: grid; place-items: center; font: 700 32px sans-serif; color: #0b0f14; }\r\n.cell.ok { background: #2fbf71; }\r\n.cell.bad { background: #e04343; }\r\n#stage { margin: 12px; padding: 12px; background: #121a2a; }\r\n#panel { width: 200px; height: 64px; display: grid; place-items: center; background: #2d6cdf; color: #fff; border-radius: 8px; }\r\n#panel.paused { background: #b91c1c; }\r\n#panel.running { background: #2fbf71; color: #06281a; }\r\n#btns span { display: inline-block; margin: 10px 8px 0 0; padding: 6px 12px; background: #1b2a44; border-radius: 6px; }\r\n",
+        "js": "// conformance case: escape-immediate-stop (#173 PAT-35)\r\n// Two Escape handlers on the same target (document): the first resumes\r\n// and calls stopImmediatePropagation; the second must never run.\r\n// 1 = first handler ran (resume), 2 = second handler suppressed,\r\n// 3 = panel ends RUNNING (resume not undone), 4 = plain-object event form\r\n// (platform dispatch literal) also honors immediate stop.\r\nglobalThis.__case = 'escape-immediate-stop';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  const panel = document.getElementById('panel');\r\n  const checks = [];\r\n  const check = (name, pass) => checks.push([name, !!pass]);\r\n  let firstRan = 0;\r\n  let secondRan = 0;\r\n  const onFirst = (e) => {\r\n    if (e.key !== 'Escape') return;\r\n    firstRan++;\r\n    panel.className = 'running';\r\n    panel.textContent = 'RUNNING';\r\n    e.stopImmediatePropagation();\r\n  };\r\n  const onSecond = (e) => {\r\n    if (e.key !== 'Escape') return;\r\n    secondRan++;\r\n    panel.className = 'paused';\r\n    panel.textContent = 'PAUSED';\r\n  };\r\n  document.addEventListener('keydown', onFirst);\r\n  document.addEventListener('keydown', onSecond);\r\n  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));\r\n  document.removeEventListener('keydown', onFirst);\r\n  document.removeEventListener('keydown', onSecond);\r\n  check('1 first resumed', firstRan === 1);\r\n  check('2 second suppressed', secondRan === 0);\r\n  check('3 panel running', panel.className === 'running');\r\n  // 4: platform form -- plain object literal dispatched on document.\r\n  panel.className = 'paused';\r\n  panel.textContent = 'PAUSED';\r\n  firstRan = 0; secondRan = 0;\r\n  document.addEventListener('keydown', onFirst);\r\n  document.addEventListener('keydown', onSecond);\r\n  const plainEv = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true });\r\n  Object.defineProperty(plainEv, 'stopImmediatePropagation', { value: function () { this.propagationStopped = true; } });\r\n  document.dispatchEvent(plainEv);\r\n  document.removeEventListener('keydown', onFirst);\r\n  document.removeEventListener('keydown', onSecond);\r\n  check('4 plain-object suppressed', secondRan === 0 && panel.className === 'running');\r\n  for (let i = 0; i < checks.length; i++) {\r\n    const cell = document.createElement('div');\r\n    cell.className = 'cell ' + (checks[i][1] ? 'ok' : 'bad');\r\n    cell.textContent = String(i + 1);\r\n    cell.title = checks[i][0];\r\n    cells.appendChild(cell);\r\n  }\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "document-contains-map",
+      "number": 174,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/document-contains-map/reference.png?v=76c3bf3399",
+        "typora": "data/document-contains-map/typora.png?v=b500d7099d",
+        "typoraDiff": "data/document-contains-map/typora-diff.png?v=e86004e867"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · document-contains-map (#174 PAT-36)</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"cells\"></div>\r\n<div id=\"stage\"><div id=\"host\"><div id=\"leaf\">leaf</div></div></div>\r\n</body>\r\n</html>\r\n",
+        "css": "/* #174 PAT-36: document.contains(node) must return boolean.\r\n   Original Chrome: true for attached, false for detached/null.\r\n   Adapted strict-dom adapter lacks the mapping and throws\r\n   '[strict-dom] document.contains is not mapped by the adapter'. */\r\nbody { margin: 0; background: #0b0f14; color: #e6edf3; font: 16px/1.4 sans-serif; }\r\n#cells { display: flex; gap: 12px; padding: 12px; }\r\n.cell { width: 80px; height: 120px; display: grid; place-items: center; font: 700 32px sans-serif; color: #0b0f14; }\r\n.cell.ok { background: #2fbf71; }\r\n.cell.bad { background: #e04343; }\r\n#stage { margin: 12px; padding: 12px; background: #121a2a; }\r\n#host { padding: 12px; background: #1b2a44; }\r\n#leaf { width: 120px; height: 48px; display: grid; place-items: center; background: #2d6cdf; color: #fff; }\r\n",
+        "js": "// conformance case: document-contains-map (#174 PAT-36)\r\n// document.contains must return a boolean (attached=true, detached=false,\r\n// null=false) without throwing. 1 = attached true, 2 = detached false,\r\n// 3 = null false, 4 = no throw (error captured separately).\r\nglobalThis.__case = 'document-contains-map';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  const leaf = document.getElementById('leaf');\r\n  const checks = [];\r\n  const check = (name, pass) => checks.push([name, !!pass]);\r\n  let threw = false;\r\n  let r1, r2, r3;\r\n  try { r1 = document.contains(leaf); } catch (e) { threw = true; }\r\n  try {\r\n    const tmp = document.createElement('div');\r\n    r2 = document.contains(tmp);\r\n  } catch (e) { threw = true; }\r\n  try { r3 = document.contains(null); } catch (e) { threw = true; }\r\n  check('1 attached true', r1 === true);\r\n  check('2 detached false', r2 === false);\r\n  check('3 null false', r3 === false);\r\n  check('4 no throw', !threw);\r\n  for (let i = 0; i < checks.length; i++) {\r\n    const cell = document.createElement('div');\r\n    cell.className = 'cell ' + (checks[i][1] ? 'ok' : 'bad');\r\n    cell.textContent = String(i + 1);\r\n    cell.title = checks[i][0];\r\n    cells.appendChild(cell);\r\n  }\r\n})();\r\n"
       }
     }
   ]
