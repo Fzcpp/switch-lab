@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:58:28.039Z",
+  "updatedAt": "2026-12-22T07:31:21.609Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 172,
-  "total": 175,
+  "passed": 179,
+  "total": 183,
   "cases": [
     {
       "id": "absolute-inset",
@@ -4377,6 +4377,206 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · async-img-assign-callback</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<!-- #189 pending 三格：A 静态 HTML 直写 data URL 的 img；B 运行时脚本直赋值同一 data URL 到新 img.src；C 赋值登记在 DOMContentLoaded 处理器内（menu.js:37 同款）。准入以浏览器构建页同口径为准，harness 仅子集参考，详见 README 分层标注。 -->\r\n<div id=\"stage\">\r\n  <div class=\"row\">\r\n    <div class=\"shot\" id=\"shot-a\"><img class=\"shot-img\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAuklEQVR4AezSsQ2DMBAF0BN1hnCRNlGaTMAcbEDBAnTsQYFEzSosAAMwhJGL0/X3r7DER/qym4/Oz27y3ObIfPozR6aRyj8OiF4QBSmICqB9vkEKogJon2+QgqgA2ucbrEbwNexScix/KUEH0379V/xLX4mInljXKSWJSP2CemJ0fW+dlKzjJSXo/7T/HEE9cfQaJBg9lv2PA5qFb0dBn5u1KGgWvh0FfW7WoqBZ+HYU9LlZi4Jm4dvdAAAA//8HL7GaAAAABklEQVQDAM3AjkUAXMsvAAAAAElFTkSuQmCC\" alt=\"\"></div>\r\n    <div class=\"shot\" id=\"shot-b\"></div>\r\n    <div class=\"shot\" id=\"shot-c\"></div>\r\n  </div>\r\n  <div id=\"cells\" class=\"cells\"></div>\r\n</div>\r\n</body>\r\n</html>\r\n",
         "css": "/* #189 三格：80x80 承载绘制面，状态格承载属性/解码断言。 */\r\nbody { margin: 0; padding: 16px; background: #0b0f14; color: #e6edf3; font: 16px/24px sans-serif; }\r\n.row { display: flex; gap: 10px; }\r\n.shot { width: 80px; height: 80px; background: #16202b; }\r\n.shot-img { display: block; width: 80px; height: 80px; }\r\n.cells { display: flex; gap: 4px; margin-top: 16px; }\r\n.cell { width: 100px; height: 120px; background: #2fbf71; }\r\n.cell.bad { background: #e04343; }\r\n",
         "js": "// conformance case: async-img-assign-callback (#189 pending, 三格形态)\r\n// A 格：静态 HTML 直写 data URL 的 img（index.html 内，脚本不写）。\r\n// B 格：运行时脚本赋值同一 data URL 到新 img.src（脚本直赋值）。\r\n// C 格：赋值登记在 DOMContentLoaded 处理器内（games/boxhead ui/menu.js:37 同款模式）。\r\n// 三格以绘制面（paint/blob 门）与盒尺寸判定，另附格子断言（属性已写、图片已解码）。\r\n// 真实面：Boxhead 缩略图三处 await 后赋值（menu.js:47,65、hud.js:68）在 Typora 臂从未触发\r\n//（876c22a 三时点实测，probe-boxhead-cluesB-oneneedle.md）；C 格考 DOMContentLoaded 时序面。\r\n// 准入：浏览器构建页同口径实测为准（README 分层证据），harness 双门仅子集参考——\r\n// runtime/conformance 管线在原生 DOM 上采样、从不经 shim 生命周期，DOMContentLoaded 在原生页必触发，\r\n// harness 恒绿无牙、不得冒称真实页通过（对照 #188 同类教训）。\r\nglobalThis.__case = 'async-img-assign-callback';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n\r\n  function makeSource() {\r\n    const c = document.createElement('canvas');\r\n    c.width = 40; c.height = 40;\r\n    const x = c.getContext('2d');\r\n    x.fillStyle = '#ff9f43'; x.fillRect(0, 0, 20, 20);\r\n    x.fillStyle = '#2d6cdf'; x.fillRect(20, 0, 20, 20);\r\n    x.fillStyle = '#2fbf71'; x.fillRect(0, 20, 20, 20);\r\n    x.fillStyle = '#b18cff'; x.fillRect(20, 20, 20, 20);\r\n    x.fillStyle = '#0b0f14'; x.fillRect(18, 18, 4, 4);\r\n    return c.toDataURL('image/png');\r\n  }\r\n\r\n  function cell(name, pass) {\r\n    const el = document.createElement('div');\r\n    el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n    el.title = name;\r\n    cells.appendChild(el);\r\n  }\r\n\r\n  const url = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAuklEQVR4AezSsQ2DMBAF0BN1hnCRNlGaTMAcbEDBAnTsQYFEzSosAAMwhJGL0/X3r7DER/qym4/Oz27y3ObIfPozR6aRyj8OiF4QBSmICqB9vkEKogJon2+QgqgA2ucbrEbwNexScix/KUEH0379V/xLX4mInljXKSWJSP2CemJ0fW+dlKzjJSXo/7T/HEE9cfQaJBg9lv2PA5qFb0dBn5u1KGgWvh0FfW7WoqBZ+HYU9LlZi4Jm4dvdAAAA//8HL7GaAAAABklEQVQDAM3AjkUAXMsvAAAAAElFTkSuQmCC';\r\n\r\n  // B 格：脚本直赋值（同步定帧）。\r\n  const imgB = document.createElement('img');\r\n  imgB.className = 'shot-img';\r\n  imgB.src = url;\r\n  document.getElementById('shot-b').appendChild(imgB);\r\n\r\n  // C 格：赋值登记在 DOMContentLoaded 处理器内（menu.js:37 同款）。\r\n  const imgC = document.createElement('img');\r\n  imgC.className = 'shot-img';\r\n  document.getElementById('shot-c').appendChild(imgC);\r\n  let cFired = false;\r\n  document.addEventListener('DOMContentLoaded', function () {\r\n    cFired = true;\r\n    imgC.src = url;\r\n  });\r\n\r\n  // A 格 img 由静态 HTML 直写，脚本只读回其状态。\r\n  const imgA = document.querySelector('#shot-a img');\r\n\r\n  let decodeDone = false;\r\n  function paintCells() {\r\n    if (decodeDone) return;\r\n    decodeDone = true;\r\n    cell('A static-src',\r\n      !!imgA && imgA.getAttribute('src') === url && imgA.complete === true && imgA.naturalWidth === 40);\r\n    cell('B direct-assign',\r\n      imgB.getAttribute('src') === url && imgB.complete === true && imgB.naturalWidth === 40);\r\n    cell('C domcontentloaded',\r\n      cFired && imgC.getAttribute('src') === url && imgC.complete === true && imgC.naturalWidth === 40);\r\n  }\r\n  // 以 decode() 全成为准定格（属性同步写；解码成后 complete/natural 读回面与原生对齐）。\r\n  // 超时兜底 1500ms 仍置格（构建页 shim 无 decode 时由超时复核，格子据实红）。\r\n  Promise.allSettled([\r\n    imgA && imgA.decode ? imgA.decode() : Promise.resolve(),\r\n    imgB.decode ? imgB.decode() : Promise.resolve(),\r\n    imgC.decode ? imgC.decode() : Promise.resolve()\r\n  ]).then(paintCells, paintCells);\r\n  setTimeout(paintCells, 1500);  \r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-text-mutate-revert",
+      "number": 190,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-text-mutate-revert/reference.png?v=39dfdaf012",
+        "typora": "data/v2-text-mutate-revert/typora.png?v=6065878f8b",
+        "typoraDiff": "data/v2-text-mutate-revert/typora-diff.png?v=ad3b984b08"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-text-mutate-revert</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\"><div class=\"box\" id=\"t\">短</div><div class=\"box\" id=\"sib\">兄弟保持</div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n.gone { display:none; }\r\n",
+        "js": "// conformance case: v2-text-mutate-revert\r\nglobalThis.__case = 'v2-text-mutate-revert';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const t = document.getElementById('t');\r\n  const w0 = t.offsetWidth;\r\n  t.textContent = '深层叶文本变长变长变长继续变长';\r\n  const w1 = t.offsetWidth;\r\n  t.textContent = '短';\r\n  const w2 = t.offsetWidth;\r\n  settle([\r\n    ['revert-width', t.textContent === '短' && w2 === w0],\r\n    ['mutate-grew', w1 >= w0],\r\n    ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-style-mutate-revert",
+      "number": 191,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-style-mutate-revert/reference.png?v=475eface5f",
+        "typora": "data/v2-style-mutate-revert/typora.png?v=67710ab3bd",
+        "typoraDiff": "data/v2-style-mutate-revert/typora-diff.png?v=eff916e5d5"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-style-mutate-revert</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"anc\"><div id=\"leaf\">样式叶</div></div><div class=\"box\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n.gone { display:none; }\r\n",
+        "js": "// conformance case: v2-style-mutate-revert\r\nglobalThis.__case = 'v2-style-mutate-revert';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const anc = document.getElementById('anc');\r\n  const before = anc.offsetHeight;\r\n  anc.classList.add('tall'); anc.style.fontSize = '24px';\r\n  const mid = anc.offsetHeight;\r\n  anc.classList.remove('tall'); anc.style.fontSize = '';\r\n  const after = anc.offsetHeight;\r\n  settle([\r\n    ['revert-height', after === before],\r\n    ['mutate-grew', mid > before],\r\n    ['font-revert', getComputedStyle(anc).fontSize !== '24px']\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-structure-mutate-revert",
+      "number": 192,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-structure-mutate-revert/reference.png?v=4b12e5df31",
+        "typora": "data/v2-structure-mutate-revert/typora.png?v=e815d6d50a",
+        "typoraDiff": "data/v2-structure-mutate-revert/typora-diff.png?v=451b8771a8"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-structure-mutate-revert</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"host\"><div class=\"item\" id=\"n1\">一</div><div class=\"item\" id=\"n2\">二</div><div class=\"item\" id=\"n3\">三</div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n.gone { display:none; }\r\n",
+        "js": "// conformance case: v2-structure-mutate-revert\r\nglobalThis.__case = 'v2-structure-mutate-revert';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const host = document.getElementById('host');\r\n  const mid = document.createElement('div'); mid.className = 'item'; mid.id = 'mid'; mid.textContent = '中插';\r\n  const before = host.children.length;\r\n  host.insertBefore(mid, host.children[1]);\r\n  const midCount = host.children.length;\r\n  mid.remove();\r\n  const after = host.children.length;\r\n  settle([\r\n    ['revert-count', after === before && before === 3],\r\n    ['mutate-added', midCount === 4],\r\n    ['order-keep', host.children[0].id === 'n1' && host.children[1].id === 'n2' && host.children[2].id === 'n3']\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-subtree-width-toggle",
+      "number": 193,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-subtree-width-toggle/reference.png?v=334b1e5b8e",
+        "typora": "data/v2-subtree-width-toggle/typora.png?v=dda3ad0618",
+        "typoraDiff": "data/v2-subtree-width-toggle/typora-diff.png?v=22eb9b2c6a"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-subtree-width-toggle</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\"><div class=\"box\" id=\"t\">宽窄交替文本将换行</div><div class=\"box\" id=\"sib\">兄弟保持</div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n.gone { display:none; }\r\n",
+        "js": "// conformance case: v2-subtree-width-toggle\r\nglobalThis.__case = 'v2-subtree-width-toggle';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const t = document.getElementById('t');\r\n  t.classList.add('wide'); const wWide = t.offsetWidth; const hWide = t.offsetHeight;\r\n  t.classList.remove('wide'); t.classList.add('narrow'); const wNarrow = t.offsetWidth; const hNarrow = t.offsetHeight;\r\n  t.classList.remove('narrow'); t.classList.add('wide');\r\n  const backW = t.offsetWidth; const backH = t.offsetHeight;\r\n  settle([\r\n    ['back-to-wide', backW === wWide && backH === hWide],\r\n    ['narrow-differs', wNarrow !== wWide],\r\n    ['wide-width', wWide === 320]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-template-constraint-boundary",
+      "number": 194,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-template-constraint-boundary/reference.png?v=125d3df033",
+        "typora": "data/v2-template-constraint-boundary/typora.png?v=932b4b7065",
+        "typoraDiff": "data/v2-template-constraint-boundary/typora-diff.png?v=88ca3d41af"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-template-constraint-boundary</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\"><div class=\"box wide\" id=\"a\">模板边界甲</div><div class=\"box narrow\" id=\"b\">模板边界甲</div><div class=\"box wide\" id=\"c\">模板边界甲</div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n/* 模板例专用：固定约束宽并禁止 flex 收缩，使三盒同/异约束可区分。 */\r\n.wide { width:250px; }\r\n.narrow { width:100px; }\r\n.row > .box { flex:none; }\r\n.gone { display:none; }\r\n",
+        "js": "// conformance case: v2-template-constraint-boundary\r\nglobalThis.__case = 'v2-template-constraint-boundary';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const a = document.getElementById('a'); const b = document.getElementById('b'); const c = document.getElementById('c');\r\n  settle([\r\n    ['wide-eq', a.offsetWidth === c.offsetWidth && a.offsetWidth === 270],\r\n    ['narrow-diff', b.offsetWidth === 120 && b.offsetWidth !== a.offsetWidth],\r\n    ['height-stable', a.offsetHeight === c.offsetHeight]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-pseudo-content-toggle",
+      "number": 195,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-pseudo-content-toggle/reference.png?v=168e82a6f7",
+        "typora": "data/v2-pseudo-content-toggle/typora.png?v=27242a61c4",
+        "typoraDiff": "data/v2-pseudo-content-toggle/typora-diff.png?v=1f6338dff1"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-pseudo-content-toggle</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"host\">宿主文本</div><div class=\"box\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.cells { display:flex; gap:4px; margin-top:16px; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.pseudo-on::before { content:\"伪元素行\"; display:block; background:#2d6cdf; padding:4px; }\r\n",
+        "js": "// conformance case: v2-pseudo-content-toggle\r\nglobalThis.__case = 'v2-pseudo-content-toggle';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const host = document.getElementById('host');\r\n  const h0 = host.offsetHeight;\r\n  host.classList.add('pseudo-on');\r\n  const h1 = host.offsetHeight;\r\n  host.classList.remove('pseudo-on');\r\n  const h2 = host.offsetHeight;\r\n  settle([\r\n    ['revert-height', h2 === h0],\r\n    ['pseudo-text', getComputedStyle(host, '::before').content !== 'none' && getComputedStyle(host, '::before').content !== 'normal'],\r\n    ['host-text', host.textContent === '宿主文本']\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-flex-reorder-revert",
+      "number": 196,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-flex-reorder-revert/reference.png?v=3215c847b2",
+        "typora": "data/v2-flex-reorder-revert/typora.png?v=2cb9046154",
+        "typoraDiff": "data/v2-flex-reorder-revert/typora-diff.png?v=7a97de7f1f"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-flex-reorder-revert</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\" id=\"flex\"><div class=\"item\" id=\"f1\">甲</div><div class=\"item\" id=\"f2\">乙</div><div class=\"item\" id=\"f3\">丙</div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n.gone { display:none; }\r\n",
+        "js": "// conformance case: v2-flex-reorder-revert\r\nglobalThis.__case = 'v2-flex-reorder-revert';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const flex = document.getElementById('flex');\r\n  const order0 = [...flex.children].map(e => e.id);\r\n  flex.appendChild(flex.children[0]);\r\n  const order1 = [...flex.children].map(e => e.id);\r\n  flex.insertBefore(flex.children[2], flex.children[0]);\r\n  const order2 = [...flex.children].map(e => e.id);\r\n  settle([\r\n    ['revert-order', JSON.stringify(order2) === JSON.stringify(order0)],\r\n    ['moved', order1[2] === 'f1'],\r\n    ['count-keep', flex.children.length === 3]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-timer-settext-sequence",
+      "number": 197,
+      "pass": false,
+      "reason": "paint+blob+ink-mass+rects+text+structure",
+      "paint": 0.0723,
+      "blob": 11564,
+      "ink": 0,
+      "rects": 2,
+      "compared": 4,
+      "maxDelta": 120,
+      "text": 1,
+      "onlyReference": 3,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-timer-settext-sequence/reference.png?v=ebffa6b98f",
+        "typora": "data/v2-timer-settext-sequence/typora.png?v=e92ca15ac2",
+        "typoraDiff": "data/v2-timer-settext-sequence/typora-diff.png?v=0474dff64d"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-timer-settext-sequence</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"counter\">0</div><div class=\"box\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n.gone { display:none; }\r\n",
+        "js": "// conformance case: v2-timer-settext-sequence\r\nglobalThis.__case = 'v2-timer-settext-sequence';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const c = document.getElementById('counter');\r\n  let n = 0;\r\n  const id = setInterval(function () {\r\n    n += 1; c.textContent = String(n);\r\n    if (n >= 10) { clearInterval(id);\r\n      settle([\r\n        ['final-ten', c.textContent === '10'],\r\n        ['monotonic-end', n === 10],\r\n        ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n      ]);\r\n    }\r\n  }, 16);\r\n})();\r\n"
       }
     }
   ]
