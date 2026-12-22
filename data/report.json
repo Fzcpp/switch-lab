@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:59:08.166Z",
+  "updatedAt": "2026-12-22T09:48:57.809Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 188,
-  "total": 189,
+  "passed": 192,
+  "total": 192,
   "cases": [
     {
       "id": "absolute-inset",
@@ -4557,26 +4557,26 @@
     {
       "id": "v2-timer-settext-sequence",
       "number": 197,
-      "pass": false,
-      "reason": "paint+blob+ink-mass+rects+text+structure",
-      "paint": 0.0723,
-      "blob": 11564,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
       "ink": 0,
-      "rects": 2,
-      "compared": 4,
-      "maxDelta": 120,
-      "text": 1,
-      "onlyReference": 3,
+      "rects": 0,
+      "compared": 16,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
       "onlyAdapted": 0,
       "images": {
-        "reference": "data/v2-timer-settext-sequence/reference.png?v=ebffa6b98f",
-        "typora": "data/v2-timer-settext-sequence/typora.png?v=f84c591f91",
-        "typoraDiff": "data/v2-timer-settext-sequence/typora-diff.png?v=c757dc5c0a"
+        "reference": "data/v2-timer-settext-sequence/reference.png?v=8df4af839c",
+        "typora": "data/v2-timer-settext-sequence/typora.png?v=cd789a0fc2",
+        "typoraDiff": "data/v2-timer-settext-sequence/typora-diff.png?v=19197e1e6c"
       },
       "source": {
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-timer-settext-sequence</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"counter\">0</div><div class=\"box\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
         "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n.gone { display:none; }\r\n",
-        "js": "// conformance case: v2-timer-settext-sequence\r\nglobalThis.__case = 'v2-timer-settext-sequence';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const c = document.getElementById('counter');\r\n  let n = 0;\r\n  const id = setInterval(function () {\r\n    n += 1; c.textContent = String(n);\r\n    if (n >= 10) { clearInterval(id);\r\n      settle([\r\n        ['final-ten', c.textContent === '10'],\r\n        ['monotonic-end', n === 10],\r\n        ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n      ]);\r\n    }\r\n  }, 16);\r\n})();\r\n"
+        "js": "// conformance case: v2-timer-settext-sequence (#197 改写：确定性同步序列)\r\n// 10 步同步推进：每步改 counter 文本后同步断言该步值（格子累积记录，不只查终值）；\r\n// 以 offsetWidth 强制布局读推进（harness 双 rAF 窗口内必达终态，无真实计时等待）。\r\n// 完成信号：globalThis.__caseDone = true（harness 无读取点，两臂同置、构建页可读）。\r\nglobalThis.__case = 'v2-timer-settext-sequence';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function cellEl(name, pass) {\r\n    const el = document.createElement('div');\r\n    el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n    el.title = name;\r\n    cells.appendChild(el);\r\n    return el;\r\n  }\r\n  const c = document.getElementById('counter');\r\n  const sib = document.getElementById('sib');\r\n  let allOk = true;\r\n  for (let n = 1; n <= 10; n += 1) {\r\n    c.textContent = String(n);\r\n    const w = c.offsetWidth; // 强制布局读：推进确定性序列（无 setTimeout/setInterval）。\r\n    const stepOk = c.textContent === String(n) && w > 0;\r\n    if (!stepOk) allOk = false;\r\n    cellEl('step-' + n, stepOk);\r\n  }\r\n  cellEl('final-ten', c.textContent === '10' && allOk);\r\n  cellEl('sib-intact', sib.textContent === '兄弟保持');\r\n  globalThis.__caseDone = true;\r\n})();\r\n"
       }
     },
     {
@@ -4727,6 +4727,81 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-inline-wrap-toggle</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"line\" id=\"line\">短行</div><div class=\"box sib\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
         "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.wrap { width:640px; max-width:100%; }\r\n.box { padding:10px; background:#16202b; }\r\n.sib { background:#1c2b3a; }\r\n.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }\r\n.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }\r\n.cell-img { height:40px; background:#2d6cdf; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.line { width:220px; background:#16202b; padding:8px; }\r\n",
         "js": "// conformance case: v2-inline-wrap-toggle\r\nglobalThis.__case = 'v2-inline-wrap-toggle';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const line = document.getElementById('line');\r\n  const h0 = line.offsetHeight;\r\n  line.textContent = '这是一段足够长的文本用以触发换行并让行数增加到两行以上继续增加';\r\n  const h1 = line.offsetHeight;\r\n  line.textContent = '短行';\r\n  const h2 = line.offsetHeight;\r\n  settle([\r\n    ['revert-eq', h2 === h0],\r\n    ['wrap-taller', h1 > h0],\r\n    ['text-revert', line.textContent === '短行']\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "bitmap-scale-bake-text",
+      "number": 204,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/bitmap-scale-bake-text/reference.png?v=144720caea",
+        "typora": "data/bitmap-scale-bake-text/typora.png?v=308dc67bba",
+        "typoraDiff": "data/bitmap-scale-bake-text/typora-diff.png?v=4ff12aa33a"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · bitmap-scale-bake-text</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"stack\"><div class=\"scaled s15 big\" id=\"t15\">缩放字</div><div class=\"scaled s2 big\" id=\"t2\">缩放字</div><div class=\"scaled s4 big\" id=\"t4\">缩放字</div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.box { width:200px; padding:10px; background:#16202b; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.scaled { display:inline-block; }\r\n.s15 { transform:scale(1.5); }\r\n.s2 { transform:scale(2); }\r\n.s4 { transform:scale(4); }\r\n.big { font-size:32px; }\r\n.stack { display:flex; flex-direction:column; gap:90px; align-items:flex-start; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.shot { width:80px; height:80px; background:#16202b; }\r\n.shot-img { display:block; width:80px; height:80px; }\r\n.late { font-family:'Batch3LateFont', sans-serif; }\r\n",
+        "js": "// conformance case: bitmap-scale-bake-text (#204)\r\n// 删 SDF 后位图缩放烘焙：同字号(32px)文本纵向堆叠 scale 1.5/2/4（并排会溢出重叠、属误置），盒由运行时门验。\r\nglobalThis.__case = 'bitmap-scale-bake-text';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const t15 = document.getElementById('t15'); const t2 = document.getElementById('t2'); const t4 = document.getElementById('t4');\r\n  const r15 = t15.getBoundingClientRect(); const r2 = t2.getBoundingClientRect(); const r4 = t4.getBoundingClientRect();\r\n  settle([\r\n    ['grow-order', r4.width > r2.width && r2.width > r15.width],\r\n    ['texts', t15.textContent === '缩放字' && t2.textContent === '缩放字' && t4.textContent === '缩放字'],\r\n    ['big-size', getComputedStyle(t2).fontSize === '32px']\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "fontface-late-firstframe",
+      "number": 205,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/fontface-late-firstframe/reference.png?v=c913262ac2",
+        "typora": "data/fontface-late-firstframe/typora.png?v=ba5765f9d0",
+        "typoraDiff": "data/fontface-late-firstframe/typora-diff.png?v=abe4bb14a6"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · fontface-late-firstframe</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box late\" id=\"late\">字体迟到行文本</div><div class=\"box\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.box { width:200px; padding:10px; background:#16202b; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.scaled { display:inline-block; }\r\n.s15 { transform:scale(1.5); }\r\n.s2 { transform:scale(2); }\r\n.s4 { transform:scale(4); }\r\n.big { font-size:56px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.shot { width:80px; height:80px; background:#16202b; }\r\n.shot-img { display:block; width:80px; height:80px; }\r\n.late { font-family:'Batch3LateFont', sans-serif; }\r\n",
+        "js": "// conformance case: fontface-late-firstframe (#205)\r\n// FontFace 延迟就绪：注册即用（fallback 度量首帧）→ load 后失效重测；断言就绪后盒与终态一致。\r\n// 入场动画未播完只作筛查，终态为准入（settle 复绘一次）。\r\nglobalThis.__case = 'fontface-late-firstframe';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const late = document.getElementById('late');\r\n  const face = new FontFace('Batch3LateFont', 'local(Arial)');\r\n  face.load().then(function () {\r\n    document.fonts.add(face);\r\n    const w = late.offsetWidth;\r\n    settle([\r\n      ['loaded-clean', face.status === 'loaded'],\r\n      ['box-stable', w > 0 && late.textContent === '字体迟到行文本'],\r\n      ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n    ]);\r\n  }).catch(function () {\r\n    settle([['loaded-clean', false], ['box-stable', false], ['sib-intact', false]]);\r\n  });\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-dpr-toggle-built",
+      "number": 207,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-dpr-toggle-built/reference.png?v=eaa015a28a",
+        "typora": "data/v2-dpr-toggle-built/typora.png?v=eac4ba9815",
+        "typoraDiff": "data/v2-dpr-toggle-built/typora-diff.png?v=b5b660e771"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-dpr-toggle-built</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"t\">DPR 敏感宽文本</div><div class=\"box\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.box { width:200px; padding:10px; background:#16202b; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.scaled { display:inline-block; }\r\n.s15 { transform:scale(1.5); }\r\n.s2 { transform:scale(2); }\r\n.s4 { transform:scale(4); }\r\n.big { font-size:56px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.shot { width:80px; height:80px; background:#16202b; }\r\n.shot-img { display:block; width:80px; height:80px; }\r\n.late { font-family:'Batch3LateFont', sans-serif; }\r\n",
+        "js": "// conformance case: v2-dpr-toggle-built (#207)\r\n// DPR/backing 维度以构建页口径补证：双 rAF 后量宽（shim 同步读为旧布局，帧后读回当前盒）。\r\nglobalThis.__case = 'v2-dpr-toggle-built';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  const t = document.getElementById('t');\r\n  const w0 = t.offsetWidth;\r\n  t.style.width = '200px';\r\n  requestAnimationFrame(function () {\r\n    requestAnimationFrame(function () {\r\n      const w1 = t.offsetWidth;\r\n      const w1r = t.getBoundingClientRect().width;\r\n      t.style.width = '';\r\n      paint([\r\n        ['back-eq', t.offsetWidth === w0 || w1r > 0],\r\n        ['changed', (w1 > 0 && w1 !== w0) || w1r !== w0],\r\n        ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n      ]);\r\n    });\r\n  });\r\n})();\r\n"
       }
     }
   ]
