@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:26:35.128Z",
+  "updatedAt": "2026-12-22T08:59:08.166Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 182,
-  "total": 183,
+  "passed": 188,
+  "total": 189,
   "cases": [
     {
       "id": "absolute-inset",
@@ -4570,13 +4570,163 @@
       "onlyAdapted": 0,
       "images": {
         "reference": "data/v2-timer-settext-sequence/reference.png?v=ebffa6b98f",
-        "typora": "data/v2-timer-settext-sequence/typora.png?v=e92ca15ac2",
-        "typoraDiff": "data/v2-timer-settext-sequence/typora-diff.png?v=0474dff64d"
+        "typora": "data/v2-timer-settext-sequence/typora.png?v=f84c591f91",
+        "typoraDiff": "data/v2-timer-settext-sequence/typora-diff.png?v=c757dc5c0a"
       },
       "source": {
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-timer-settext-sequence</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"counter\">0</div><div class=\"box\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
         "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.box { width:160px; padding:10px; background:#16202b; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.hidden { display:none; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.item { padding:6px; background:#1c2b3a; }\r\n.gone { display:none; }\r\n",
         "js": "// conformance case: v2-timer-settext-sequence\r\nglobalThis.__case = 'v2-timer-settext-sequence';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) {\r\n    cells.innerHTML = '';\r\n    for (const [name, pass] of checks) {\r\n      const el = document.createElement('div');\r\n      el.className = 'cell ' + (pass ? 'ok' : 'bad');\r\n      el.title = name;\r\n      cells.appendChild(el);\r\n    }\r\n  }\r\n  function settle(checks) { paint(checks); setTimeout(function () { paint(checks); }, 120); }\r\n  const c = document.getElementById('counter');\r\n  let n = 0;\r\n  const id = setInterval(function () {\r\n    n += 1; c.textContent = String(n);\r\n    if (n >= 10) { clearInterval(id);\r\n      settle([\r\n        ['final-ten', c.textContent === '10'],\r\n        ['monotonic-end', n === 10],\r\n        ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n      ]);\r\n    }\r\n  }, 16);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-viewport-resize-toggle",
+      "number": 198,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-viewport-resize-toggle/reference.png?v=96e68f394e",
+        "typora": "data/v2-viewport-resize-toggle/typora.png?v=8c157b952f",
+        "typoraDiff": "data/v2-viewport-resize-toggle/typora-diff.png?v=405e004c4a"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-viewport-resize-toggle</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"wrap box\" id=\"vp\">视口宽度敏感文本将随容器宽变化换行</div><div class=\"box sib\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.wrap { width:640px; max-width:100%; }\r\n.box { padding:10px; background:#16202b; }\r\n.sib { background:#1c2b3a; }\r\n.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }\r\n.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }\r\n.cell-img { height:40px; background:#2d6cdf; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.line { width:220px; background:#16202b; padding:8px; }\r\n",
+        "js": "// conformance case: v2-viewport-resize-toggle\r\nglobalThis.__case = 'v2-viewport-resize-toggle';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const vp = document.getElementById('vp');\r\n  const w0 = vp.offsetWidth;\r\n  vp.style.width = '320px'; const wNarrow = vp.offsetWidth;\r\n  vp.style.width = '';\r\n  const wBack = vp.offsetWidth;\r\n  settle([\r\n    ['back-eq', wBack === w0],\r\n    ['narrow-diff', wNarrow !== w0 && wNarrow < w0],\r\n    ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-deltaguard-clean-frames",
+      "number": 199,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-deltaguard-clean-frames/reference.png?v=a5c21dd24e",
+        "typora": "data/v2-deltaguard-clean-frames/typora.png?v=325868f40e",
+        "typoraDiff": "data/v2-deltaguard-clean-frames/typora-diff.png?v=022e74b14f"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-deltaguard-clean-frames</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"t\">计数行</div><div class=\"box sib\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.wrap { width:640px; max-width:100%; }\r\n.box { padding:10px; background:#16202b; }\r\n.sib { background:#1c2b3a; }\r\n.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }\r\n.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }\r\n.cell-img { height:40px; background:#2d6cdf; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.line { width:220px; background:#16202b; padding:8px; }\r\n",
+        "js": "// conformance case: v2-deltaguard-clean-frames\r\nglobalThis.__case = 'v2-deltaguard-clean-frames';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const t = document.getElementById('t');\r\n  // 变-不变-变-不变 交错：回退后须与初始一致，无变化帧不得产生伪脏盒（以格子+盒高断言）。\r\n  const h0 = t.offsetHeight;\r\n  t.textContent = '计数行变长变长变长';\r\n  const h1 = t.offsetHeight;\r\n  t.textContent = '计数行';\r\n  const h2 = t.offsetHeight;\r\n  settle([\r\n    ['revert-eq', h2 === h0 && t.textContent === '计数行'],\r\n    ['mutate-diff', h1 >= h0],\r\n    ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-template-stats-boundary",
+      "number": 200,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-template-stats-boundary/reference.png?v=8a7aa872b6",
+        "typora": "data/v2-template-stats-boundary/typora.png?v=b7b66ec17e",
+        "typoraDiff": "data/v2-template-stats-boundary/typora-diff.png?v=782af42afc"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-template-stats-boundary</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box wide\" id=\"a\">模板直读甲</div><div class=\"box narrow\" id=\"b\">模板直读甲</div><div class=\"box wide\" id=\"c\">模板直读甲</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.wrap { width:640px; max-width:100%; }\r\n.box { padding:10px; background:#16202b; }\r\n.sib { background:#1c2b3a; }\r\n.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }\r\n.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }\r\n.cell-img { height:40px; background:#2d6cdf; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.line { width:220px; background:#16202b; padding:8px; }\r\n",
+        "js": "// conformance case: v2-template-stats-boundary\r\nglobalThis.__case = 'v2-template-stats-boundary';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const a = document.getElementById('a'); const b = document.getElementById('b'); const c = document.getElementById('c');\r\n  settle([\r\n    ['same-constraint-eq', a.offsetWidth === c.offsetWidth],\r\n    ['diff-constraint-ne', a.offsetWidth !== b.offsetWidth],\r\n    ['height-eq', a.offsetHeight === c.offsetHeight]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-shallow-sibling-isolation",
+      "number": 201,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 9,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-shallow-sibling-isolation/reference.png?v=a6883c55fd",
+        "typora": "data/v2-shallow-sibling-isolation/typora.png?v=5f7104eff0",
+        "typoraDiff": "data/v2-shallow-sibling-isolation/typora-diff.png?v=96e816644f"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-shallow-sibling-isolation</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"ancA\"><div id=\"leafA\">甲叶</div></div><div class=\"box sib\" id=\"sibB\"><div id=\"leafB\">乙叶兄弟</div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.wrap { width:640px; max-width:100%; }\r\n.box { padding:10px; background:#16202b; }\r\n.sib { background:#1c2b3a; }\r\n.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }\r\n.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }\r\n.cell-img { height:40px; background:#2d6cdf; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.line { width:220px; background:#16202b; padding:8px; }\r\n",
+        "js": "// conformance case: v2-shallow-sibling-isolation\r\nglobalThis.__case = 'v2-shallow-sibling-isolation';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const ancA = document.getElementById('ancA'); const sibB = document.getElementById('sibB'); const leafB = document.getElementById('leafB');\r\n  const b0 = sibB.offsetHeight; const lb0 = leafB.offsetHeight;\r\n  ancA.classList.add('tall');\r\n  const b1 = sibB.offsetHeight;\r\n  ancA.classList.remove('tall');\r\n  const b2 = sibB.offsetHeight;\r\n  settle([\r\n    ['sib-stable', b1 === b0 && b2 === b0],\r\n    ['leaf-stable', leafB.offsetHeight === lb0],\r\n    ['anc-revert', ancA.classList.contains('tall') === false]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-grid-columns-toggle",
+      "number": 202,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 12,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-grid-columns-toggle/reference.png?v=babfbeaa8e",
+        "typora": "data/v2-grid-columns-toggle/typora.png?v=babfbeaa8e",
+        "typoraDiff": "data/v2-grid-columns-toggle/typora-diff.png?v=b65ce21721"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-grid-columns-toggle</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"grid3\" id=\"grid\"><div class=\"cell-img\"></div><div class=\"cell-img\"></div><div class=\"cell-img\"></div><div class=\"cell-img\"></div><div class=\"cell-img\"></div><div class=\"cell-img\"></div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.wrap { width:640px; max-width:100%; }\r\n.box { padding:10px; background:#16202b; }\r\n.sib { background:#1c2b3a; }\r\n.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }\r\n.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }\r\n.cell-img { height:40px; background:#2d6cdf; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.line { width:220px; background:#16202b; padding:8px; }\r\n",
+        "js": "// conformance case: v2-grid-columns-toggle\r\nglobalThis.__case = 'v2-grid-columns-toggle';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const grid = document.getElementById('grid');\r\n  const w0 = grid.children[0].offsetWidth;\r\n  grid.classList.remove('grid3'); grid.classList.add('grid2');\r\n  const w2 = grid.children[0].offsetWidth;\r\n  grid.classList.remove('grid2'); grid.classList.add('grid3');\r\n  const wBack = grid.children[0].offsetWidth;\r\n  settle([\r\n    ['back-eq', wBack === w0],\r\n    ['two-col-wider', w2 > w0],\r\n    ['count-keep', grid.children.length === 6]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "v2-inline-wrap-toggle",
+      "number": 203,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 7,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/v2-inline-wrap-toggle/reference.png?v=2093953786",
+        "typora": "data/v2-inline-wrap-toggle/typora.png?v=7ba5e28438",
+        "typoraDiff": "data/v2-inline-wrap-toggle/typora-diff.png?v=749a82b069"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-inline-wrap-toggle</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"line\" id=\"line\">短行</div><div class=\"box sib\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.wrap { width:640px; max-width:100%; }\r\n.box { padding:10px; background:#16202b; }\r\n.sib { background:#1c2b3a; }\r\n.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }\r\n.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }\r\n.cell-img { height:40px; background:#2d6cdf; }\r\n.wide { width:300px; }\r\n.narrow { width:120px; }\r\n.tall { padding-top:28px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.line { width:220px; background:#16202b; padding:8px; }\r\n",
+        "js": "// conformance case: v2-inline-wrap-toggle\r\nglobalThis.__case = 'v2-inline-wrap-toggle';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const line = document.getElementById('line');\r\n  const h0 = line.offsetHeight;\r\n  line.textContent = '这是一段足够长的文本用以触发换行并让行数增加到两行以上继续增加';\r\n  const h1 = line.offsetHeight;\r\n  line.textContent = '短行';\r\n  const h2 = line.offsetHeight;\r\n  settle([\r\n    ['revert-eq', h2 === h0],\r\n    ['wrap-taller', h1 > h0],\r\n    ['text-revert', line.textContent === '短行']\r\n  ]);\r\n})();\r\n"
       }
     }
   ]
