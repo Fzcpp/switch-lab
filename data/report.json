@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:01:40.634Z",
+  "updatedAt": "2026-12-23T16:48:45.667Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 198,
-  "total": 198,
+  "passed": 199,
+  "total": 199,
   "cases": [
     {
       "id": "absolute-inset",
@@ -4952,6 +4952,31 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · grid-row-auto-shrink</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"lobby\" class=\"lobby\">\r\n  <div class=\"col col-stage\" id=\"stage\"></div>\r\n  <div class=\"col col-cast\" id=\"cast\"><div class=\"panel\" id=\"cast-p1\"></div><div class=\"panel info\" id=\"cast-p2\"></div></div>\r\n  <div class=\"col col-maps\" id=\"maps\"><div class=\"panel\" id=\"maps-p1\"></div></div>\r\n</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
         "css": "* { box-sizing:border-box; }\r\nbody { margin:0; font-size:13.5px; background:#111820; color:#edf5fa; }\r\n.cells { position:fixed; right:12px; bottom:12px; display:flex; gap:4px; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n#lobby { display:grid; grid-template-columns:1fr; grid-template-rows:minmax(9rem,1fr) auto auto; overflow-y:auto; padding:12px 14px; gap:14px; width:390px; height:632px; }\r\n.col { min-height:0; display:flex; flex-direction:column; justify-content:center; gap:11px; }\r\n.col-stage { grid-row:1; } .col-cast { grid-row:2; } .col-maps { grid-row:3; }\r\n.panel { flex:0 1 auto; }\r\n#cast-p1 { height:148px; } #cast-p2 { height:142px; } #maps-p1 { height:249px; }\r\n",
         "js": "// conformance case: grid-row-auto-shrink (#212 预留, pending)\r\n// 顶态只读断言：不改被测 Grid 几何，只画固定角落状态格。\r\n// 原版真值（本夹具 Chrome 实测）：轨道 144/218/218，maps 轨道 y=402（页坐标，含 body 顶 0）。\r\n// Typora 旧 wasm 错版：auto 行按内容 301/249 不收缩，maps y 远超 402 必 FAIL。\r\nglobalThis.__case = 'grid-row-auto-shrink';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  const stage = document.getElementById('stage');\r\n  const cast = document.getElementById('cast');\r\n  const maps = document.getElementById('maps');\r\n  if (!stage || !cast || !maps) { paint([['has-cols', false]]); return; }\r\n  const sh = stage.getBoundingClientRect().height;\r\n  const ch = cast.getBoundingClientRect().height;\r\n  const mh = maps.getBoundingClientRect().height;\r\n  const my = maps.getBoundingClientRect().top;\r\n  // cols 自身 rect 顶为轨道顶（col 为 grid 项 stretch），与轨道高一致。\r\n  paint([\r\n    ['auto-equal', Math.abs(ch - mh) <= 4],\r\n    ['auto-fit', ch >= 200 && ch <= 236],\r\n    ['maps-y-fit', Math.abs(my - 402) <= 4]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "mode-copy-wrap-width",
+      "number": 213,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 36,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/mode-copy-wrap-width/reference.png?v=be02929e6e",
+        "typora": "data/mode-copy-wrap-width/typora.png?v=c1115754a4",
+        "typoraDiff": "data/mode-copy-wrap-width/typora-diff.png?v=105e32dce1"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · mode-copy-wrap-width</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"mode-grid\" class=\"mode-grid\">\r\n  <button class=\"mode-card\" type=\"button\"><span class=\"mode-glyph\">∞</span><span class=\"mode-copy\"><b>标准</b><small>原地翻刀，攒满连击条得分翻倍</small></span></button>\r\n  <button class=\"mode-card\" type=\"button\"><span class=\"mode-glyph\">∞</span><span class=\"mode-copy\"><b>标准</b><small>原地翻刀，攒满连击条得分翻倍</small></span></button>\r\n  <button class=\"mode-card\" type=\"button\"><span class=\"mode-glyph\">∞</span><span class=\"mode-copy\"><b>标准</b><small>原地翻刀，攒满连击条得分翻倍</small></span></button>\r\n  <button class=\"mode-card\" type=\"button\"><span class=\"mode-glyph\">∞</span><span class=\"mode-copy\"><b>标准</b><small>原地翻刀，攒满连击条得分翻倍</small></span></button>\r\n</div>\r\n<div class=\"ladder\">\r\n  <div class=\"tier\" style=\"width:150px\"><span class=\"tier-small\">原地翻刀，攒满连击条得分翻倍</span></div>\r\n  <div class=\"tier\" style=\"width:152px\"><span class=\"tier-small\">原地翻刀，攒满连击条得分翻倍</span></div>\r\n  <div class=\"tier\" style=\"width:154px\"><span class=\"tier-small\">原地翻刀，攒满连击条得分翻倍</span></div>\r\n  <div class=\"tier\" style=\"width:156px\"><span class=\"tier-small\">原地翻刀，攒满连击条得分翻倍</span></div>\r\n</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "* { box-sizing:border-box; }\r\nbody { margin:0; padding:12px; background:#0b0f14; color:#edf5fa; font-family:\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif; font-size:16px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.mode-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; width:366px; }\r\n.mode-card { position:relative; text-align:left; min-height:104px; min-width:0; padding:12px; border:1px solid rgba(255,255,255,0.1); border-radius:12px; background:#141e2a; overflow:hidden; }\r\n.mode-glyph { display:block; font-size:24px; line-height:1; margin-bottom:12px; }\r\n.mode-copy b { display:block; font-size:17px; margin-bottom:5px; }\r\n.mode-copy small { display:block; font-size:11px; line-height:1.5; color:#a7b0bc; }\r\n.ladder { display:block; margin-top:16px; }\r\n.ladder .tier { margin-bottom:10px; }\r\n.tier { padding:0; }\r\n.tier-small { display:block; font-size:11px; line-height:1.5; color:#a7b0bc; }\r\n",
+        "js": "// conformance case: mode-copy-wrap-width (#213 预留, pending)\r\n// 顶态只读断言：不改被测几何，只画状态格。真实 Flippy 巡检：copy 内宽 152(原版2行) vs 154(Typora1行)。\r\n// 本夹具卡内宽由 grid 轨道决定（原版152/Typora154）；梯度档位直接钉临界点（152必2行、154必1行）。\r\nglobalThis.__case = 'mode-copy-wrap-width';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  const card = document.querySelector('.mode-card');\r\n  const small = card ? card.querySelector('small') : null;\r\n  const grid = document.getElementById('mode-grid');\r\n  const tiers = [...document.querySelectorAll('.tier-small')];\r\n  if (!card || !small || !grid || tiers.length < 4) { paint([['has-nodes', false]]); return; }\r\n  const sh = small.getBoundingClientRect().height;\r\n  const gh = grid.getBoundingClientRect().height;\r\n  const th = tiers.map(e => Math.round(e.getBoundingClientRect().height * 100) / 100);\r\n  // th[0]=150px档 th[1]=152px档 th[2]=154px档 th[3]=156px档；line-height 16.5，2行=33、1行=16.5。\r\n  paint([\r\n    ['card-two-lines', sh >= 30],\r\n    ['grid-height-fit', gh >= 240],\r\n    ['tier-152-two', th[1] >= 30],\r\n    ['tier-154-one', th[2] === 16.5]\r\n  ]);\r\n})();\r\n"
       }
     }
   ]
