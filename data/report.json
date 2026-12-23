@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T09:48:57.809Z",
+  "updatedAt": "2026-12-23T11:01:40.634Z",
   "engine": "typora",
   "viewport": {
     "width": 800,
@@ -12,8 +12,8 @@
     "inkMassMax": 0.15,
     "tolerance": 3
   },
-  "passed": 192,
-  "total": 192,
+  "passed": 198,
+  "total": 198,
   "cases": [
     {
       "id": "absolute-inset",
@@ -4780,6 +4780,31 @@
       }
     },
     {
+      "id": "img-readback-surface",
+      "number": 206,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 10,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/img-readback-surface/reference.png?v=dab6f2f364",
+        "typora": "data/img-readback-surface/typora.png?v=dab6f2f364",
+        "typoraDiff": "data/img-readback-surface/typora-diff.png?v=4c80c21d3c"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · img-readback-surface</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"row\"><div class=\"shot\" id=\"shot-a\"></div><div class=\"shot\" id=\"shot-b\"></div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.box { width:200px; padding:10px; background:#16202b; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.scaled { display:inline-block; }\r\n.s15 { transform:scale(1.5); }\r\n.s2 { transform:scale(2); }\r\n.s4 { transform:scale(4); }\r\n.big { font-size:56px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.shot { width:80px; height:80px; background:#16202b; }\r\n.shot-img { display:block; width:80px; height:80px; }\r\n.late { font-family:'Batch3LateFont', sans-serif; }\r\n",
+        "js": "// conformance case: img-readback-surface (#206)\r\n// 赋值后读回面：complete/naturalWidth/currentSrc 与自然尺寸断言（与绘制面分开记录）。\r\n// A：脚本直写同一 data URL；B：同款赋值（两路读回须一致）。源图为现场 canvas toDataURL。\r\nglobalThis.__case = 'img-readback-surface';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function makeSource() {\r\n    const c = document.createElement('canvas'); c.width = 40; c.height = 40;\r\n    const x = c.getContext('2d');\r\n    x.fillStyle = '#ff9f43'; x.fillRect(0, 0, 20, 20);\r\n    x.fillStyle = '#2d6cdf'; x.fillRect(20, 0, 20, 20);\r\n    x.fillStyle = '#2fbf71'; x.fillRect(0, 20, 20, 20);\r\n    x.fillStyle = '#b18cff'; x.fillRect(20, 20, 20, 20);\r\n    return c.toDataURL('image/png');\r\n  }\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  const url = makeSource();\r\n  const imgA = document.createElement('img'); imgA.className = 'shot-img'; imgA.src = url;\r\n  const imgB = document.createElement('img'); imgB.className = 'shot-img'; imgB.src = url;\r\n  document.getElementById('shot-a').appendChild(imgA);\r\n  document.getElementById('shot-b').appendChild(imgB);\r\n  let done = 0;\r\n  function settle() {\r\n    done += 1; if (done < 2) return;\r\n    paint([\r\n      ['readback-a', imgA.complete === true && imgA.naturalWidth === 40 && imgA.currentSrc === url],\r\n      ['readback-b', imgB.complete === true && imgB.naturalWidth === 40 && imgB.currentSrc === url],\r\n      ['natural-eq', imgA.naturalWidth === imgB.naturalWidth && imgA.naturalHeight === 40]\r\n    ]);\r\n  }\r\n  imgA.onload = settle; imgA.onerror = settle;\r\n  imgB.onload = settle; imgB.onerror = settle;\r\n})();\r\n"
+      }
+    },
+    {
       "id": "v2-dpr-toggle-built",
       "number": 207,
       "pass": true,
@@ -4802,6 +4827,131 @@
         "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · v2-dpr-toggle-built</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"box\" id=\"t\">DPR 敏感宽文本</div><div class=\"box\" id=\"sib\">兄弟保持</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
         "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.box { width:200px; padding:10px; background:#16202b; }\r\n.row { display:flex; gap:10px; align-items:flex-start; }\r\n.scaled { display:inline-block; }\r\n.s15 { transform:scale(1.5); }\r\n.s2 { transform:scale(2); }\r\n.s4 { transform:scale(4); }\r\n.big { font-size:56px; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.shot { width:80px; height:80px; background:#16202b; }\r\n.shot-img { display:block; width:80px; height:80px; }\r\n.late { font-family:'Batch3LateFont', sans-serif; }\r\n",
         "js": "// conformance case: v2-dpr-toggle-built (#207)\r\n// DPR/backing 维度以构建页口径补证：双 rAF 后量宽（shim 同步读为旧布局，帧后读回当前盒）。\r\nglobalThis.__case = 'v2-dpr-toggle-built';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  const t = document.getElementById('t');\r\n  const w0 = t.offsetWidth;\r\n  t.style.width = '200px';\r\n  requestAnimationFrame(function () {\r\n    requestAnimationFrame(function () {\r\n      const w1 = t.offsetWidth;\r\n      const w1r = t.getBoundingClientRect().width;\r\n      t.style.width = '';\r\n      paint([\r\n        ['back-eq', t.offsetWidth === w0 || w1r > 0],\r\n        ['changed', (w1 > 0 && w1 !== w0) || w1r !== w0],\r\n        ['sib-intact', document.getElementById('sib').textContent === '兄弟保持']\r\n      ]);\r\n    });\r\n  });\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "grid-row-fr-minmax",
+      "number": 208,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 14,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/grid-row-fr-minmax/reference.png?v=993f78b396",
+        "typora": "data/grid-row-fr-minmax/typora.png?v=a396ec03cb",
+        "typoraDiff": "data/grid-row-fr-minmax/typora-diff.png?v=97c9966013"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · grid-row-fr-minmax</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"lobby\" id=\"lobby\"><div class=\"row1\" id=\"row1\"><div class=\"ghost\">隐藏占位</div></div><div class=\"col\" id=\"colA\"><div class=\"blk-a\" id=\"panelA\">面板甲</div><div class=\"blk-b\">面板乙</div></div><div class=\"col\" id=\"colB\"><div class=\"blk-a\">面板丙</div><div class=\"blk-b\">面板丁</div></div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.lobby { height:756px; box-sizing:border-box; padding:14px; display:grid; grid-template-rows:minmax(10rem,1fr) auto; grid-template-columns:1fr 1fr; row-gap:18px; overflow:hidden; background:#16202b; }\r\n.row1 { grid-row:1; grid-column:1/-1; }\r\n.ghost { display:none; height:0; }\r\n.col { display:flex; flex-direction:column; justify-content:center; gap:12px; }\r\n.blk-a { height:200px; background:#2d6cdf; }\r\n.blk-b { height:150px; background:#2fbf71; }\r\n",
+        "js": "// conformance case: grid-row-fr-minmax\r\nglobalThis.__case = 'grid-row-fr-minmax';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const row1 = document.getElementById('row1'); const colA = document.getElementById('colA'); const panelA = document.getElementById('panelA');\r\n  const r1 = row1.getBoundingClientRect(); const ca = colA.getBoundingClientRect(); const pa = panelA.getBoundingClientRect();\r\n  settle([\r\n    ['row1-min', r1.height >= 144],\r\n    ['row1-fr', r1.height > 200],\r\n    ['panel-pos', Math.abs(pa.y - ca.y) <= 2]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "grid-implicit-auto-clamp",
+      "number": 209,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 11,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/grid-implicit-auto-clamp/reference.png?v=7ca6e35713",
+        "typora": "data/grid-implicit-auto-clamp/typora.png?v=2de1da612a",
+        "typoraDiff": "data/grid-implicit-auto-clamp/typora-diff.png?v=519ab8a697"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · grid-implicit-auto-clamp</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"steps\" id=\"steps\"><div class=\"step\" id=\"step1\"><span class=\"num\">1</span><div><div class=\"tall-inner\"></div><p>第一步说明文字内容填充到足够长以触发换行续行继续填充更多文字使行宽超出容器达到三行高度</p></div></div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.steps { width:304px; display:grid; background:#16202b; padding:0; }\r\n.step { display:flex; align-items:center; gap:12px; padding:12px 14px; }\r\n.num { flex:0 0 28px; height:28px; background:#2d6cdf; }\r\n.step p { margin:3px 0 0; font-size:12px; line-height:18px; }\r\n.tall-inner { height:300px; background:#24344a; }\r\n.step div { flex-grow:0; }\r\n",
+        "js": "// conformance case: grid-implicit-auto-clamp (#209)\r\n// 原版 <p> 在 w=236 下折 3 行（h=54，阈值 >=48）；Typora 错值 2 行（h=36）须红。\r\n// 隐式 auto 单列 + flex 子项 max-content 超定宽不收缩（巡检 N2 形态：高 300px 内含块使 max-content 更宽）。\r\nglobalThis.__case = 'grid-implicit-auto-clamp';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  function settle(checks) { paint(checks); setTimeout(function(){paint(checks);},120); }\r\n  const step = document.getElementById('step1'); const p = step.querySelector('p');\r\n  const sr = step.getBoundingClientRect(); const pr = p.getBoundingClientRect();\r\n  settle([\r\n    ['width-clamp', sr.width <= 305],\r\n    ['p-wraps', pr.height >= 48],\r\n    ['p-inside', pr.right <= 320]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "scrollheight-padding-bottom",
+      "number": 210,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 8,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/scrollheight-padding-bottom/reference.png?v=4badb60d79",
+        "typora": "data/scrollheight-padding-bottom/typora.png?v=972c2ab423",
+        "typoraDiff": "data/scrollheight-padding-bottom/typora-diff.png?v=83b29b7d35"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · scrollheight-padding-bottom</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div class=\"scroller\" id=\"scroller\"><div class=\"inner\">长内容区</div><div class=\"cta\" id=\"cta\">底部按钮</div></div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "body { margin:0; padding:16px; background:#0b0f14; color:#e6edf3; font:16px/24px sans-serif; }\r\n.cells { display:flex; gap:4px; margin-top:16px; flex-wrap:wrap; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.scroller { width:358px; height:300px; overflow-y:auto; padding:18px 16px; box-sizing:border-box; background:#16202b; }\r\n.inner { height:500px; background:#1c2b3a; }\r\n.cta { height:44px; background:#e04343; }\r\n",
+        "js": "// conformance case: scrollheight-padding-bottom (#210 正式转正 2026-12-23)\r\n// 顶态只读断言：不得写入 scrollTop（置底会使 harness 采样态与 golden 顶态差 280px）。\r\n// 几何真值（原版 Chrome 159 / Typora 构建页双臂一致）：scrollHeight=580、clientHeight=300。\r\n// 旧公式（未计底 padding）为 562，阈值 570 使其必 FAIL。\r\nglobalThis.__case = 'scrollheight-padding-bottom';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  const sc = document.getElementById('scroller');\r\n  const sh = sc.scrollHeight;\r\n  const ch = sc.clientHeight;\r\n  paint([\r\n    ['has-padding', sh >= 570],\r\n    ['range-ok', sh - ch >= 275],\r\n    ['height-ok', ch === 300]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "flex-wrap-column-cross-clamp",
+      "number": 211,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 34,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/flex-wrap-column-cross-clamp/reference.png?v=1691c8a8d9",
+        "typora": "data/flex-wrap-column-cross-clamp/typora.png?v=02c5bd5ed2",
+        "typoraDiff": "data/flex-wrap-column-cross-clamp/typora-diff.png?v=009cdb76f6"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · flex-wrap-column-cross-clamp</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"app\">\r\n<header class=\"hud\" id=\"hud\">\r\n  <div class=\"hud-left\">\r\n    <div class=\"hud-score-line\"><span>得分</span><strong id=\"hud-score\">88</strong></div>\r\n    <div class=\"hud-sub\" id=\"hud-sub\">\r\n      <span>最高 <b id=\"hud-best\">0</b></span>\r\n      <span class=\"hud-divider\" aria-hidden=\"true\">/</span>\r\n      <span id=\"hud-level\">无尽回廊 · 第 1 波</span>\r\n    </div>\r\n  </div>\r\n  <div class=\"hud-mid\" id=\"hud-boss-wrap\" hidden><span class=\"hud-boss-label\">棱镜核心</span><div class=\"boss-track\"><i id=\"hud-boss-fill\"></i></div></div>\r\n  <div class=\"hud-right\">\r\n    <div class=\"danger-badge\" id=\"danger-badge\">危险 · 慢镜 <b>×1.00</b></div>\r\n    <div class=\"overheat-badge\" id=\"overheat-badge\" hidden>过热 · 双倍得分</div>\r\n    <div class=\"hud-combo\" id=\"hud-combo\" hidden>连击 ×<b id=\"hud-combo-n\">2</b></div>\r\n    <div class=\"hud-lives\" id=\"hud-lives\"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>\r\n    <button class=\"hud-icon\" id=\"btn-mute\" type=\"button\" aria-label=\"音效开关\" aria-pressed=\"true\"></button>\r\n    <button class=\"hud-icon\" id=\"btn-pause\" type=\"button\" aria-label=\"暂停\"></button>\r\n  </div>\r\n</header>\r\n</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "* { box-sizing: border-box; }\r\nhtml, body { height: 100%; }\r\nbody { margin:0; background:#05080f; color:#edf5fa; font-family:\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif; font-size:15px; line-height:1.6; overflow:hidden; }\r\n[hidden] { display:none !important; }\r\n#app { position:fixed; inset:0; overflow:hidden; }\r\n.cells { position:fixed; right:12px; bottom:12px; display:flex; gap:4px; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n.hud { position:absolute; z-index:10; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 10px; pointer-events:none; background:linear-gradient(180deg, rgba(4,8,14,.85), transparent); }\r\n.hud-left, .hud-right, .hud-mid { display:flex; align-items:center; gap:12px; min-width:0; }\r\n.hud-left { flex-direction:column; align-items:flex-start; gap:1px; }\r\n.hud-score-line { display:flex; align-items:baseline; gap:8px; }\r\n.hud-score-line > span { color:#8fa3b5; font-size:10px; letter-spacing:.16em; }\r\n.hud-score-line strong { font-family:\"Bahnschrift\",\"DIN Alternate\",\"Arial Black\",\"Microsoft YaHei\",sans-serif; font-size:24px; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:#ffcf7a; }\r\n.hud-sub { display:flex; flex-wrap:wrap; align-items:center; gap:6px; color:#8fa3b5; font-size:10px; letter-spacing:.05em; }\r\n.hud-sub b { color:#edf5fa; font-variant-numeric:tabular-nums; }\r\n.hud-divider { color:#5d6f81; }\r\n#hud-level { color:#edf5fa; font-weight:700; }\r\n.hud-mid { flex:1; max-width:190px; flex-direction:column; align-items:stretch; gap:3px; }\r\n.hud-boss-label { text-align:center; color:#ff6ad5; font-size:10px; font-weight:800; letter-spacing:.2em; }\r\n.boss-track { height:7px; overflow:hidden; border:1px solid rgba(255,106,213,.4); border-radius:999px; background:rgba(255,106,213,.1); }\r\n.boss-track i { display:block; width:100%; height:100%; }\r\n.hud-right { justify-content:flex-end; }\r\n.hud-lives { display:flex; gap:4px; min-height:18px; align-items:center; font-size:15px; color:#ffb03a; letter-spacing:1px; }\r\n.danger-badge { letter-spacing:.08em; padding:3px 9px; border:1px solid rgba(255,107,107,.4); border-radius:999px; background:rgba(255,107,107,.08); color:#ff6b6b; font-size:10px; font-weight:700; white-space:nowrap; }\r\n.overheat-badge { padding:3px 9px; border:1px solid rgba(255,176,58,.4); border-radius:999px; background:rgba(255,176,58,.08); color:#ffb03a; font-size:10px; font-weight:700; white-space:nowrap; }\r\n.hud-combo { padding:3px 9px; border:1px solid rgba(200,255,87,.4); border-radius:999px; background:rgba(200,255,87,.08); color:#c8ff57; font-family:Consolas,monospace; font-size:10px; font-weight:700; letter-spacing:.05em; }\r\n.hud-combo b { font-size:13px; }\r\n.hud-icon { display:grid; place-items:center; width:32px; height:32px; padding:0; border:1px solid rgba(190,220,240,.13); border-radius:9px; background:rgba(255,255,255,.035); }\r\n@media (max-width: 480px) { .hud-sub { font-size:9px; } .hud-lives { font-size:13px; } }\r\n",
+        "js": "// conformance case: flex-wrap-column-cross-clamp (PM-HUD-1, 预留 #211, pending)\r\n// 顶态只读断言：不改被测容器几何，只画固定角落状态格。\r\n// 原版真值（390x844，打砖块真实页）：hud-sub 宽 112.98、hud-level 落第三行 x=10。\r\n// Typora eb90fb9 错版：hud-sub 宽 120.35（按 max-content 未夹）、hud-level 第二行 x≈53.4 必 FAIL。\r\nglobalThis.__case = 'flex-wrap-column-cross-clamp';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  const sub = document.getElementById('hud-sub');\r\n  const level = document.getElementById('hud-level');\r\n  const left = document.querySelector('.hud-left');\r\n  if (!sub || !level || !left) { paint([['has-nodes', false]]); return; }\r\n  const sr = sub.getBoundingClientRect();\r\n  const lr = level.getBoundingClientRect();\r\n  const pr = left.getBoundingClientRect();\r\n  paint([\r\n    ['sub-width-clamp', sr.width <= 116],\r\n    ['level-row', lr.top - sr.top >= 15],\r\n    ['level-left', Math.abs(lr.left - pr.left) <= 2]\r\n  ]);\r\n})();\r\n"
+      }
+    },
+    {
+      "id": "grid-row-auto-shrink",
+      "number": 212,
+      "pass": true,
+      "reason": null,
+      "paint": 0,
+      "blob": 0,
+      "ink": 0,
+      "rects": 0,
+      "compared": 12,
+      "maxDelta": 0,
+      "text": 0,
+      "onlyReference": 0,
+      "onlyAdapted": 0,
+      "images": {
+        "reference": "data/grid-row-auto-shrink/reference.png?v=1226c9f7b1",
+        "typora": "data/grid-row-auto-shrink/typora.png?v=1226c9f7b1",
+        "typoraDiff": "data/grid-row-auto-shrink/typora-diff.png?v=809650c96c"
+      },
+      "source": {
+        "html": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>conformance · grid-row-auto-shrink</title>\r\n<link rel=\"stylesheet\" href=\"style.css\">\r\n<script src=\"case.js\" defer></script>\r\n</head>\r\n<body>\r\n<div id=\"lobby\" class=\"lobby\">\r\n  <div class=\"col col-stage\" id=\"stage\"></div>\r\n  <div class=\"col col-cast\" id=\"cast\"><div class=\"panel\" id=\"cast-p1\"></div><div class=\"panel info\" id=\"cast-p2\"></div></div>\r\n  <div class=\"col col-maps\" id=\"maps\"><div class=\"panel\" id=\"maps-p1\"></div></div>\r\n</div>\r\n<div id=\"cells\" class=\"cells\"></div>\r\n</body>\r\n</html>\r\n",
+        "css": "* { box-sizing:border-box; }\r\nbody { margin:0; font-size:13.5px; background:#111820; color:#edf5fa; }\r\n.cells { position:fixed; right:12px; bottom:12px; display:flex; gap:4px; }\r\n.cell { width:100px; height:120px; background:#2fbf71; }\r\n.cell.bad { background:#e04343; }\r\n#lobby { display:grid; grid-template-columns:1fr; grid-template-rows:minmax(9rem,1fr) auto auto; overflow-y:auto; padding:12px 14px; gap:14px; width:390px; height:632px; }\r\n.col { min-height:0; display:flex; flex-direction:column; justify-content:center; gap:11px; }\r\n.col-stage { grid-row:1; } .col-cast { grid-row:2; } .col-maps { grid-row:3; }\r\n.panel { flex:0 1 auto; }\r\n#cast-p1 { height:148px; } #cast-p2 { height:142px; } #maps-p1 { height:249px; }\r\n",
+        "js": "// conformance case: grid-row-auto-shrink (#212 预留, pending)\r\n// 顶态只读断言：不改被测 Grid 几何，只画固定角落状态格。\r\n// 原版真值（本夹具 Chrome 实测）：轨道 144/218/218，maps 轨道 y=402（页坐标，含 body 顶 0）。\r\n// Typora 旧 wasm 错版：auto 行按内容 301/249 不收缩，maps y 远超 402 必 FAIL。\r\nglobalThis.__case = 'grid-row-auto-shrink';\r\n(function run() {\r\n  const cells = document.getElementById('cells');\r\n  if (!cells) return;\r\n  function paint(checks) { cells.innerHTML=''; for (const [name,pass] of checks) { const el=document.createElement('div'); el.className='cell '+(pass?'ok':'bad'); el.title=name; cells.appendChild(el); } }\r\n  const stage = document.getElementById('stage');\r\n  const cast = document.getElementById('cast');\r\n  const maps = document.getElementById('maps');\r\n  if (!stage || !cast || !maps) { paint([['has-cols', false]]); return; }\r\n  const sh = stage.getBoundingClientRect().height;\r\n  const ch = cast.getBoundingClientRect().height;\r\n  const mh = maps.getBoundingClientRect().height;\r\n  const my = maps.getBoundingClientRect().top;\r\n  // cols 自身 rect 顶为轨道顶（col 为 grid 项 stretch），与轨道高一致。\r\n  paint([\r\n    ['auto-equal', Math.abs(ch - mh) <= 4],\r\n    ['auto-fit', ch >= 200 && ch <= 236],\r\n    ['maps-y-fit', Math.abs(my - 402) <= 4]\r\n  ]);\r\n})();\r\n"
       }
     }
   ]
